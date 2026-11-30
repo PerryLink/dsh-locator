@@ -5,3 +5,4 @@ node_modules/
 .locator-state/
 _usn-probe.txt
 *.tgz
+.tmp/
