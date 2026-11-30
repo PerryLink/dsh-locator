@@ -106,7 +106,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
     "test": "vitest run",
     "verify": "node scripts/verify.mjs",
-    "check": "pnpm typecheck && pnpm test && node scripts/gen-agent-schemas.mjs --check && node scripts/pack-check.mjs && node scripts/verify.mjs",
+    "check": "pnpm typecheck && pnpm test && node scripts/gen-agent-schemas.mjs --check && node scripts/pack-check.mjs && node scripts/verify.mjs && pnpm run build && git diff --exit-code -- lib",
     "gen:agent-schemas": "node scripts/gen-agent-schemas.mjs --check",
     "pack-check": "node scripts/pack-check.mjs",
     "doctor": "node scripts/doctor.mjs",
