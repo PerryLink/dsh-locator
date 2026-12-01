@@ -207,7 +207,7 @@ for (const name of readdirSync(join(root, 'docs', 'assets'))) {
   const leaked = LEAKED_SCREENSHOTS.get(digest)
   if (leaked !== undefined) failures.push(`docs/assets/${name} is the leaked screenshot (${leaked}); regenerate it from /tmp/demo fake data`)
 }
-const TEXT_FILES = ['README.md', 'README.en.md', 'README-es.md', 'README-pt.md', 'README-hi.md', 'CHANGELOG.md', 'SECURITY.md', 'cordis.patch.yml', 'client.js', 'package.json']
+const TEXT_FILES = ['README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md', 'CHANGELOG.md', 'SECURITY.md', 'cordis.patch.yml', 'client.js', 'package.json']
 for (const name of readdirSync(join(root, 'src'))) {
   if (name.endsWith('.ts')) TEXT_FILES.push(`src/${name}`)
 }
