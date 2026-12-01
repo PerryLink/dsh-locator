@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.0: busque por nome quando lembra do nome e por conteúdo quando lembra da frase; superfície 3+1 (locator_find, locator_read, locator_status e locator_admin adiado)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.0: busque por nome quando lembra do nome e por conteúdo quando lembra da frase; superfície 3+1 (locator_find, locator_read, locator_status e locator_admin adiado)">
 </picture>
 
 # 🔎 dsh-locator

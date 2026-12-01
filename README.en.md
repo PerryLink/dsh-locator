@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.0: search names when you remember the name and bodies when you remember the phrase, with the 3+1 agent surface (locator_find, locator_read, locator_status plus deferred locator_admin) and the measured 0.21.1 name-index latencies">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.0: search names when you remember the name and bodies when you remember the phrase, with the 3+1 agent surface (locator_find, locator_read, locator_status plus deferred locator_admin) and the measured 0.21.1 name-index latencies">
 </picture>
 
 # 🔎 dsh-locator
@@ -80,8 +80,8 @@ File lookup has two shapes:
 The index is local: no network calls, no telemetry, no uploads, and the plugin never modifies, moves or deletes indexed files.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-locator-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-locator-flow-v5-light.svg" width="100%" alt="dsh-locator structure: roots are scanned and watched into a 35 MB name snapshot in the Go engine; locator_find merges name, body and symbol hits; the host-side SQLite FTS5 index answers body/session searches; locator_read and locator_status complete the 3+1 surface, feeding the tools, the Ctrl+Shift+F panel, the CLI and the MCP server">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-flow-v5-light.svg" width="100%" alt="dsh-locator structure: roots are scanned and watched into a 35 MB name snapshot in the Go engine; locator_find merges name, body and symbol hits; the host-side SQLite FTS5 index answers body/session searches; locator_read and locator_status complete the 3+1 surface, feeding the tools, the Ctrl+Shift+F panel, the CLI and the MCP server">
 </picture>
 
 *Structure: scan/watch → 35 MB name snapshot (Go) and a host-side FTS5 body index → `locator_find` / `locator_read` / `locator_status` → the 3+1 agent surface, the `Ctrl+Shift+F` panel, the CLI, the MCP server and HTTP `/v1`. Every stage carries the real tool, field and config names.*
@@ -262,7 +262,7 @@ The engine is a separate Go module under `engine/`; run its tests with `cd engin
 
 ## Design
 
-![dsh-locator architecture: filesystems → scan/watch → compact snapshot → query engine → agent tools / Web panel](docs/assets/architecture.svg)
+![dsh-locator architecture: filesystems → scan/watch → compact snapshot → query engine → agent tools / Web panel](https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/architecture.svg)
 
 ```text
 DeepSeek Harness

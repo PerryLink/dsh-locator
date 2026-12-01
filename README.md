@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-locator-hero-zh-dark.svg">
-  <img src="docs/assets/dsh-locator-hero-zh-light.svg" width="100%" alt="dsh-locator 0.23.0：记得名字就搜名字，记得原话就搜正文；默认 3+1 agent 工具面（locator_find、locator_read、locator_status，另加延后加载的 locator_admin），右侧为 0.21.1 名称索引实测延迟">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-light.svg" width="100%" alt="dsh-locator 0.23.0：记得名字就搜名字，记得原话就搜正文；默认 3+1 agent 工具面（locator_find、locator_read、locator_status，另加延后加载的 locator_admin），右侧为 0.21.1 名称索引实测延迟">
 </picture>
 
 # 🔎 dsh-locator
@@ -80,8 +80,8 @@ dsh plugin --profile web add dsh-locator@0.23.0
 索引完全在本地：不联网、不上传、不埋点；插件不会修改、移动或删除被索引的文件。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-locator-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-locator-flow-v5-light.svg" width="100%" alt="dsh-locator 结构图：根目录经扫描与监听生成 35MB 名称快照（Go 引擎）；locator_find 合并名称、正文与符号命中；宿主侧 SQLite FTS5 索引提供文件正文与会话消息；locator_read 与 locator_status 补齐 3+1，共同供工具、Ctrl+Shift+F 面板、CLI、MCP 与 HTTP /v1 使用，所有结果只读">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-flow-v5-light.svg" width="100%" alt="dsh-locator 结构图：根目录经扫描与监听生成 35MB 名称快照（Go 引擎）；locator_find 合并名称、正文与符号命中；宿主侧 SQLite FTS5 索引提供文件正文与会话消息；locator_read 与 locator_status 补齐 3+1，共同供工具、Ctrl+Shift+F 面板、CLI、MCP 与 HTTP /v1 使用，所有结果只读">
 </picture>
 
 *结构：扫描/监听 → 35MB 名称快照（Go）与宿主侧 FTS5 正文索引 → `locator_find` / `locator_read` / `locator_status` → 3+1 agent 工具面、`Ctrl+Shift+F` 面板、CLI、MCP 与 HTTP `/v1`。图内只出现真实工具名、字段名与配置名。*
@@ -262,7 +262,7 @@ Go 引擎在 `engine/` 下，测试用 `cd engine && go test ./...`。macOS 的 
 
 ## 设计
 
-![dsh-locator 架构：文件系统 → 扫描/监听 → 紧凑快照 → 查询引擎 → agent 工具 / Web 面板](docs/assets/architecture.svg)
+![dsh-locator 架构：文件系统 → 扫描/监听 → 紧凑快照 → 查询引擎 → agent 工具 / Web 面板](https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/architecture.svg)
 
 ```text
 DeepSeek Harness
