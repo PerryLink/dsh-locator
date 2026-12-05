@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
+
 ## 0.23.0 — 2026-11-27
 
 Full-surface release: the AI-first surface becomes the **only** default surface (3+1 tools, legacy tools opt-in), `mode: 'auto'` turns into a real cross-source merge with a versioned cursor, and the contract/MCP/CLI/HTTP/engine/doc gaps found by the 2026-11-22 deepening report are closed. The content schema is **unchanged**, so a normal upgrade does not rebuild the content database.
