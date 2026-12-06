@@ -26,9 +26,9 @@ Verify with the checklist in [install.md](install.md#verify-the-install). In par
 
 ## What changed in 0.23.0
 
-### Default agent surface is now 3+1 only
+### Default agent surface is now five read tools
 
-`locator_find` / `locator_read` / `locator_status` remain resident, `locator_admin` stays deferred (`deferLoading`), and the pre-0.22 tools are **no longer registered by default**. They remain callable only when the profile sets `legacyTools: true` (they then load deferred):
+`locator_find` / `locator_read` / `locator_status` / `locator_resolve` / `locator_cite` remain resident. `locator_admin` and the capability adapters are registered only with `enableAdminTools: true`; the pre-0.22 tools are **not registered by default**. They remain callable when the profile sets `legacyTools: true` (and, for the admin names, also `enableAdminTools: true`):
 
 ```yaml
 - id: dsh-locator
@@ -37,7 +37,7 @@ Verify with the checklist in [install.md](install.md#verify-the-install). In par
     legacyTools: true
 ```
 
-Affected names: `locator_search`, `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_resolve`, `locator_cite`, `locator_explore`, `locator_outline`, `locator_symbol`, `locator_repo_map`. Tool prompts, agent instructions and scripts that call those names need either the flag or a migration to the 3+1 tools (see [agent.md](agent.md)).
+Affected names: `locator_search`, `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore`, `locator_outline`, `locator_symbol`, `locator_repo_map`. `locator_resolve` and `locator_cite` are now part of the default read surface. Tool prompts, agent instructions and scripts that call the others need the flags or a migration to the five default tools (see [agent.md](agent.md)).
 
 ### `mode: 'auto'` now merges sources
 

@@ -139,7 +139,7 @@ dsh plugin --profile web remove dsh-locator
     legacyTools: true
 ```
 
-`legacyTools: true` registers `locator_search`, `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_resolve`, `locator_cite`, `locator_explore`, `locator_outline`, `locator_symbol` and `locator_repo_map` again (deferred, so they stay out of the initial prompt). The default `false` keeps the 3+1 surface: see [agent.md](agent.md).
+`legacyTools: true` adds `locator_search`, `locator_outline`, `locator_symbol` and `locator_repo_map` (read), plus the admin names `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore`. `enableAdminTools: true` adds `locator_admin`, `capability_search` and `capability_preflight`. The default keeps the five-tool read surface: see [agent.md](agent.md).
 
 ## Next
 

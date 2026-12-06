@@ -2,18 +2,20 @@
 
 Applies to `dsh-locator` **0.23.0**. This page is for the agents and integrations that call the tools; installation is in [install.md](install.md) and configuration in [config.md](config.md).
 
-## Default surface: 3 + 1
+## Default surface: 5 read tools
 
-The host registers four locator tools. Three are resident (part of the initial agent prompt); `locator_admin` is deferred and loaded only when an agent asks for it by name:
+The host registers five resident read tools by default. `locator_admin` and the capability adapters are gated behind `enableAdminTools: true`:
 
 | Tool | Resident | Purpose |
 |---|---|---|
 | `locator_find` | yes | The single search entry point: names, body text, DSH session messages and code symbols, with one envelope. |
 | `locator_read` | yes | Read a ref / `refs[]` / an absolute path as `meta`, `excerpt` or `quote`. |
 | `locator_status` | yes | Index/content/scope status; brief by default. |
+| `locator_resolve` | yes | Resolve a symbol/file reference. |
+| `locator_cite` | yes | Produce a citation envelope for a ref. |
 | `locator_admin` | deferred | Maintenance: `rebuild`, `reindex`, `export`. |
 
-The pre-0.22 tools are **not registered by default** in 0.23.0. Set `legacyTools: true` in the profile to register `locator_search`, `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_resolve`, `locator_cite`, `locator_explore`, `locator_outline`, `locator_symbol` and `locator_repo_map` again (deferred). The two capability-adapter tools (`capability_search`, `capability_preflight`) stay registered: they discover DSH capabilities, not files.
+The pre-0.22 tools are **not registered by default**. Set `legacyTools: true` to add `locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map` (read) and `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore` (admin). Set `enableAdminTools: true` to register `locator_admin`, `capability_search` and `capability_preflight`; admin+legacy is required for rebuild/reindex/export/explore. The default surface is therefore five read tools, not the old 3+1.
 
 ### Capability adapters (0.23 fixes)
 
