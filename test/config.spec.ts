@@ -32,6 +32,7 @@ describe('0.19.0 additive configuration', () => {
     expect(resolved.contentIndexSymbols).toBe(true)
     expect(resolved.contentSymbolMaxBytes).toBe(524_288)
     expect(resolved.refreshIncremental).toBe(true)
+    expect(resolved.enableAdminTools).toBe(false)
   })
 
   it('keeps explicit values, including an unlimited budget', () => {

@@ -83,7 +83,8 @@ The defaults below are the ones in 0.23.0. `resourcePreset` is applied on top of
 
 | Key | Default | Meaning |
 |---|---|---|
-| `legacyTools` | **`false`** (0.23) | Register the pre-0.22 tools again (`locator_search`, `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_resolve`, `locator_cite`, `locator_explore`, `locator_outline`, `locator_symbol`, `locator_repo_map`), deferred out of the initial prompt. `false` keeps the 3+1 surface: `locator_find`, `locator_read`, `locator_status` + deferred `locator_admin`. |
+| `legacyTools` | **`false`** (0.23) | Register the pre-0.22 tools again (`locator_search`, `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_resolve`, `locator_cite`, `locator_explore`, `locator_outline`, `locator_symbol`, `locator_repo_map`), deferred out of the initial prompt. Query tools (`locator_search`, `locator_resolve`, `locator_cite`, `locator_outline`, `locator_symbol`, `locator_repo_map`) are registered; admin tools additionally need `enableAdminTools`. |
+| `enableAdminTools` | **`false`** | Register the administrative tools: `locator_admin`, `capability_search`, `capability_preflight` and, with `legacyTools: true`, `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore`. `false` keeps the default surface query-only: `locator_find`, `locator_read`, `locator_status`, `locator_resolve`, `locator_cite`. |
 | `outputBudgetChars` | `8000` | Default `maxChars` for `locator_find` and the per-tool-result character budget for the legacy tools; `0` disables the budget. |
 | `notIndexed` | credentials | Globs never read into the content database (see [Privacy fences](#privacy-fences)). |
 | `notSearchable` | `[]` | Globs never returned as hits by the legacy/content surfaces (still readable by `locator_read`). |

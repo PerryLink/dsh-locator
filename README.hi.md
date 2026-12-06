@@ -57,6 +57,7 @@ dsh plugin --profile web add dsh-locator@0.23.0
 
 - एक ही एनवेलप (`apiVersion 2026-11`), 12 बंद त्रुटि कोड, अपारदर्शी कर्सर और प्रति-कॉल बजट।
 - पुराने टूल (`locator_search`, `locator_rebuild`, `locator_resolve`, ...) डिफ़ॉल्ट रूप से **पंजीकृत नहीं** होते; प्रोफ़ाइल में `legacyTools: true` से वापस आते हैं।
+- प्रशासनिक टूल (`locator_admin`, `capability_*`, और `legacyTools: true` के साथ `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore`) भी डिफ़ॉल्ट रूप से पंजीकृत नहीं होते; `enableAdminTools: true` से खुलते हैं।
 - पूरा अनुबंध: [docs/agent.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/agent.md)।
 
 ## त्वरित इंस्टॉल
@@ -95,9 +96,10 @@ dsh plugin --profile web add dsh-locator@0.23.0
     roots: ['/home/me/Documents', '/home/me/notes']
     contentMaxTotalBytes: 2000000000
     legacyTools: false
+    enableAdminTools: false
 ```
 
-`roots`, `contentIndex`, `contentMaxTotalBytes`, `contentMaxFiles`, `notIndexed`/`notSearchable`/`notReadable`, `legacyTools` और `stateDir` सबसे अधिक उपयोग होने वाली कुंजियाँ हैं; सभी [docs/config.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/config.md) में।
+`roots`, `contentIndex`, `contentMaxTotalBytes`, `contentMaxFiles`, `notIndexed`/`notSearchable`/`notReadable`, `legacyTools`, `enableAdminTools` और `stateDir` सबसे अधिक उपयोग होने वाली कुंजियाँ हैं; सभी [docs/config.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/config.md) में।
 
 ## पैनल और समस्या निवारण
 

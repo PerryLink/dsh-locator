@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
+- **Query/admin tool layering**: new `enableAdminTools` config (default `false`) keeps the default surface query-only. `locator_admin`, `capability_search`/`capability_preflight` and the legacy admin tools (`locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore`) are registered only when it is `true`; `legacyTools` still gates the legacy query tools. Tests cover the default and enabled surfaces.
 
 ## 0.23.0 — 2026-11-27
 

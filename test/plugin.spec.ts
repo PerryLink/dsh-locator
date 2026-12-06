@@ -68,6 +68,7 @@ describe.skipIf(!existsSync(binary))('plugin mount', () => {
     memoryLimitMB: 0,
     contentIndex: false,
     legacyTools: true,
+    enableAdminTools: true,
     contentLazy: true,
     contentMaxFileBytes: 1_000_000,
     contentMaxTotalBytes: 0,
@@ -163,8 +164,9 @@ describe.skipIf(!existsSync(binary))('plugin mount', () => {
     try {
       apply(ctx, config)
       stopEngines.push(() => { for (const dispose of disposers.reverse()) dispose() })
-      // 0.23 default: the 3+1 surface only; legacy tools are opt-in.
-      expect(tools.map(tool => tool.name)).toEqual(expect.arrayContaining(['locator_find', 'locator_read', 'locator_status', 'locator_admin']))
+      // Default surface: query tools only; admin and legacy tools are opt-in.
+      expect(tools.map(tool => tool.name)).toEqual(expect.arrayContaining(['locator_find', 'locator_read', 'locator_status']))
+      expect(tools.map(tool => tool.name)).not.toContain('locator_admin')
       expect(tools.map(tool => tool.name)).not.toContain('locator_search')
       const statusTool = tools.find(tool => tool.name === 'locator_status') as RegisteredTool
       await waitForIndex(statusTool)
@@ -378,5 +380,78 @@ describe('HTTP surface gating (no engine required)', () => {
     } finally {
       mounted.dispose()
     }
+  })
+})
+
+describe('query/admin tool layering (no engine required)', () => {
+  /** Mount the plugin with recording registries but never start the engine. */
+  function mountTools(overrides: Pick<Partial<Config>, 'legacyTools' | 'enableAdminTools'> = {}): string[] {
+    const root = mkdtempSync(join(tmpdir(), 'locator-tier-root-'))
+    const state = mkdtempSync(join(tmpdir(), 'locator-tier-state-'))
+    cleanups.push(() => rmSync(root, { recursive: true, force: true }), () => rmSync(state, { recursive: true, force: true }))
+    const tools: RegisteredTool[] = []
+    const ctx = {
+      logger: () => ({ info: () => {}, warn: () => {}, debug: () => {} }),
+      effect: () => {},
+      tools: { register: (tool: RegisteredTool) => { tools.push(tool) } },
+    } as unknown as Context
+    const config: Config = {
+      enabled: true,
+      roots: [root],
+      excludes: [],
+      watch: false,
+      refreshIntervalMs: 0,
+      scanWorkers: 0,
+      memoryLimitMB: 0,
+      contentIndex: false,
+      contentLazy: true,
+      contentMaxFileBytes: 1_000_000,
+      contentMaxTotalBytes: 0,
+      contentRefreshMs: 0,
+      contentMaxFiles: 0,
+      contentFullIndex: false,
+      contentIndexReasoning: false,
+      contentIndexToolResults: false,
+      allowCrossWorkspaceSessions: false,
+      contentMaxSessions: 0,
+      contentSessionDirs: [],
+      contentExcludes: [],
+      contentIncludeArchived: false,
+      contentActiveSessionDelayMs: 0,
+      windowsUsn: false,
+      stateDir: state,
+      binaryPath: binary,
+      maxResults: 100,
+      startupTimeoutMs: 1_000,
+      requestTimeoutMs: 1_000,
+      httpConnectionOptional: false,
+      ...overrides,
+    }
+    apply(ctx, config)
+    return tools.map(tool => tool.name)
+  }
+
+  const ADMIN = ['locator_admin', 'capability_search', 'capability_preflight']
+
+  it('registers query tools only by default', () => {
+    const names = mountTools()
+    expect(names.sort()).toEqual(['locator_cite', 'locator_find', 'locator_read', 'locator_resolve', 'locator_status'].sort())
+    for (const admin of ADMIN) expect(names).not.toContain(admin)
+  })
+
+  it('registers admin tools when enableAdminTools is true', () => {
+    const names = mountTools({ enableAdminTools: true })
+    for (const admin of ADMIN) expect(names).toContain(admin)
+    expect(names).toContain('locator_find')
+  })
+
+  it('keeps legacy query tools readable but their admin tools opt-in', () => {
+    const queryOnly = mountTools({ legacyTools: true })
+    expect(queryOnly).toContain('locator_search')
+    for (const legacyAdmin of ['locator_rebuild', 'locator_export', 'locator_explore', 'locator_reindex']) {
+      expect(queryOnly).not.toContain(legacyAdmin)
+    }
+    const all = mountTools({ legacyTools: true, enableAdminTools: true })
+    for (const legacyAdmin of ['locator_rebuild', 'locator_export', 'locator_explore']) expect(all).toContain(legacyAdmin)
   })
 })

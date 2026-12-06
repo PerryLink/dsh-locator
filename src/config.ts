@@ -200,6 +200,14 @@ export interface Config {
    */
   legacyTools?: boolean
   /**
+   * Register the administrative tools (locator_admin and, when legacyTools is
+   * also true, locator_rebuild/locator_reindex/locator_export/locator_explore;
+   * always the capability_* adapters). Off by default: a default profile only
+   * registers query tools, which keeps the resident/loaded tool surface small.
+   * Set true to expose maintenance and capability-discovery tools.
+   */
+  enableAdminTools?: boolean
+  /**
    * Optional external rerank command for content hits. Empty (the default)
    * disables it. The command is spawned without a shell and speaks JSON on
    * stdin/stdout: `{ protocol: "rerank/v1", query, hits: [{path,title,snippet,
@@ -361,6 +369,7 @@ export const Config: Schema<Config> = Schema.object({
   notReadable: Schema.array(Schema.string()).default([]),
   outputBudgetChars: Schema.number().default(8000),
   legacyTools: Schema.boolean().default(false),
+  enableAdminTools: Schema.boolean().default(false),
   rerankCommand: Schema.string().default(''),
   ocrCommand: Schema.string().default(''),
   urlFreshness: Schema.boolean().default(false),

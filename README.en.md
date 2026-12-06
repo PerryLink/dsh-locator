@@ -204,6 +204,7 @@ Override the `dsh-locator` entry in the profile patch:
 | `contentMaxFiles` / `contentMaxSessions` | `200000` / `1000` | Per-build file cap / most recent session logs. |
 | `notIndexed` / `notSearchable` / `notReadable` | credentials / `[]` / `[]` | Privacy fences; `notReadable` is a hard read fence enforced by `locator_read`/`resolve`/`cite`. |
 | `legacyTools` | **`false`** | Register the pre-0.22 tools again (deferred). |
+| `enableAdminTools` | **`false`** | Register the admin tools (`locator_admin`, `capability_*`, plus `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore` when `legacyTools: true`); the default surface is query tools only. |
 | `stateDir` | platform cache | Snapshot/content database directory; one per DSH process. |
 | `resourcePreset` | `'balanced'` | `eco` / `balanced` / `performance` budget preset. |
 
@@ -318,7 +319,7 @@ DeepSeek Harness
 
 ## 0.23.0 upgrade notes
 
-- **Default surface is the 3+1 set** (`locator_find`, `locator_read`, `locator_status`, deferred `locator_admin`). The pre-0.22 tools are no longer registered; set `legacyTools: true` to restore them (deferred). This also removes the legacy declarations from prompt-caching/`run_code` listings (about 21 KB total instead of 54,764 B).
+- **The default surface is query tools only** (`locator_find`, `locator_read`, `locator_status`, `locator_resolve`, `locator_cite`). `locator_admin` and `capability_*` are not registered unless `enableAdminTools: true`; the pre-0.22 tools additionally need `legacyTools: true` (still deferred). This also removes the legacy declarations from prompt-caching/`run_code` listings (about 21 KB total instead of 54,764 B).
 - **`mode: 'auto'` is a cross-source merge**: symbol exact → body term/BM25 → symbol prefix → name prefix/substring, deduped by identity with `why`/`sources` union; `resolvedMode` can be `mixed`; auto pages use cursor v2, single-source modes keep v1 cursors.
 - **CJK/short terms**: a 1-code-point term is dropped when a longer term exists (`terms-dropped`), 2-code-point terms use FTS + post-filter instead of degrading the whole query, and `includeArchived` is an explicit `locator_find` parameter.
 - **Status brief is honest**: it includes the engine warning, the roots and the content `truncated` flag (ceiling 600 → 1,400 characters).

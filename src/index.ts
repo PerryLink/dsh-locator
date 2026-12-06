@@ -232,7 +232,13 @@ export function apply(ctx: Context, config: Config): void {
     maxChars: budgetChars,
   }))
   ctx.tools.register(makeAgentStatusTool(rt, content, scope))
-  ctx.tools.register(makeAgentAdminTool({ rt, ...(content === undefined ? {} : { content }), ensure: ensureContent }))
+  // Admin layering: query tools are the default surface; write/maintenance
+  // and capability-discovery tools are opt-in, so a default profile never
+  // exposes rebuild/reindex/export (even deferred) or capability_*.
+  const adminTools = config.enableAdminTools === true
+  if (adminTools) {
+    ctx.tools.register(makeAgentAdminTool({ rt, ...(content === undefined ? {} : { content }), ensure: ensureContent }))
+  }
   ctx.tools.register(makeAgentReadTool(rt, content, { scope }))
   ctx.tools.register(makeResolveTool(rt, content, { urlFreshness: config.urlFreshness === true, scope }))
   // Cite detail mode reads session/file anchors through the same stores; pass
@@ -249,18 +255,20 @@ export function apply(ctx: Context, config: Config): void {
       scope,
       budgetChars,
     }))
-    ctx.tools.register(makeRebuildTool(rt))
-    ctx.tools.register(makeExportTool(rt))
-    // locator_explore works with the name index alone; the content half is
-    // added when the profile enables it (same lazy boot hook as find).
-    ctx.tools.register(makeExploreTool(rt, {
-      ...(content === undefined ? {} : { content }),
-      ensure: ensureContent,
-      roots,
-      allowCrossWorkspaceSessions: config.allowCrossWorkspaceSessions,
-      scope,
-      budgetChars,
-    }))
+    if (adminTools) {
+      ctx.tools.register(makeRebuildTool(rt))
+      ctx.tools.register(makeExportTool(rt))
+      // locator_explore works with the name index alone; the content half is
+      // added when the profile enables it (same lazy boot hook as find).
+      ctx.tools.register(makeExploreTool(rt, {
+        ...(content === undefined ? {} : { content }),
+        ensure: ensureContent,
+        roots,
+        allowCrossWorkspaceSessions: config.allowCrossWorkspaceSessions,
+        scope,
+        budgetChars,
+      }))
+    }
   }
   // Capability adapter: read the host's tool registry and skill catalog instead
   // of duplicating discovery. Optional services stay optional.
@@ -269,9 +277,11 @@ export function apply(ctx: Context, config: Config): void {
     tools: ctx.tools as unknown as CapabilitySources['tools'],
     ...(skillsService === undefined ? {} : { skills: skillsService as CapabilitySources['skills'] }),
   }
-  for (const tool of makeCapabilityTools(capabilitySources)) ctx.tools.register(tool)
+  if (adminTools) {
+    for (const tool of makeCapabilityTools(capabilitySources)) ctx.tools.register(tool)
+  }
   if (content !== undefined && config.legacyTools === true) {
-    ctx.tools.register(makeReindexTool(content, ensureContent))
+    if (adminTools) ctx.tools.register(makeReindexTool(content, ensureContent))
     // Symbol data layer (P1-2): outline/symbol/repo_map are read-only views over
     // the additive symbols table and share the same scope + budget rules.
     ctx.tools.register(makeOutlineTool(content, ensureContent, roots, scope, budgetChars))

@@ -204,6 +204,7 @@ dsh plugin --profile web add dsh-locator@0.23.0
 | `contentMaxFiles` / `contentMaxSessions` | `200000` / `1000` | 单次构建文件上限 / 最近会话日志数。 |
 | `notIndexed` / `notSearchable` / `notReadable` | 凭据 / `[]` / `[]` | 隐私围栏；`notReadable` 是硬读取围栏，由 `locator_read`/`resolve`/`cite` 强制执行。 |
 | `legacyTools` | **`false`** | 重新注册 0.22 之前的旧工具（defer）。 |
+| `enableAdminTools` | **`false`** | 注册管理类工具（`locator_admin`、`capability_*`，以及 `legacyTools: true` 时的 `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore`）；默认只注册查询类工具。 |
 | `stateDir` | 平台缓存目录 | 快照/内容库目录；每个 DSH 进程一个。 |
 | `resourcePreset` | `'balanced'` | `eco` / `balanced` / `performance` 预算预设。 |
 
@@ -317,7 +318,7 @@ DeepSeek Harness
 
 ## 0.23.0 升级说明
 
-- **默认工具面是 3+1**（`locator_find`、`locator_read`、`locator_status` + 延后加载的 `locator_admin`）。0.22 之前的旧工具默认不再注册；需要时设 `legacyTools: true`（仍 defer）。这也把旧声明从 prompt-caching/`run_code` 列表里去掉（总计约 21KB，0.22 为 54,764B）。
+- **默认工具面只含查询类**（`locator_find`、`locator_read`、`locator_status`、`locator_resolve`、`locator_cite`）。`locator_admin` 与 `capability_*` 默认不注册，需设 `enableAdminTools: true`；0.22 之前的旧工具另需 `legacyTools: true`（仍 defer）。这也把旧声明从 prompt-caching/`run_code` 列表里去掉（总计约 21KB，0.22 为 54,764B）。
 - **`mode: 'auto'` 改为跨源合并**：symbol exact → body 词/BM25 → symbol prefix → name prefix/substring，按身份去重并合并 `why`/`sources`；`resolvedMode` 可为 `mixed`；auto 页用 cursor v2，单源模式继续 v1 游标。
 - **CJK/短词**：有长词时 1 字符 term 丢弃（`terms-dropped`）；2 字符 term 不再让整个查询退化为 LIKE，改为 FTS + 后置过滤；`includeArchived` 成为 `locator_find` 显式参数。
 - **status brief 不再报喜不报忧**：包含引擎 warning、roots 列表与内容 `truncated`（上限 600 → 1,400 字符）。

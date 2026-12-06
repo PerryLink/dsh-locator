@@ -55,6 +55,7 @@ describe.skipIf(!existsSync(binary))('locator_export', () => {
     const config: Config = {
       enabled: true,
       legacyTools: true,
+      enableAdminTools: true,
       roots: [root],
       excludes: ['node_modules'],
       watch: true,

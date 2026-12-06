@@ -57,6 +57,7 @@ El índice es local: sin llamadas de red, sin telemetría, sin subidas; el plugi
 
 - Un solo sobre (`apiVersion 2026-11`) con 12 códigos de error cerrados, cursores opacos y presupuestos por llamada.
 - Las herramientas antiguas (`locator_search`, `locator_rebuild`, `locator_resolve`, ...) **ya no se registran** por defecto; se restauran con `legacyTools: true` en el perfil.
+- Las herramientas administrativas (`locator_admin`, `capability_*` y, con `legacyTools: true`, `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore`) tampoco se registran por defecto; actívelas con `enableAdminTools: true`.
 - Contrato completo: [docs/agent.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/agent.md).
 
 ## Instalación rápida
@@ -95,9 +96,10 @@ Tablas, método y comandos de reproducción: [docs/performance.md](https://githu
     roots: ['/home/me/Documents', '/home/me/notes']
     contentMaxTotalBytes: 2000000000
     legacyTools: false
+    enableAdminTools: false
 ```
 
-`roots`, `contentIndex`, `contentMaxTotalBytes`, `contentMaxFiles`, `notIndexed`/`notSearchable`/`notReadable`, `legacyTools` y `stateDir` son las claves más usadas; todas están en [docs/config.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/config.md).
+`roots`, `contentIndex`, `contentMaxTotalBytes`, `contentMaxFiles`, `notIndexed`/`notSearchable`/`notReadable`, `legacyTools`, `enableAdminTools` y `stateDir` son las claves más usadas; todas están en [docs/config.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/config.md).
 
 ## Panel y solución de problemas
 
