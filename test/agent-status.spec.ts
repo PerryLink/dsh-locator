@@ -27,7 +27,7 @@ interface FakeRuntimeOptions {
   watchDegraded?: boolean
 }
 
-const ENGINE_VERSION = '0.23.1'
+const ENGINE_VERSION = '0.23.2'
 
 function fakeRuntime(options: FakeRuntimeOptions = {}): LocatorRuntime {
   const roots = options.roots ?? ['/work/a', '/work/b']
