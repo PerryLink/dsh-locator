@@ -74,8 +74,8 @@ describe('last-good profile records', () => {
     const state = tempState()
     if (process.platform !== 'win32') chmodSync(state, 0o755)
     const result = recordLastGoodProfile(state, {
-      packageVersion: '0.23.0',
-      engineVersion: '0.23.0',
+      packageVersion: '0.23.1',
+      engineVersion: '0.23.1',
       roots: ['/tmp/root'],
       contentIndex: true,
       warnings: [],
@@ -87,8 +87,8 @@ describe('last-good profile records', () => {
       expect(modeOf(state)).toBe(0o700)
     }
     const [latest] = readLastGoodProfiles(state)
-    expect(latest?.packageVersion).toBe('0.23.0')
-    expect(latest?.engineVersion).toBe('0.23.0')
+    expect(latest?.packageVersion).toBe('0.23.1')
+    expect(latest?.engineVersion).toBe('0.23.1')
     expect(latest?.stateDir).toBe(state)
     expect(latest?.nodeVersion).toBe(process.version)
     expect(typeof latest?.recordedAt).toBe('string')
@@ -97,7 +97,7 @@ describe('last-good profile records', () => {
 
   it('rotates at most three records and reads them newest first', () => {
     const state = tempState()
-    for (const version of ['0.20.0', '0.21.0', '0.22.0', '0.23.0']) {
+    for (const version of ['0.20.0', '0.21.0', '0.22.0', '0.23.1']) {
       const result = recordLastGoodProfile(state, { packageVersion: version })
       expect(result.written).toBe(true)
     }
@@ -106,24 +106,24 @@ describe('last-good profile records', () => {
     expect(existsSync(join(state, 'last-good-profile.1.json'))).toBe(true)
     expect(existsSync(join(state, 'last-good-profile.2.json'))).toBe(true)
     const records = readLastGoodProfiles(state)
-    expect(records.map(record => record.packageVersion)).toEqual(['0.23.0', '0.22.0', '0.21.0'])
+    expect(records.map(record => record.packageVersion)).toEqual(['0.23.1', '0.22.0', '0.21.0'])
     expect(lastGoodProfilePaths(state)).toHaveLength(3)
   })
 
   it('skips a corrupt rotation slot but keeps the other records', () => {
     const state = tempState()
     recordLastGoodProfile(state, { packageVersion: '0.22.0' })
-    recordLastGoodProfile(state, { packageVersion: '0.23.0' })
+    recordLastGoodProfile(state, { packageVersion: '0.23.1' })
     writeFileSync(join(state, 'last-good-profile.1.json'), '{not json')
     const records = readLastGoodProfiles(state)
-    expect(records.map(record => record.packageVersion)).toEqual(['0.23.0'])
+    expect(records.map(record => record.packageVersion)).toEqual(['0.23.1'])
   })
 
   it('reports instead of throwing when the record cannot be written', () => {
     const base = tempState()
     const blocker = join(base, 'not-a-directory')
     writeFileSync(blocker, 'x')
-    const result = recordLastGoodProfile(blocker, { packageVersion: '0.23.0' })
+    const result = recordLastGoodProfile(blocker, { packageVersion: '0.23.1' })
     expect(result.written).toBe(false)
     expect(result.warning).toMatch(/cannot record last-good profile/)
   })

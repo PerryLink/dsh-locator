@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.0: search names when you remember the name and bodies when you remember the phrase, with the 3+1 agent surface (locator_find, locator_read, locator_status plus deferred locator_admin) and the measured 0.21.1 name-index latencies">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.1: search names when you remember the name and bodies when you remember the phrase, with the 3+1 agent surface (locator_find, locator_read, locator_status plus deferred locator_admin) and the measured 0.21.1 name-index latencies">
 </picture>
 
 # 🔎 dsh-locator
 
-Current version `0.23.0`.
+Current version `0.23.1`.
 
 **Search names when you remember the name, contents when you remember the phrase — then open the file or jump back to the conversation.**
 
 Whole-disk file search for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) with its **own** index: no Everything install, no `es.exe`, one set of tools and one panel across Windows, macOS and Linux.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [![npm version](https://img.shields.io/npm/v/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
@@ -29,7 +29,7 @@ Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.0
+dsh plugin --profile web add dsh-locator@0.23.1
 ```
 
 </div>
@@ -55,7 +55,7 @@ dsh plugin --profile web add dsh-locator@0.23.0
 - [Limitations](#limitations)
 - [Security and privacy](#security-and-privacy)
 - [Version and compatibility](#version-and-compatibility)
-- [0.23.0 upgrade notes](#0230-upgrade-notes)
+- [0.23.1 upgrade notes](#0230-upgrade-notes)
 - [Roadmap](#roadmap)
 - [License](#license)
 
@@ -102,7 +102,7 @@ In short: the **idea** behind Everything (persistent index + structured query) i
 ## Install
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.0
+dsh plugin --profile web add dsh-locator@0.23.1
 ```
 
 - Pin the exact version on release day: `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is involved.
@@ -122,11 +122,11 @@ On first mount the engine indexes the configured roots (default: your home direc
 
 Requests are served **during** the first name scan: search returns the entries indexed so far with `indexing: true`, and the panel footer says the index is still building. Defaults skip `node_modules`, `.git`, `.hg`, `.svn`, `.cache`, `__pycache__`, `.venv`, `venv` and `.next` by name; `excludes` changes the list.
 
-The content index is **lazy**: the first content search starts the build in the background. On a large home directory the first full build takes roughly **4–5 minutes** and the database can be **several GB** (about 3× the body budget: the live 1.74 GB corpus produced a 5.45 GB `content.db`). 0.23.0 adds a disk-space preflight so a rebuild that cannot fit is deferred instead of filling the disk. See [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb).
+The content index is **lazy**: the first content search starts the build in the background. On a large home directory the first full build takes roughly **4–5 minutes** and the database can be **several GB** (about 3× the body budget: the live 1.74 GB corpus produced a 5.45 GB `content.db`). 0.23.1 adds a disk-space preflight so a rebuild that cannot fit is deferred instead of filling the disk. See [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb).
 
 ## The 3+1 agent surface
 
-0.23.0 registers four locator tools: three resident and one deferred:
+0.23.1 registers four locator tools: three resident and one deferred:
 
 | Tool | Resident | What it does |
 |---|---|---|
@@ -144,12 +144,12 @@ Example: `locator_find{query:'retry policy', mode:'auto', limit:10}` → follow 
 
 ## Web panel
 
-Press `Ctrl+Shift+F` anywhere in the Web GUI, or click the magnifier in the conversation header. The panel follows the DSH UI language (`<html lang>`) and defaults to Chinese when no supported tag is present; pin it with a profile `locale` config (`preference: zh`). It uses same-origin routes only — `search`, `content`, `content/rebuild`, `combined`, `status`, `reveal`, `open`, `capabilities` — so it needs no second server and no extra port. 0.23.0 adds the versioned `POST /dsh-locator/v1/{find,read,status}` routes for scripts and other integrations (files-only; `/content*` is deprecated and removed in 0.24.0).
+Press `Ctrl+Shift+F` anywhere in the Web GUI, or click the magnifier in the conversation header. The panel follows the DSH UI language (`<html lang>`) and defaults to Chinese when no supported tag is present; pin it with a profile `locale` config (`preference: zh`). It uses same-origin routes only — `search`, `content`, `content/rebuild`, `combined`, `status`, `reveal`, `open`, `capabilities` — so it needs no second server and no extra port. 0.23.1 adds the versioned `POST /dsh-locator/v1/{find,read,status}` routes for scripts and other integrations (files-only; `/content*` is deprecated and removed in 0.24.0).
 
 - **All three scopes are on by default**: content (bodies + sessions), files and folders; results are grouped **content → files → folders** with a count per group.
 - **Double-click or `Enter` activates a hit**: a session hit opens the conversation and highlights the match; file/folder hits are revealed in the file manager. `Ctrl+Shift+C` copies the path, `Ctrl+O` opens, `Ctrl+Enter` inserts `@file`, `Alt+1–3` toggles the scopes.
 - **Find options**: Normal / Extended / Regex, `Aa` match case, whole word and a current-conversation scope. Regex pauses the content group (names still allow regex) so a keystroke never scans the whole corpus; the current-conversation scope covers indexed messages (about a 2-minute delay for an active session).
-- Content queries need at least three characters in the panel; the agent/API surfaces additionally accept mixed queries with 1–2 character CJK terms (0.23.0). Keyboard: `F3`/`Shift+F3` cycle, `Enter` activates, `Esc` closes; panel text follows `navigator.language`.
+- Content queries need at least three characters in the panel; the agent/API surfaces additionally accept mixed queries with 1–2 character CJK terms (0.23.1). Keyboard: `F3`/`Shift+F3` cycle, `Enter` activates, `Esc` closes; panel text follows `navigator.language`.
 
 ## Find in the conversation (Ctrl+F)
 
@@ -212,7 +212,7 @@ Every key and the config-drift guard are documented in [docs/config.md](https://
 
 ## Performance and resources
 
-Measured on a WSL2 development laptop (warm page cache); your machine will differ with disk, file count, cache state and GC. The last full measurement was 0.21.1/0.22.x on 2026-11-21/22; 0.23.0 keeps the query paths unchanged.
+Measured on a WSL2 development laptop (warm page cache); your machine will differ with disk, file count, cache state and GC. The last full measurement was 0.21.1/0.22.x on 2026-11-21/22; 0.23.1 keeps the query paths unchanged.
 
 | Headline | Value |
 |---|---|
@@ -221,7 +221,7 @@ Measured on a WSL2 development laptop (warm page cache); your machine will diffe
 | Common name queries | func **10.7 ms**, go **6.0 ms**, `*.go` **4.4 ms**, `ext:` **3.3 ms** |
 | Content index | 1.74 GB of bodies in a **5.45 GB** `content.db`; **99.9%** coverage (163,791/163,951 files) |
 | First full content build | ~**4–5 minutes** on a large home directory |
-| Agent prompt cost | **4,408 B** resident declarations (CI gate ≤4,500 B); about **21 KB** total with `legacyTools: false` (0.23.0 pre-release measurement; 0.22 PTC: 54,764 B) |
+| Agent prompt cost | **4,408 B** resident declarations (CI gate ≤4,500 B); about **21 KB** total with `legacyTools: false` (0.23.1 pre-release measurement; 0.22 PTC: 54,764 B) |
 
 Tables, method and reproduction commands: [docs/performance.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/performance.md). The content database is a cache: deleting `stateDir` rebuilds it and never touches the source files.
 
@@ -241,8 +241,8 @@ Windows USN/MFT is **off by default** (`windowsUsn: false`) because the volume i
 |---|---|
 | Tools/panel missing after install | Reload `F5`; check the `web` profile; see [install verification](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#verify-the-install). |
 | Profile reset, bundles lost, huge rebuild | Do **not** delete state; run the read-only doctor (`node scripts/doctor.mjs --print-restore`) and compare `stateDir/last-good-profile.json` — [profile recovery](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#profile-reset-or-lost-bundles). |
-| Upgrade fails on Windows (locked exe) | 0.23.0 copies the engine per version; for older versions quit DSH normally, then install again — [details](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade). |
-| `@latest` installs the old version on release day | Pin the exact version (`dsh-locator@0.23.0`); see [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade). |
+| Upgrade fails on Windows (locked exe) | 0.23.1 copies the engine per version; for older versions quit DSH normally, then install again — [details](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade). |
+| `@latest` installs the old version on release day | Pin the exact version (`dsh-locator@0.23.1`); see [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade). |
 | State directory still there after uninstall | Expected: it is a cache. Delete it manually only while DSH is stopped — [residue](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue). |
 | First content build takes minutes / fills disk | ~4–5 min and about 3× the body budget are normal; lower the budget or free space — [first build](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb). |
 
@@ -259,7 +259,7 @@ pnpm build:engine:all   # or build:engine for the host target
 pnpm check              # typecheck + tests + packaging/install verification
 ```
 
-The engine is a separate Go module under `engine/`; run its tests with `cd engine && go test ./...`. The macOS FSEvents backend needs cgo and is built on macOS CI. Node tests run on Linux and Windows in CI, with a non-blocking macOS smoke job; the six release engines are built on `ubuntu-latest` and `macos-latest`. Test counts and timings change every release — CI and [CHANGELOG.md](CHANGELOG.md) are the source of truth (0.23.0: 32 files / 831 tests; 0.22.0: 26 files / 674 tests; the real terminal recording in `docs/assets/dsh-locator-demo.gif` was captured on 2026-11-21 and shows that day's counts).
+The engine is a separate Go module under `engine/`; run its tests with `cd engine && go test ./...`. The macOS FSEvents backend needs cgo and is built on macOS CI. Node tests run on Linux and Windows in CI, with a non-blocking macOS smoke job; the six release engines are built on `ubuntu-latest` and `macos-latest`. Test counts and timings change every release — CI and [CHANGELOG.md](CHANGELOG.md) are the source of truth (0.23.1: 32 files / 831 tests; 0.22.0: 26 files / 674 tests; the real terminal recording in `docs/assets/dsh-locator-demo.gif` was captured on 2026-11-21 and shows that day's counts).
 
 ## Design
 
@@ -314,10 +314,10 @@ DeepSeek Harness
 ## Version and compatibility
 
 - Node `^22.19.0 || >=24.9.0`; DSH `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0` (see `engines` in `package.json`).
-- Releases are published with GitHub Actions provenance, so the npm package's origin can be verified; Gitee / GitCode are synced by a mirror workflow. GitHub Releases attach the tarball and `sha256sums.txt` since 0.23.0.
+- Releases are published with GitHub Actions provenance, so the npm package's origin can be verified; Gitee / GitCode are synced by a mirror workflow. GitHub Releases attach the tarball and `sha256sums.txt` since 0.23.1.
 - Changelog: [CHANGELOG.md](CHANGELOG.md); questions and reports: [Issues](https://github.com/PerryLink/dsh-locator/issues).
 
-## 0.23.0 upgrade notes
+## 0.23.1 upgrade notes
 
 - **The default surface is query tools only** (`locator_find`, `locator_read`, `locator_status`, `locator_resolve`, `locator_cite`). `locator_admin` and `capability_*` are not registered unless `enableAdminTools: true`; the pre-0.22 tools additionally need `legacyTools: true` (still deferred). This also removes the legacy declarations from prompt-caching/`run_code` listings (about 21 KB total instead of 54,764 B).
 - **`mode: 'auto'` is a cross-source merge**: symbol exact → body term/BM25 → symbol prefix → name prefix/substring, deduped by identity with `why`/`sources` union; `resolvedMode` can be `mixed`; auto pages use cursor v2, single-source modes keep v1 cursors.

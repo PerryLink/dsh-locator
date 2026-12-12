@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.0: busque por nome quando lembra do nome e por conteúdo quando lembra da frase; superfície 3+1 (locator_find, locator_read, locator_status e locator_admin adiado)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.1: busque por nome quando lembra do nome e por conteúdo quando lembra da frase; superfície 3+1 (locator_find, locator_read, locator_status e locator_admin adiado)">
 </picture>
 
 # 🔎 dsh-locator
 
-Versão atual: `0.23.0`.
+Versão atual: `0.23.1`.
 
 **Busque por nome quando lembra do nome e por conteúdo quando lembra da frase; depois abra o arquivo ou volte para a conversa.**
 
 Busca de arquivos em todo o disco para o [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) com **índice próprio**: sem instalar o Everything, sem `es.exe`, com as mesmas ferramentas e o mesmo painel no Windows, macOS e Linux.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [![npm version](https://img.shields.io/npm/v/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
@@ -25,7 +25,7 @@ Busca de arquivos em todo o disco para o [DeepSeek Harness](https://github.com/d
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.0
+dsh plugin --profile web add dsh-locator@0.23.1
 ```
 
 </div>
@@ -46,7 +46,7 @@ Esta página é um resumo; a documentação completa está em inglês em `docs/`
 
 O índice é local: sem chamadas de rede, sem telemetria, sem uploads; o plugin nunca modifica, move ou apaga arquivos indexados.
 
-## A superfície de agentes 3+1 (0.23.0)
+## A superfície de agentes 3+1 (0.23.1)
 
 | Ferramenta | Residente | Função |
 |---|---|---|
@@ -63,7 +63,7 @@ O índice é local: sem chamadas de rede, sem telemetria, sem uploads; o plugin 
 ## Instalação rápida
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.0
+dsh plugin --profile web add dsh-locator@0.23.1
 ```
 
 - Fixe a versão exata no dia do lançamento: `@latest` pode resolver para a versão anterior com `minimumReleaseAge` ou um espelho npm atrasado.
@@ -83,7 +83,7 @@ A busca responde durante o primeiro escaneamento (resultados parciais com `index
 
 ## Desempenho e recursos
 
-Medição mais recente (0.21.1/0.22.x, 2026-11-21/22; 0.23.0 não altera os caminhos de consulta): snapshot de nomes de **35 MB** para 0,48 M de entradas; consultas de nome comuns **10,7 ms / 6,0 ms**; cobertura de conteúdo **99,9%**; `content.db` de **5,45 GB** para 1,74 GB de corpos. Declarações residentes para agentes: **4.136 B** (limite de CI ≤4.500 B); com `legacyTools: false` o total cai para cerca de **21 KB** (0.22: 54.764 B).
+Medição mais recente (0.21.1/0.22.x, 2026-11-21/22; 0.23.1 não altera os caminhos de consulta): snapshot de nomes de **35 MB** para 0,48 M de entradas; consultas de nome comuns **10,7 ms / 6,0 ms**; cobertura de conteúdo **99,9%**; `content.db` de **5,45 GB** para 1,74 GB de corpos. Declarações residentes para agentes: **4.136 B** (limite de CI ≤4.500 B); com `legacyTools: false` o total cai para cerca de **21 KB** (0.22: 54.764 B).
 
 Tabelas, método e comandos de reprodução: [docs/performance.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/performance.md).
 

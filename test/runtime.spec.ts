@@ -282,7 +282,7 @@ describe('windows engine copy', () => {
 
   it('is a no-op outside Windows', () => {
     const { source, state } = fixture()
-    const prepared = prepareEngineBinary(source, state, '0.23.0', 'linux')
+    const prepared = prepareEngineBinary(source, state, '0.23.1', 'linux')
     expect(prepared.path).toBe(source)
     expect(prepared.copied).toBe(false)
     expect(prepared.cleaned).toEqual([])
@@ -296,8 +296,8 @@ describe('windows engine copy', () => {
     mkdirSync(join(state, 'engine', '0.22.3'), { recursive: true })
     writeFileSync(oldCopy, 'old')
 
-    const prepared = prepareEngineBinary(source, state, '0.23.0', 'win32')
-    const expected = join(state, 'engine', '0.23.0', 'indexd.exe')
+    const prepared = prepareEngineBinary(source, state, '0.23.1', 'win32')
+    const expected = join(state, 'engine', '0.23.1', 'indexd.exe')
     expect(prepared.path).toBe(expected)
     expect(prepared.copied).toBe(true)
     expect(existsSync(expected)).toBe(true)
@@ -310,14 +310,14 @@ describe('windows engine copy', () => {
 
   it('reuses a fresh copy and recopies when the package binary changes', () => {
     const { source, state } = fixture()
-    const first = prepareEngineBinary(source, state, '0.23.0', 'win32')
+    const first = prepareEngineBinary(source, state, '0.23.1', 'win32')
     expect(first.copied).toBe(true)
-    const second = prepareEngineBinary(source, state, '0.23.0', 'win32')
+    const second = prepareEngineBinary(source, state, '0.23.1', 'win32')
     expect(second.path).toBe(first.path)
     expect(second.copied).toBe(false)
     // A longer package binary means an in-place upgrade; the copy is refreshed.
     writeFileSync(source, 'MZ'.repeat(4096))
-    const third = prepareEngineBinary(source, state, '0.23.0', 'win32')
+    const third = prepareEngineBinary(source, state, '0.23.1', 'win32')
     expect(third.copied).toBe(true)
     expect(readFileSync(third.path)).toEqual(readFileSync(source))
   })
@@ -333,7 +333,7 @@ describe('windows engine copy', () => {
     const state = mkdtempSync(join(tmpdir(), 'locator-engine-copy-'))
     cleanups.push(() => rmSync(state, { recursive: true, force: true }))
     const missing = join(state, 'missing-indexd.exe')
-    const prepared = prepareEngineBinary(missing, state, '0.23.0', 'win32')
+    const prepared = prepareEngineBinary(missing, state, '0.23.1', 'win32')
     expect(prepared.path).toBe(missing)
     expect(prepared.warning).toMatch(/cannot copy the engine/)
   })

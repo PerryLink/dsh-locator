@@ -59,7 +59,7 @@ function makeFixture(options: {
   mkdirSync(root, { recursive: true })
   const manifest = {
     name: 'dsh-locator',
-    version: '0.23.0',
+    version: '0.23.1',
     type: 'module',
     engines: { node: '^22.19.0 || >=24.9.0', dsh: '>=0.2.1-rc.2 <0.3.0' },
     dsh: { manifestVersion: 1, bundle: { patch: './cordis.patch.yml' }, client: { platform: 'web' } },
@@ -100,7 +100,7 @@ function makeFixture(options: {
     writeFileSync(join(state, 'meta.json'), options.corruptMeta === true
       ? '{not json'
       : JSON.stringify({
-          version: '0.23.0',
+          version: '0.23.1',
           roots: ['/tmp/fixture-root'],
           excludes: [],
           builtAt: new Date().toISOString(),
@@ -121,7 +121,7 @@ function makeFixture(options: {
     }
     // A stale engine lock from a process that already exited.
     const dead = spawnSync(process.execPath, ['-e', '0'])
-    writeFileSync(join(state, 'engine.lock'), JSON.stringify({ pid: dead.pid, procStart: 1, startedAt: Date.now() - 60_000, heartbeatAt: Date.now() - 60_000, version: '0.23.0' }))
+    writeFileSync(join(state, 'engine.lock'), JSON.stringify({ pid: dead.pid, procStart: 1, startedAt: Date.now() - 60_000, heartbeatAt: Date.now() - 60_000, version: '0.23.1' }))
     writeFileSync(join(state, 'last-good-profile.json'), JSON.stringify({
       recordedAt: new Date().toISOString(),
       packageVersion: options.lastGoodVersion ?? packageVersion,

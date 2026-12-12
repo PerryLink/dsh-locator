@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-light.svg" width="100%" alt="dsh-locator 0.23.0：记得名字就搜名字，记得原话就搜正文；默认 3+1 agent 工具面（locator_find、locator_read、locator_status，另加延后加载的 locator_admin），右侧为 0.21.1 名称索引实测延迟">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-light.svg" width="100%" alt="dsh-locator 0.23.1：记得名字就搜名字，记得原话就搜正文；默认 3+1 agent 工具面（locator_find、locator_read、locator_status，另加延后加载的 locator_admin），右侧为 0.21.1 名称索引实测延迟">
 </picture>
 
 # 🔎 dsh-locator
 
-当前版本 `0.23.0`。
+当前版本 `0.23.1`。
 
 **记得名字就搜名字，记得内容就搜内容；找到之后直接打开，或者跳回那次对话。**
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的全盘文件搜索：自带索引，不装 Everything，不依赖 `es.exe`，Windows / macOS / Linux 用同一套工具和同一个面板。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
 
 [![npm version](https://img.shields.io/npm/v/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
@@ -29,7 +29,7 @@
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.0
+dsh plugin --profile web add dsh-locator@0.23.1
 ```
 
 </div>
@@ -55,7 +55,7 @@ dsh plugin --profile web add dsh-locator@0.23.0
 - [限制](#限制)
 - [安全与隐私](#安全与隐私)
 - [版本与兼容性](#版本与兼容性)
-- [0.23.0 升级说明](#0230-升级说明)
+- [0.23.1 升级说明](#0230-升级说明)
 - [路线图](#路线图)
 - [许可证](#许可证)
 
@@ -102,7 +102,7 @@ dsh plugin --profile web add dsh-locator@0.23.0
 ## 安装
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.0
+dsh plugin --profile web add dsh-locator@0.23.1
 ```
 
 - 发版当天请**钉住具体版本**：如果 npm 侧启用了 `minimumReleaseAge` 或镜像滞后，`@latest` 可能仍解析到上一版。
@@ -122,11 +122,11 @@ dsh plugin --profile web add dsh-locator@0.23.0
 
 第一次名称扫描期间搜索照常可用：返回已索引的部分并带 `indexing: true`，面板底栏提示“索引构建中”。默认跳过 `node_modules`、`.git`、`.hg`、`.svn`、`.cache`、`__pycache__`、`.venv`、`venv`、`.next`（按名称匹配，`excludes` 可改）。
 
-内容索引是**惰性**的：第一次内容搜索才开始后台构建。大主目录首次全量构建约需 **4–5 分钟**，内容库可能达到**数 GB**（约为正文预算的 3 倍：实测 1.74GB 正文对应 5.45GB `content.db`）。0.23.0 增加了重建前的磁盘余量预检，放不下时会延后重建而不是把磁盘写满。详见 [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb)。
+内容索引是**惰性**的：第一次内容搜索才开始后台构建。大主目录首次全量构建约需 **4–5 分钟**，内容库可能达到**数 GB**（约为正文预算的 3 倍：实测 1.74GB 正文对应 5.45GB `content.db`）。0.23.1 增加了重建前的磁盘余量预检，放不下时会延后重建而不是把磁盘写满。详见 [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb)。
 
 ## 3+1 agent 工具面
 
-0.23.0 注册四个 locator 工具：三个常驻，一个延后加载：
+0.23.1 注册四个 locator 工具：三个常驻，一个延后加载：
 
 | 工具 | 常驻 | 作用 |
 |---|---|---|
@@ -144,12 +144,12 @@ dsh plugin --profile web add dsh-locator@0.23.0
 
 ## Web 面板
 
-在 Web GUI 里按 `Ctrl+Shift+F`，或者点会话头部的放大镜。面板语言跟随 DSH 界面语言（`<html lang>`），没有有效语言标签时默认中文；可通过 profile 的 `locale` 配置（`preference: zh`）固定。面板只用同源路由——`search`、`content`、`content/rebuild`、`combined`、`status`、`reveal`、`open`、`capabilities`——不另起服务、不占额外端口。0.23.0 新增给脚本/集成用的版本化 `POST /dsh-locator/v1/{find,read,status}`（files-only；`/content*` 已标记 deprecated，0.24.0 删除）。
+在 Web GUI 里按 `Ctrl+Shift+F`，或者点会话头部的放大镜。面板语言跟随 DSH 界面语言（`<html lang>`），没有有效语言标签时默认中文；可通过 profile 的 `locale` 配置（`preference: zh`）固定。面板只用同源路由——`search`、`content`、`content/rebuild`、`combined`、`status`、`reveal`、`open`、`capabilities`——不另起服务、不占额外端口。0.23.1 新增给脚本/集成用的版本化 `POST /dsh-locator/v1/{find,read,status}`（files-only；`/content*` 已标记 deprecated，0.24.0 删除）。
 
 - **默认同时搜索三个范围**：内容（正文 + 会话）、文件、目录；结果按“内容 → 文件 → 目录”分组并显示组内数量。
 - **双击或 `Enter` 激活**：会话命中打开对应会话并高亮；文件/目录在文件管理器中定位。`Ctrl+Shift+C` 复制路径，`Ctrl+O` 打开，`Ctrl+Enter` 插入 `@file`，`Alt+1–3` 切换范围。
 - **查找选项**：普通 / 扩展 / 正则、`Aa` 大小写、全词、当前会话范围。正则模式下内容组自动暂停（文件/目录仍可正则）；当前会话范围只覆盖已落定索引的消息（活跃会话约 2 分钟延迟）。
-- 面板内容查询至少需要 3 个字符；agent/API 侧另外支持 1–2 个字符的 CJK 混排查询（0.23.0）。键盘 `F3`/`Shift+F3` 循环、`Enter` 激活、`Esc` 关闭；面板文案跟随 `navigator.language`。
+- 面板内容查询至少需要 3 个字符；agent/API 侧另外支持 1–2 个字符的 CJK 混排查询（0.23.1）。键盘 `F3`/`Shift+F3` 循环、`Enter` 激活、`Esc` 关闭；面板文案跟随 `navigator.language`。
 
 ## 在会话中查找（Ctrl+F）
 
@@ -212,7 +212,7 @@ dsh plugin --profile web add dsh-locator@0.23.0
 
 ## 性能与资源
 
-在 WSL2 开发笔记本上实测（页缓存已热）；你的机器会因磁盘、文件数、缓存状态与 GC 不同而不同。最近一次完整测量是 0.21.1/0.22.x（2026-11-21/22）；0.23.0 未改查询路径。
+在 WSL2 开发笔记本上实测（页缓存已热）；你的机器会因磁盘、文件数、缓存状态与 GC 不同而不同。最近一次完整测量是 0.21.1/0.22.x（2026-11-21/22）；0.23.1 未改查询路径。
 
 | 关键指标 | 数值 |
 |---|---|
@@ -221,7 +221,7 @@ dsh plugin --profile web add dsh-locator@0.23.0
 | 常见名称查询 | func **10.7ms**、go **6.0ms**、`*.go` **4.4ms**、`ext:` **3.3ms** |
 | 内容索引 | 1.74GB 正文 → **5.45GB** `content.db`；覆盖率 **99.9%**（163,791/163,951 文件） |
 | 首次全量内容构建 | 大主目录约 **4–5 分钟** |
-| Agent prompt 成本 | 常驻声明 **4,408B**（CI 门槛 ≤4,500B）；`legacyTools: false` 时总计约 **21KB**（0.23.0 预发布实测；0.22 的 PTC 为 54,764B） |
+| Agent prompt 成本 | 常驻声明 **4,408B**（CI 门槛 ≤4,500B）；`legacyTools: false` 时总计约 **21KB**（0.23.1 预发布实测；0.22 的 PTC 为 54,764B） |
 
 完整表格、测量方法与复现命令见 [docs/performance.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/performance.md)。内容库是缓存：删除 `stateDir` 只会触发重建，不会动源文件。
 
@@ -241,8 +241,8 @@ Windows USN/MFT 默认关闭（`windowsUsn: false`），因为卷 ioctl 需要�
 |---|---|
 | 装完没有工具/面板 | 刷新 F5；确认装进 `web` profile；见 [安装校验](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#verify-the-install)。 |
 | profile 被重置、bundle 丢失、突然大重建 | **不要删** state；跑只读 doctor（`node scripts/doctor.mjs --print-restore`）并对比 `stateDir/last-good-profile.json`——见 [profile 恢复](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#profile-reset-or-lost-bundles)。 |
-| Windows 升级报文件占用 | 0.23.0 已改为按版本复制引擎；旧版本请正常退出 DSH 后再装——见 [说明](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade)。 |
-| 发版当天 `@latest` 装到旧版 | 钉住具体版本（`dsh-locator@0.23.0`）；见 [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade)。 |
+| Windows 升级报文件占用 | 0.23.1 已改为按版本复制引擎；旧版本请正常退出 DSH 后再装——见 [说明](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade)。 |
+| 发版当天 `@latest` 装到旧版 | 钉住具体版本（`dsh-locator@0.23.1`）；见 [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade)。 |
 | 卸载后状态目录还在 | 正常：它是缓存。DSH 停止后手动删除即可——见 [卸载残留](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue)。 |
 | 首次内容构建很久 / 占盘大 | 约 4–5 分钟、正文预算 3 倍属正常；调小预算或腾出磁盘——见 [首次构建](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb)。 |
 
@@ -259,7 +259,7 @@ pnpm build:engine:all   # 或 build:engine 只构建当前平台
 pnpm check              # typecheck + 测试 + 打包/安装校验
 ```
 
-Go 引擎在 `engine/` 下，测试用 `cd engine && go test ./...`。macOS 的 FSEvents 版本需要 cgo，由 macOS CI 构建。Node 测试在 Linux 与 Windows 的 CI 上运行，macOS 有一个非阻塞 smoke job；六个发布引擎分别在 `ubuntu-latest` / `macos-latest` 构建。测试数量与耗时每次发版都会变，以 CI 与 [CHANGELOG.md](CHANGELOG.md) 为准（0.23.0：32 个文件 / 831 个用例；0.22.0：26 个文件 / 674 个用例；`docs/assets/dsh-locator-demo.gif` 是 2026-11-21 的真实终端录制，显示的是当天数量）。
+Go 引擎在 `engine/` 下，测试用 `cd engine && go test ./...`。macOS 的 FSEvents 版本需要 cgo，由 macOS CI 构建。Node 测试在 Linux 与 Windows 的 CI 上运行，macOS 有一个非阻塞 smoke job；六个发布引擎分别在 `ubuntu-latest` / `macos-latest` 构建。测试数量与耗时每次发版都会变，以 CI 与 [CHANGELOG.md](CHANGELOG.md) 为准（0.23.1：32 个文件 / 831 个用例；0.22.0：26 个文件 / 674 个用例；`docs/assets/dsh-locator-demo.gif` 是 2026-11-21 的真实终端录制，显示的是当天数量）。
 
 ## 设计
 
@@ -313,10 +313,10 @@ DeepSeek Harness
 ## 版本与兼容性
 
 - Node `^22.19.0 || >=24.9.0`；DSH `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`（见 `package.json` 的 `engines`）。
-- 发布带 GitHub Actions provenance，可校验 npm 包来源；Gitee / GitCode 由 mirror workflow 同步。0.23.0 起 GitHub Release 附带 tarball 与 `sha256sums.txt`。
+- 发布带 GitHub Actions provenance，可校验 npm 包来源；Gitee / GitCode 由 mirror workflow 同步。0.23.1 起 GitHub Release 附带 tarball 与 `sha256sums.txt`。
 - 变更记录：[CHANGELOG.md](CHANGELOG.md)；问题反馈：[Issues](https://github.com/PerryLink/dsh-locator/issues)。
 
-## 0.23.0 升级说明
+## 0.23.1 升级说明
 
 - **默认工具面只含查询类**（`locator_find`、`locator_read`、`locator_status`、`locator_resolve`、`locator_cite`）。`locator_admin` 与 `capability_*` 默认不注册，需设 `enableAdminTools: true`；0.22 之前的旧工具另需 `legacyTools: true`（仍 defer）。这也把旧声明从 prompt-caching/`run_code` 列表里去掉（总计约 21KB，0.22 为 54,764B）。
 - **`mode: 'auto'` 改为跨源合并**：symbol exact → body 词/BM25 → symbol prefix → name prefix/substring，按身份去重并合并 `why`/`sources`；`resolvedMode` 可为 `mixed`；auto 页用 cursor v2，单源模式继续 v1 游标。

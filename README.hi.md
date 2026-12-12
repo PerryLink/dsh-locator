@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.0: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; 3+1 एजेंट सतह (locator_find, locator_read, locator_status और विलंबित locator_admin)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.1: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; 3+1 एजेंट सतह (locator_find, locator_read, locator_status और विलंबित locator_admin)">
 </picture>
 
 # 🔎 dsh-locator
 
-वर्तमान संस्करण: `0.23.0`।
+वर्तमान संस्करण: `0.23.1`।
 
 **नाम याद है तो नाम से खोजें, बात याद है तो सामग्री से खोजें; फिर फ़ाइल खोलें या उसी बातचीत पर वापस जाएँ।**
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) के लिए पूरे डिस्क की फ़ाइल खोज, **अपने ही इंडेक्स** के साथ: Everything इंस्टॉल करने की ज़रूरत नहीं, `es.exe` पर निर्भरता नहीं, Windows / macOS / Linux पर एक ही टूल और एक ही पैनल।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05)।
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12)।
 
 [![npm version](https://img.shields.io/npm/v/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
@@ -25,7 +25,7 @@
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.0
+dsh plugin --profile web add dsh-locator@0.23.1
 ```
 
 </div>
@@ -46,7 +46,7 @@ dsh plugin --profile web add dsh-locator@0.23.0
 
 इंडेक्स पूरी तरह स्थानीय है: कोई नेटवर्क कॉल नहीं, टेलीमेट्री नहीं, अपलोड नहीं; प्लगइन इंडेक्स की गई फ़ाइलों को कभी नहीं बदलता, हटाता या स्थानांतरित करता।
 
-## 3+1 एजेंट सतह (0.23.0)
+## 3+1 एजेंट सतह (0.23.1)
 
 | टूल | निवासी | कार्य |
 |---|---|---|
@@ -63,7 +63,7 @@ dsh plugin --profile web add dsh-locator@0.23.0
 ## त्वरित इंस्टॉल
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.0
+dsh plugin --profile web add dsh-locator@0.23.1
 ```
 
 - रिलीज़ के दिन सटीक संस्करण पिन करें: `minimumReleaseAge` या धीमे npm मिरर के कारण `@latest` पिछला संस्करण ला सकता है।
@@ -83,7 +83,7 @@ dsh plugin --profile web add dsh-locator@0.23.0
 
 ## प्रदर्शन और संसाधन
 
-नवीनतम माप (0.21.1/0.22.x, 2026-11-21/22; 0.23.0 क्वेरी पथ नहीं बदलता): 0.48M प्रविष्टियों के लिए **35 MB** नाम स्नैपशॉट; सामान्य नाम क्वेरी **10.7 ms / 6.0 ms**; सामग्री कवरेज **99.9%**; 1.74 GB बॉडी के लिए **5.45 GB** `content.db`। एजेंट घोषणाएँ: **4,136 B** (CI सीमा ≤4,500 B); `legacyTools: false` के साथ कुल लगभग **21 KB** (0.22: 54,764 B)।
+नवीनतम माप (0.21.1/0.22.x, 2026-11-21/22; 0.23.1 क्वेरी पथ नहीं बदलता): 0.48M प्रविष्टियों के लिए **35 MB** नाम स्नैपशॉट; सामान्य नाम क्वेरी **10.7 ms / 6.0 ms**; सामग्री कवरेज **99.9%**; 1.74 GB बॉडी के लिए **5.45 GB** `content.db`। एजेंट घोषणाएँ: **4,136 B** (CI सीमा ≤4,500 B); `legacyTools: false` के साथ कुल लगभग **21 KB** (0.22: 54,764 B)।
 
 तालिकाएँ, विधि और पुनरुत्पादन कमांड: [docs/performance.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/performance.md)।
 

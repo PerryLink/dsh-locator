@@ -29,7 +29,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const SCRIPT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const DOC_VERSION = '0.23.0'
+const DOC_VERSION = '0.23.1'
 const IS_WINDOWS = process.platform === 'win32'
 
 /** All six engine payloads every published package must ship. */
