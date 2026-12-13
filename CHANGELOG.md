@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## 0.24.0 — 2026-12-13
+
+- **Whole-disk `@file` completion**: when DSH mounts `ctx.fileReferences`, the
+  locator wraps the existing provider and fills the completion slots the
+  workspace provider left free with name-index hits from every configured
+  root. Workspace candidates stay first; only bare queries of two or more
+  characters are probed; directory-scoped queries are untouched. Failures
+  degrade to the workspace provider. `fileReferenceAugment: false` restores
+  workspace-only completion; no content/schema rebuild is required.
+- Tests: 33 files / 842 tests.
+
 ## 0.23.5 — 2026-12-13
 
 - Read status: when a session log is gone and the body comes from the content

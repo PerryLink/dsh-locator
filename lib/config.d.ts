@@ -236,6 +236,13 @@ export interface Config {
     binaryPath: string;
     /** Maximum hits one search returns. */
     maxResults: number;
+    /**
+     * Augment DSH `@file` completion with whole-disk name-index results.
+     * Keeps the workspace provider first and fills the remaining slots with
+     * locator hits (bare queries only; directory-scoped queries stay local).
+     * Default true; set false to restore the workspace-only completion.
+     */
+    fileReferenceAugment?: boolean;
     /** How long a cold index build may take before the plugin reports failure. */
     startupTimeoutMs: number;
     /** Per-request deadline for the engine. */

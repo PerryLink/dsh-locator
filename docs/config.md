@@ -37,6 +37,7 @@ The defaults below are the ones in 0.23.0. `resourcePreset` is applied on top of
 | `resourcePreset` | `'balanced'` | `eco` / `balanced` / `performance` budget preset; explicit keys win (see [Resource presets](#resource-presets)). |
 | `binaryPath` | `''` | Custom engine binary instead of the bundled `bin/<platform>/indexd[.exe]`. |
 | `maxResults` | `100` | Page-size cap for the legacy search surface. |
+| `fileReferenceAugment` | `true` | Fill DSH `@file` completion with whole-disk name hits; workspace candidates stay first, and directory-scoped queries are untouched. Set `false` to restore workspace-only completion. |
 | `startupTimeoutMs` | `120000` | Engine startup deadline. |
 | `requestTimeoutMs` | `15000` | Engine request deadline. |
 | `httpConnectionOptional` | `false` | Let the panel routes operate without the host `connection` service (still behind the host's request authentication and same-origin check). |
