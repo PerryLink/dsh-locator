@@ -414,6 +414,14 @@ describe('locator_resolve — lifecycle status (P0-2)', () => {
     const missing = await missingTool.execute({ ref, mode: 'excerpt' }, exec()) as { ok: boolean; status?: string; warnings?: string[] }
     expect(missing).toMatchObject({ ok: true, status: 'missing' })
     expect(missing.warnings).toContain('event-log-unavailable')
+    const cachedTool = makeResolveTool(runtime([]), fakeContent({
+      authorizedSessionIds: () => new Set(['caller-session', 'target-session']),
+      sessionEventBody: async () => undefined,
+      sessionEventCachedBody: async () => 'cached event body',
+    }))
+    const cached = await cachedTool.execute({ ref, mode: 'excerpt', maxBytes: 40 }, exec()) as { ok: boolean; status?: string; excerpt?: string; warnings?: string[] }
+    expect(cached).toMatchObject({ ok: true, status: 'stale', excerpt: 'cached event body' })
+    expect(cached.warnings).toContain('event-log-cached')
   })
 })
 
@@ -501,6 +509,15 @@ describe('locator_cite — detail mode (P0-2)', () => {
     expect(value.citations?.[0]?.markdown).toContain('> event evidence body')
     expect(value.warnings).toBeUndefined()
     expect(validateJsonSchemaValue(schemaOf(tool), value)).toEqual([])
+    const cached = await makeCiteTool({
+      content: fakeContent({
+        authorizedSessionIds: () => new Set(['caller-session', 'target-session']),
+        sessionEventBody: async () => undefined,
+        sessionEventCachedBody: async () => 'cached event evidence',
+      }),
+    }).execute({ refs: [ref], detail: 'exact' }, exec()) as { citations?: Array<{ kind?: string; exact?: string; status?: string }>; warnings?: string[] }
+    expect(cached.citations?.[0]).toMatchObject({ kind: 'session-event', exact: 'cached event evidence', status: 'stale' })
+    expect(cached.warnings).toContain('event-log-cached')
     const denied = await makeCiteTool({
       content: fakeContent({
         authorizedSessionIds: () => new Set(['caller-session']),
@@ -735,4 +752,3 @@ describe('locator_resolve — URL freshness persistence', () => {
     }
   })
 })
-

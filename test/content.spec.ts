@@ -2515,6 +2515,33 @@ describe('session streaming and tail refresh (P1-6)', () => {
     expect(body).toContain('TAIL-FIRST')
   })
 
+  it('falls back to the indexed message body after the session log is removed', async () => {
+    const sessions = mkdtempSync(join(tmpdir(), 'locator-cached-sessions-'))
+    const state = mkdtempSync(join(tmpdir(), 'locator-cached-state-'))
+    cleanups.push(() => rmSync(sessions, { recursive: true, force: true }), () => rmSync(state, { recursive: true, force: true }))
+    const dir = join(sessions, '--workspace--', 'session-cached')
+    mkdirSync(dir, { recursive: true })
+    const log = join(dir, 'session.v4.jsonl.zstd')
+    writeFileSync(log, Buffer.concat([
+      sessionFrame(sessionHeader('session-cached')),
+      sessionFrame(userMessage('m-cache', 'CACHED-MARKER body')),
+    ]))
+    const runtime = { dump: async () => ({ entries: [], next: 0, done: true }) } as unknown as LocatorRuntime
+    const content = new ContentIndex(runtime, { stateDir: state, sessionDirs: [sessions], maxFileBytes: 1_000_000, maxTotalBytes: 0, maxFiles: 100, maxSessions: 10 })
+    cleanups.push(() => content.close())
+    content.start()
+    await settle(content)
+    const db = new DatabaseSync(join(state, 'content.db'), { readOnly: true })
+    const row = db.prepare("SELECT seq FROM refs WHERE session_id = ? AND kind = 'session-event' LIMIT 1").get('session-cached') as { seq?: number } | undefined
+    db.close()
+    expect(typeof row?.seq).toBe('number')
+    const seq = Number(row?.seq)
+    expect(content.sessionEventCachedBody('session-cached', seq)).toContain('CACHED-MARKER')
+    rmSync(log)
+    expect(await content.sessionEventBody('session-cached', seq)).toBeUndefined()
+    expect(content.sessionEventCachedBody('session-cached', seq)).toContain('CACHED-MARKER')
+  })
+
   it('re-reads a rewritten log and keeps old rows when the rewrite is unreadable', async () => {
     const sessions = mkdtempSync(join(tmpdir(), 'locator-rewrite-sessions-'))
     const state = mkdtempSync(join(tmpdir(), 'locator-rewrite-state-'))

@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.3: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; 3+1 एजेंट सतह (locator_find, locator_read, locator_status और विलंबित locator_admin)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.4: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; 3+1 एजेंट सतह (locator_find, locator_read, locator_status और विलंबित locator_admin)">
 </picture>
 
 # 🔎 dsh-locator
 
-वर्तमान संस्करण: `0.23.3`।
+वर्तमान संस्करण: `0.23.4`।
 
 **नाम याद है तो नाम से खोजें, बात याद है तो सामग्री से खोजें; फिर फ़ाइल खोलें या उसी बातचीत पर वापस जाएँ।**
 
@@ -25,7 +25,7 @@
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.3
+dsh plugin --profile web add dsh-locator@0.23.4
 ```
 
 </div>
@@ -63,7 +63,7 @@ dsh plugin --profile web add dsh-locator@0.23.3
 ## त्वरित इंस्टॉल
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.3
+dsh plugin --profile web add dsh-locator@0.23.4
 ```
 
 - रिलीज़ के दिन सटीक संस्करण पिन करें: `minimumReleaseAge` या धीमे npm मिरर के कारण `@latest` पिछला संस्करण ला सकता है।

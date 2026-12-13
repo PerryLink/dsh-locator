@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## 0.23.4 — 2026-12-13
+
+- Session evidence: `locator_read` and `locator_cite` now fall back to the
+  indexed message body when the session log has been removed, instead of
+  answering `event-log-unavailable`; the citation is marked `stale` with
+  `event-log-cached`. The content index keeps those rows after DSH deletes a
+  session directory, so previously indexed evidence stays readable.
+- Tests: cached-body regression coverage for the content index, `locator_resolve`
+  and `locator_cite`; the suite is 32 files / 835 tests.
+
 ## 0.23.3 — 2026-12-13
 
 - Compatibility: admit the DeepSeek Harness 0.3 line (`>=0.3.0-0 <0.4.0-0`) in

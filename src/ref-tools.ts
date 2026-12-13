@@ -594,9 +594,14 @@ export function makeResolveTool(rt: LocatorRuntime, content?: ContentIndex, opti
         const allowed = content.authorizedSessionIds(caller.cwd, caller.sessionId)
         if (!allowed.has(parsed.sessionId)) return deniedResult(parsed, 'session-event')
         const indexedAt = content.sessionIndexedMtime(parsed.sessionId)
-        const raw = mode === 'excerpt' ? await content.sessionEventBody(parsed.sessionId, parsed.seq, maxBytes * 2) : undefined
+        let raw = mode === 'excerpt' ? await content.sessionEventBody(parsed.sessionId, parsed.seq, maxBytes * 2) : undefined
+        let cached = false
+        if (mode === 'excerpt' && raw === undefined && typeof content.sessionEventCachedBody === 'function') {
+          const fallback = await content.sessionEventCachedBody(parsed.sessionId, parsed.seq, maxBytes)
+          if (fallback !== undefined) { raw = fallback; cached = true }
+        }
         const excerpt = raw?.slice(0, maxBytes)
-        const status: RefStatus = mode === 'excerpt' ? (raw === undefined ? 'missing' : 'fresh') : (indexedAt === undefined ? 'unknown' : 'fresh')
+        const status: RefStatus = mode === 'excerpt' ? (raw === undefined ? 'missing' : cached ? 'stale' : 'fresh') : (indexedAt === undefined ? 'unknown' : 'fresh')
         return {
           ok: true as const,
           ref: parsed.ref,
@@ -610,7 +615,7 @@ export function makeResolveTool(rt: LocatorRuntime, content?: ContentIndex, opti
           ...(excerpt === undefined ? {} : { anchor: { charStart: 0, charEnd: excerpt.length } }),
           permissions: { read: 'allowed' as const, visibility: 'session' as const, reason: 'caller workspace authorization' },
           ...(excerpt === undefined ? {} : { excerpt }),
-          warnings: raw === undefined && mode === 'excerpt' ? ['event-log-unavailable'] : [],
+          warnings: raw === undefined && mode === 'excerpt' ? ['event-log-unavailable'] : cached ? ['event-log-cached'] : [],
         }
       }
       if (parsed.kind === 'spill') {
@@ -972,14 +977,20 @@ async function citationDetail(
       return { fields, warnings }
     }
     const raw = await options.content.sessionEventBody(parsed.sessionId, parsed.seq, Math.min(65536, Math.max(8192, maxBytes * 8)))
-    const text = raw === undefined ? undefined : exactFromEventLine(raw)
+    let text = raw === undefined ? undefined : exactFromEventLine(raw)
+    let cached = false
+    if (text === undefined && typeof options.content.sessionEventCachedBody === 'function') {
+      const fallback = await options.content.sessionEventCachedBody(parsed.sessionId, parsed.seq, maxBytes)
+      if (fallback !== undefined) { text = fallback; cached = true }
+    }
     fields.checkedAt = observedAt
     if (text === undefined) {
       fields.status = 'missing'
       warnings.push(raw === undefined ? 'event-log-unavailable' : 'event-text-unavailable')
       return { fields, warnings }
     }
-    fields.status = 'fresh'
+    fields.status = cached ? 'stale' : 'fresh'
+    if (cached) warnings.push('event-log-cached')
     fields.exact = text.slice(0, maxBytes)
     return { fields, warnings }
   }
@@ -1160,4 +1171,3 @@ export function buildUrlRef(raw: string): string {
 export function sessionIdOf(ref: string): string | undefined {
   return decodeSessionRef(ref)
 }
-

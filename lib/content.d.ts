@@ -1209,12 +1209,26 @@ export declare class ContentIndex {
     /**
      * Read one event by sequence from the local session log, for refs resolution.
      * The header is the first physical line, so event `seq` is line `seq + 1`.
+     * When the log has been removed, callers fall back to
+     * {@link sessionEventCachedBody} for the indexed message body.
      * @param sessionId - session id.
      * @param seq - event sequence.
      * @param maxChars - cap on the returned JSON line.
      * @returns the raw event line, or undefined when the session/log is unavailable.
      */
     sessionEventBody(sessionId: string, seq: number, maxChars?: number): Promise<string | undefined>;
+    /**
+     * Cached message text for one session event whose log is gone.
+     *
+     * The content index keeps the message body even after DSH removes a session
+     * log. `refs` maps the event sequence to its message id, so a citation can
+     * still quote the indexed body instead of failing as `event-log-unavailable`.
+     * @param sessionId - session id.
+     * @param seq - event sequence.
+     * @param maxChars - cap on the returned body.
+     * @returns the cached body, or undefined when the event/message is not indexed.
+     */
+    sessionEventCachedBody(sessionId: string, seq: number, maxChars?: number): string | undefined;
     /** The mtime recorded for one session log in `sources`. */
     sessionIndexedMtime(sessionId: string): number | undefined;
     sessionRoots(): string[];

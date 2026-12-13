@@ -4859,6 +4859,8 @@ export class ContentIndex {
   /**
    * Read one event by sequence from the local session log, for refs resolution.
    * The header is the first physical line, so event `seq` is line `seq + 1`.
+   * When the log has been removed, callers fall back to
+   * {@link sessionEventCachedBody} for the indexed message body.
    * @param sessionId - session id.
    * @param seq - event sequence.
    * @param maxChars - cap on the returned JSON line.
@@ -4881,6 +4883,28 @@ export class ContentIndex {
         }
       }
       return undefined
+    } catch { return undefined }
+  }
+
+  /**
+   * Cached message text for one session event whose log is gone.
+   *
+   * The content index keeps the message body even after DSH removes a session
+   * log. `refs` maps the event sequence to its message id, so a citation can
+   * still quote the indexed body instead of failing as `event-log-unavailable`.
+   * @param sessionId - session id.
+   * @param seq - event sequence.
+   * @param maxChars - cap on the returned body.
+   * @returns the cached body, or undefined when the event/message is not indexed.
+   */
+  sessionEventCachedBody(sessionId: string, seq: number, maxChars = 16 * 1024): string | undefined {
+    if (!Number.isInteger(seq) || seq < 0 || this.db === null) return undefined
+    try {
+      const row = this.db.prepare("SELECT message_id AS messageId FROM refs WHERE session_id = ? AND seq = ? AND kind = 'session-event' LIMIT 1").get(sessionId, seq) as { messageId?: unknown } | undefined
+      const messageId = row?.messageId
+      if (typeof messageId !== 'string' || messageId === '') return undefined
+      const body = this.sessionBody(sessionId, messageId)
+      return body === undefined ? undefined : body.slice(0, Math.max(128, maxChars))
     } catch { return undefined }
   }
 
