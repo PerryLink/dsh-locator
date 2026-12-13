@@ -329,6 +329,20 @@ describe('locator_read session-event refs', () => {
     expect(validateJsonSchemaValue(schemaOf(tool), value)).toEqual([])
   })
 
+  it('marks a cached event excerpt stale when the log is gone', async () => {
+    const ref = sessionEventRef({ sessionId, seq: 3 })
+    const tool = makeAgentReadTool(runtime([]), fakeContent({
+      authorizedSessionIds: () => new Set([sessionId]),
+      sessionEventBody: async () => undefined,
+      sessionEventCachedBody: async () => 'cached event text',
+    }))
+    const value = await tool.execute({ ref, as: 'excerpt' }, exec()) as ReadValueView
+    expect(value.ok).toBe(true)
+    expect(value.items?.[0]).toMatchObject({ kind: 'session-event', excerpt: 'cached event text', status: 'stale', freshness: { state: 'stale' } })
+    expect(value.items?.[0]?.warnings).toContain('event-log-cached')
+    expect(validateJsonSchemaValue(schemaOf(tool), value)).toEqual([])
+  })
+
   it('renders event text as a quoted citation', async () => {
     const ref = sessionEventRef({ sessionId, seq: 3 })
     const tool = eventTool()

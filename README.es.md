@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.4: busca por nombre cuando recuerdas el nombre y por contenido cuando recuerdas la frase; superficie 3+1 (locator_find, locator_read, locator_status y locator_admin diferido)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.5: busca por nombre cuando recuerdas el nombre y por contenido cuando recuerdas la frase; superficie 3+1 (locator_find, locator_read, locator_status y locator_admin diferido)">
 </picture>
 
 # 🔎 dsh-locator
 
-Versión actual: `0.23.4`.
+Versión actual: `0.23.5`.
 
 **Busca por nombre cuando recuerdas el nombre y por contenido cuando recuerdas la frase; después abre el archivo o vuelve a la conversación.**
 
@@ -25,7 +25,9 @@ Búsqueda de archivos en todo el disco para [DeepSeek Harness](https://github.co
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.4
+# npm 0.23.x is pending; install the GitHub Release tarball
+curl -L -o dsh-locator-0.23.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.23.5/dsh-locator-0.23.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.23.5.tgz
 ```
 
 </div>
@@ -63,7 +65,9 @@ El índice es local: sin llamadas de red, sin telemetría, sin subidas; el plugi
 ## Instalación rápida
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.4
+# npm 0.23.x is pending; install the GitHub Release tarball
+curl -L -o dsh-locator-0.23.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.23.5/dsh-locator-0.23.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.23.5.tgz
 ```
 
 - Fija la versión exacta el día del lanzamiento: `@latest` puede resolver a la versión anterior con `minimumReleaseAge` o un espejo npm retrasado.

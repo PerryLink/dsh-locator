@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## 0.23.5 — 2026-12-13
+
+- Read status: when a session log is gone and the body comes from the content
+  cache, `locator_read` now inherits the citation's `stale` status,
+  `freshness.state` and `event-log-cached` warning instead of reporting
+  `fresh`.
+- Docs: the READMEs and install page now use the GitHub Release tarball while
+  npm 0.23.x remains unpublished (the registry token is still unavailable);
+  the exact release is pinned as `v0.23.5`.
+- Tests: 32 files / 836 tests.
+
 ## 0.23.4 — 2026-12-13
 
 - Session evidence: `locator_read` and `locator_cite` now fall back to the

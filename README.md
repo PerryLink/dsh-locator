@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-light.svg" width="100%" alt="dsh-locator 0.23.4：记得名字就搜名字，记得原话就搜正文；默认 3+1 agent 工具面（locator_find、locator_read、locator_status，另加延后加载的 locator_admin），右侧为 0.21.1 名称索引实测延迟">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-light.svg" width="100%" alt="dsh-locator 0.23.5：记得名字就搜名字，记得原话就搜正文；默认 3+1 agent 工具面（locator_find、locator_read、locator_status，另加延后加载的 locator_admin），右侧为 0.21.1 名称索引实测延迟">
 </picture>
 
 # 🔎 dsh-locator
 
-当前版本 `0.23.4`。
+当前版本 `0.23.5`。
 
 **记得名字就搜名字，记得内容就搜内容；找到之后直接打开，或者跳回那次对话。**
 
@@ -29,7 +29,9 @@
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.4
+# npm 0.23.x 尚未发布；先下载 GitHub Release tarball
+curl -L -o dsh-locator-0.23.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.23.5/dsh-locator-0.23.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.23.5.tgz
 ```
 
 </div>
@@ -102,7 +104,9 @@ dsh plugin --profile web add dsh-locator@0.23.4
 ## 安装
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.4
+# npm 0.23.x 尚未发布；先下载 GitHub Release tarball
+curl -L -o dsh-locator-0.23.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.23.5/dsh-locator-0.23.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.23.5.tgz
 ```
 
 - 发版当天请**钉住具体版本**：如果 npm 侧启用了 `minimumReleaseAge` 或镜像滞后，`@latest` 可能仍解析到上一版。
@@ -242,7 +246,7 @@ Windows USN/MFT 默认关闭（`windowsUsn: false`），因为卷 ioctl 需要�
 | 装完没有工具/面板 | 刷新 F5；确认装进 `web` profile；见 [安装校验](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#verify-the-install)。 |
 | profile 被重置、bundle 丢失、突然大重建 | **不要删** state；跑只读 doctor（`node scripts/doctor.mjs --print-restore`）并对比 `stateDir/last-good-profile.json`——见 [profile 恢复](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#profile-reset-or-lost-bundles)。 |
 | Windows 升级报文件占用 | 0.23.2 已改为按版本复制引擎；旧版本请正常退出 DSH 后再装——见 [说明](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade)。 |
-| 发版当天 `@latest` 装到旧版 | 钉住具体版本（`dsh-locator@0.23.4`）；见 [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade)。 |
+| 发版当天 `@latest` 装到旧版 | 钉住具体版本（`v0.23.5`）；见 [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade)。 |
 | 卸载后状态目录还在 | 正常：它是缓存。DSH 停止后手动删除即可——见 [卸载残留](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue)。 |
 | 首次内容构建很久 / 占盘大 | 约 4–5 分钟、正文预算 3 倍属正常；调小预算或腾出磁盘——见 [首次构建](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb)。 |
 

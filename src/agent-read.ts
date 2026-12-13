@@ -153,7 +153,8 @@ interface ResolvedView {
 /** The locator_cite result view this module consumes. */
 interface CiteView {
   ok?: boolean
-  citations?: Array<{ markdown?: string; exact?: string; fallback?: string }>
+  citations?: Array<{ markdown?: string; exact?: string; fallback?: string; status?: RefStatus; checkedAt?: number; title?: string; visibility?: string }>
+  warnings?: string[]
   error?: string
 }
 
@@ -353,13 +354,27 @@ async function readRef(rawRef: string, mode: ReadMode, lineArg: number | undefin
   if (mode === 'meta') return { ok: true, item: { ...base, ...metaFieldsOf(parsed, resolved, lineArg) }, dropped: 0 }
   if (parsed.kind === 'session-event') {
     const citation = await citeView(ctx, [ref], 'exact', maxBytes)
-    const exact = citation?.citations?.[0]?.exact
+    const citationItem = citation?.citations?.[0]
+    const exact = citationItem?.exact
     if (typeof exact !== 'string' || exact === '') {
       return { ok: false, targetKind: 'ref', target: ref, error: errorInfo(AGENT_ERROR_CODES.notFound, 'the session event has no readable text', { remediation: 'The event log may be unavailable; call locator_status to check the content index.' }) }
     }
-    const markdown = citation?.citations?.[0]?.markdown
+    const markdown = citationItem?.markdown
+    // A cached body comes from the content database after DSH removed the log;
+    // inherit the citation's lifecycle instead of reporting the stale source as
+    // fresh. The resolve row only saw that the indexed source existed.
+    const citationStatus = citationItem?.status
+    const freshnessState = citationStatus === 'fresh' ? 'fresh'
+      : citationStatus === 'stale' ? 'stale'
+      : citationStatus === 'missing' ? 'missing'
+      : citationStatus === undefined ? undefined : 'unknown'
+    const warnings = [...new Set([...(base.warnings ?? []), ...(citation?.warnings ?? [])])]
     const item: ReadItem = {
       ...base,
+      ...(citationStatus === undefined ? {} : { status: citationStatus }),
+      ...(citationItem?.checkedAt === undefined ? {} : { checkedAt: citationItem.checkedAt }),
+      ...(freshnessState === undefined ? {} : { freshness: { state: freshnessState, observedAt: citationItem?.checkedAt ?? Date.now() } }),
+      ...(warnings.length === 0 ? {} : { warnings }),
       ...(parsed.seq === undefined ? {} : { seq: parsed.seq }),
       ...(resolved.provenance?.sessionId === undefined ? {} : { sessionId: resolved.provenance.sessionId }),
       excerpt: exact,
