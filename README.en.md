@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.2: search names when you remember the name and bodies when you remember the phrase, with the 3+1 agent surface (locator_find, locator_read, locator_status plus deferred locator_admin) and the measured 0.21.1 name-index latencies">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.23.3: search names when you remember the name and bodies when you remember the phrase, with the 3+1 agent surface (locator_find, locator_read, locator_status plus deferred locator_admin) and the measured 0.21.1 name-index latencies">
 </picture>
 
 # 🔎 dsh-locator
 
-Current version `0.23.2`.
+Current version `0.23.3`.
 
 **Search names when you remember the name, contents when you remember the phrase — then open the file or jump back to the conversation.**
 
@@ -29,7 +29,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.2
+dsh plugin --profile web add dsh-locator@0.23.3
 ```
 
 </div>
@@ -102,7 +102,7 @@ In short: the **idea** behind Everything (persistent index + structured query) i
 ## Install
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.2
+dsh plugin --profile web add dsh-locator@0.23.3
 ```
 
 - Pin the exact version on release day: `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is involved.
@@ -242,7 +242,7 @@ Windows USN/MFT is **off by default** (`windowsUsn: false`) because the volume i
 | Tools/panel missing after install | Reload `F5`; check the `web` profile; see [install verification](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#verify-the-install). |
 | Profile reset, bundles lost, huge rebuild | Do **not** delete state; run the read-only doctor (`node scripts/doctor.mjs --print-restore`) and compare `stateDir/last-good-profile.json` — [profile recovery](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#profile-reset-or-lost-bundles). |
 | Upgrade fails on Windows (locked exe) | 0.23.2 copies the engine per version; for older versions quit DSH normally, then install again — [details](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade). |
-| `@latest` installs the old version on release day | Pin the exact version (`dsh-locator@0.23.2`); see [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade). |
+| `@latest` installs the old version on release day | Pin the exact version (`dsh-locator@0.23.3`); see [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade). |
 | State directory still there after uninstall | Expected: it is a cache. Delete it manually only while DSH is stopped — [residue](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue). |
 | First content build takes minutes / fills disk | ~4–5 min and about 3× the body budget are normal; lower the budget or free space — [first build](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb). |
 
@@ -313,8 +313,8 @@ DeepSeek Harness
 
 ## Version and compatibility
 
-- Node `^22.19.0 || >=24.9.0`; DSH `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0` (see `engines` in `package.json`).
-- Releases are published with GitHub Actions provenance, so the npm package's origin can be verified; Gitee / GitCode are synced by a mirror workflow. GitHub Releases attach the tarball and `sha256sums.txt` since 0.23.2.
+- Node `^22.19.0 || >=24.9.0`; DSH `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0` (see `engines` in `package.json`).
+- Releases are published with GitHub Actions provenance, so the npm package's origin can be verified; Gitee / GitCode are synced by a mirror workflow. GitHub Releases attach the tarball and `sha256sums.txt` since 0.23.3.
 - Changelog: [CHANGELOG.md](CHANGELOG.md); questions and reports: [Issues](https://github.com/PerryLink/dsh-locator/issues).
 
 ## 0.23.2 upgrade notes

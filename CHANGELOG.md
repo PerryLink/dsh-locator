@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+## 0.23.3 — 2026-12-13
+
+- Compatibility: admit the DeepSeek Harness 0.3 line (`>=0.3.0-0 <0.4.0-0`) in
+  `engines.dsh` and the `@deepseek-ai/dsh-tools` peer range. The previous
+  `<0.3.0` range admitted 0.3.0 prereleases through DSH's
+  `includePrerelease` matcher, but refused the 0.3.0 stable release.
+- Web UI: the panel shortcut is now a `ctx.shortcuts` command
+  (`locator.panel.toggle`): Ctrl+Shift+F on Windows/macOS Web and on Desktop,
+  Ctrl+/ on Linux Web. The raw Ctrl+Shift+F listener remains as a fallback for
+  hosts without the Client shortcut service and for Linux Web.
+- Release: `release.yml` accepts `github_release=true` to build the six engines
+  and attach the npm tarball + `sha256sums.txt` to the GitHub Release without
+  publishing to npm, so the release stays installable while the npm token is
+  unavailable.
+
 ## [0.23.2] - 2026-12-12
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-rc.1 and refresh the five-language README verification stamps; declared ranges are aligned to 0.3.0-rc.1 (engines.dsh/peers only gain >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).

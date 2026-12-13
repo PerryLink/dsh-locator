@@ -4783,6 +4783,40 @@ self.onmessage = event => {
       inject: ['slots', 'uiWorkspace'],
       apply(ctx) {
         workspaceService = ctx.uiWorkspace ?? (typeof ctx.get === 'function' ? ctx.get('uiWorkspace') : null)
+        // DSH 0.3 owns configurable Client shortcuts. Register the panel
+        // command when the service exists; the raw keydown listener below stays
+        // as the fallback for hosts without it and for Linux Web, whose policy
+        // does not admit Ctrl+Shift+F as a default.
+        ctx.inject(['shortcuts'], (shortcutCtx) => {
+          if (typeof shortcutCtx.shortcuts?.register !== 'function') return
+          shortcutCtx.effect(() => {
+            try {
+              return shortcutCtx.shortcuts.register({
+            id: 'locator.panel.toggle',
+            label: () => currentLang() === 'zh' ? 'Locator：搜索文件' : 'Locator: search files',
+            aliases: ['locator', 'search files', 'find files'],
+            defaults: {
+              'web:macos': { code: 'KeyF', modifiers: ['primary', 'shift'] },
+              'web:windows': { code: 'KeyF', modifiers: ['primary', 'shift'] },
+              'web:linux': { code: 'Slash', modifiers: ['primary'] },
+              'desktop:macos': { code: 'KeyF', modifiers: ['primary', 'shift'] },
+              'desktop:windows': { code: 'KeyF', modifiers: ['primary', 'shift'] },
+              'desktop:linux': { code: 'KeyF', modifiers: ['primary', 'shift'] },
+            },
+            regions: ['page', 'editable', 'terminal'],
+            modals: [],
+            resolve: ({ target, modal }) => {
+              if (modal !== null) return { status: 'pass' }
+              if (target instanceof Element && target.closest('.xterm,.monaco-editor,[data-code-editor]') !== null) return { status: 'pass' }
+              return { status: 'handled', run: () => { closeFind(); store.toggle() } }
+            },
+              })
+            } catch (error) {
+              console.warn('dsh-locator: shortcut registration failed', error)
+              return undefined
+            }
+          }, 'dsh-locator: shortcut')
+        })
         ctx.effect(() => {
           ensureStyles()
           return () => {
@@ -4793,6 +4827,13 @@ self.onmessage = event => {
         ctx.effect(() => {
           const onKey = event => {
             if (event.defaultPrevented || event.isComposing || event.repeat) return
+            // When the host exposes the Client shortcut registry and it owns
+            // this command, that registry handles the configurable binding.
+            // Keep the raw listener for Linux Web (whose policy rejects the
+            // Ctrl+Shift+F default) and for hosts without the service.
+            const shortcutService = typeof ctx.get === 'function' ? ctx.get('shortcuts', false) : undefined
+            if (shortcutService !== undefined && shortcutService.catalog?.getSnapshot?.().some(row => row.id === 'locator.panel.toggle')
+              && !(shortcutService.runtime === 'web' && /Linux/i.test(navigator.platform || ''))) return
             if (!((event.metaKey || event.ctrlKey) && event.shiftKey && String(event.key).toLowerCase() === 'f')) return
             const target = event.target
             if (target instanceof Element && target.closest('.xterm,.monaco-editor,[data-code-editor]') !== null) return

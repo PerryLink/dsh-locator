@@ -30,6 +30,11 @@ on:
         required: false
         type: boolean
         default: false
+      github_release:
+        description: 'Create or update the GitHub Release with the built tarball, without publishing to npm.'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -354,7 +359,9 @@ jobs:
         # (and on the staged-publish retry path, where publish is skipped because
         # the matching version already exists). Idempotent: an existing release
         # is edited and its assets are replaced.
-        if: ${{ inputs.publish }}
+        # Also runs on the assets-only path (`github_release=true`, `publish=false`)
+        # so the release remains installable while the npm token is unavailable.
+        if: ${{ inputs.publish || inputs.github_release }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -406,7 +413,12 @@ jobs:
           echo "release ${TAG} now carries: ${assets}"
 
       - name: Dry run complete (npm publish skipped)
-        if: ${{ !inputs.publish }}
+        if: ${{ !inputs.publish && !inputs.github_release }}
         run: |
           echo "Dry run passed: tag, CI gate, six rebuilt engines, verify, tests and tarball are green."
           echo "Re-dispatch with publish=true to publish."
+
+      - name: Release assets complete (npm publish skipped)
+        if: ${{ inputs.github_release && !inputs.publish }}
+        run: |
+          echo "GitHub Release ${{ needs.preflight.outputs.tag }} carries the tarball and sha256sums.txt; npm publish was not attempted."
