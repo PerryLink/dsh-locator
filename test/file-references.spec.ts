@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { join } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import type { LocatorRuntime } from '../src/runtime.ts'
 import {
@@ -10,6 +11,9 @@ import {
 } from '../src/file-references.ts'
 
 const candidate = (path: string, kind: 'file' | 'directory' = 'file'): FileReferenceCandidate => ({ path, kind })
+const cwd = process.platform === 'win32' ? 'C:\\work' : '/work'
+const absolute = (...parts: string[]): string => join(cwd, ...parts)
+const outside = process.platform === 'win32' ? 'C:\\outside\\c.md' : '/outside/c.md'
 
 function locatorRuntime(hits: Array<{ path: string; dir?: boolean }>, onSearch?: (args: unknown) => void): LocatorRuntime {
   return {
@@ -36,27 +40,27 @@ describe('@file whole-disk augmentation', () => {
   it('keeps workspace candidates first, deduplicates and normalizes paths', () => {
     const merged = mergeFileReferenceCandidates(
       [candidate('src/app.ts')],
-      [candidate('/work/src/app.ts'), candidate('/work/other/b.ts'), candidate('/outside/c.md')],
-      '/work',
+      [candidate(absolute('src/app.ts')), candidate(absolute('other/b.ts')), candidate(outside)],
+      cwd,
       4,
     )
     expect(merged).toEqual([
       candidate('src/app.ts'),
       candidate('other/b.ts'),
-      candidate('/outside/c.md'),
+      candidate(outside),
     ])
   })
 
   it('fills only the slots the workspace left free', async () => {
     let seen: any
     const rt = locatorRuntime([
-      { path: '/work/src/app.ts' },
-      { path: '/work/other/b.ts' },
-      { path: '/work/dir', dir: true },
+      { path: absolute('src/app.ts') },
+      { path: absolute('other/b.ts') },
+      { path: absolute('dir'), dir: true },
     ], args => { seen = args })
     const value = await augmentFileReferenceList(
       rt,
-      { session: { header: { cwd: '/work' } } },
+      { session: { header: { cwd } } },
       'app',
       undefined,
       async () => [candidate('src/app.ts')],
@@ -99,8 +103,8 @@ describe('@file whole-disk augmentation', () => {
       effect: (callback: () => (() => void) | void) => { const dispose = callback(); if (typeof dispose === 'function') disposers.push(dispose) },
     }
     const ctx = { inject: (_names: string[], callback: (value: typeof scope) => void) => { callback(scope) } } as unknown as Context
-    installFileReferenceAugment(ctx, locatorRuntime([{ path: '/work/other/b.ts' }]))
-    const wrapped = await service.list({ session: { header: { cwd: '/work' } } }, 'app')
+    installFileReferenceAugment(ctx, locatorRuntime([{ path: absolute('other/b.ts') }]))
+    const wrapped = await service.list({ session: { header: { cwd } } }, 'app')
     expect(wrapped).toEqual([candidate('src/app.ts'), candidate('other/b.ts')])
     expect(service.list).not.toBe(original)
     for (const dispose of disposers) dispose()
