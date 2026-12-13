@@ -25,6 +25,15 @@ export interface FileReferenceServiceLike {
   config?: { maxResults?: number }
 }
 
+/** Runtime diagnostic surfaced by locator_status detail:"full". */
+export interface FileReferenceAugmentStatus {
+  enabled: boolean
+  installed: boolean
+  lastQueryAt?: number
+  lastQueryMs?: number
+  lastError?: string
+}
+
 /** The subset of the cordis scope used for the optional injection. */
 interface ScopeLike {
   get(name: string, strict?: boolean): unknown
@@ -118,7 +127,7 @@ export async function augmentFileReferenceList(
  * Wrap the mounted `ctx.fileReferences` service when it appears. The wrapper is
  * optional: profiles without the DSH file-reference provider keep working.
  */
-export function installFileReferenceAugment(ctx: Context, rt: LocatorRuntime): void {
+export function installFileReferenceAugment(ctx: Context, rt: LocatorRuntime, status: FileReferenceAugmentStatus = { enabled: true, installed: false }): void {
   const inject = (ctx as unknown as { inject?: (names: readonly string[], callback: (scope: ScopeLike) => void) => unknown }).inject
   if (typeof inject !== 'function') return
   inject.call(ctx, ['fileReferences'], (scope: ScopeLike) => {
@@ -127,9 +136,22 @@ export function installFileReferenceAugment(ctx: Context, rt: LocatorRuntime): v
     const original = service.list
     const maxResults = typeof service.config?.maxResults === 'number' && service.config.maxResults > 0
       ? Math.trunc(service.config.maxResults) : 20
-    const wrapped = async (agent: unknown, query: string, signal?: AbortSignal): Promise<FileReferenceCandidate[]> =>
-      await augmentFileReferenceList(rt, agent, query, signal, () => original.call(service, agent, query, signal), maxResults)
-    service.list = wrapped
+    const wrapped = async (agent: unknown, query: string, signal?: AbortSignal): Promise<FileReferenceCandidate[]> => {
+      const startedAt = Date.now()
+      try {
+        return await augmentFileReferenceList(rt, agent, query, signal, () => original.call(service, agent, query, signal), maxResults)
+      } finally {
+        status.lastQueryAt = Date.now()
+        status.lastQueryMs = Date.now() - startedAt
+      }
+    }
+    try {
+      service.list = wrapped
+      status.installed = true
+    } catch (error) {
+      status.lastError = error instanceof Error ? error.message : String(error)
+      return
+    }
     const logger = (ctx as unknown as { logger?: (name: string) => { info?: (message: string) => void } }).logger?.('dsh-locator')
     logger?.info?.('@file completion now includes whole-disk name-index results')
     scope.effect(() => () => {

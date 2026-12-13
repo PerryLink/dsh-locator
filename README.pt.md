@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.0: busque por nome quando lembra do nome e por conteúdo quando lembra da frase; superfície 3+1 (locator_find, locator_read, locator_status e locator_admin adiado)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.1: busque por nome quando lembra do nome e por conteúdo quando lembra da frase; superfície 3+1 (locator_find, locator_read, locator_status e locator_admin adiado)">
 </picture>
 
 # 🔎 dsh-locator
 
-Versão atual: `0.24.0`.
+Versão atual: `0.24.1`.
 
 **Busque por nome quando lembra do nome e por conteúdo quando lembra da frase; depois abra o arquivo ou volte para a conversa.**
 
@@ -26,8 +26,8 @@ Busca de arquivos em todo o disco para o [DeepSeek Harness](https://github.com/d
 
 ```sh
 # npm 0.23.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.0.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.0/dsh-locator-0.24.0.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
+curl -L -o dsh-locator-0.24.1.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.1/dsh-locator-0.24.1.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.1.tgz
 ```
 
 </div>
@@ -66,8 +66,8 @@ O índice é local: sem chamadas de rede, sem telemetria, sem uploads; o plugin 
 
 ```sh
 # npm 0.23.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.0.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.0/dsh-locator-0.24.0.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
+curl -L -o dsh-locator-0.24.1.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.1/dsh-locator-0.24.1.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.1.tgz
 ```
 
 - Fixe a versão exata no dia do lançamento: `@latest` pode resolver para a versão anterior com `minimumReleaseAge` ou um espelho npm atrasado.

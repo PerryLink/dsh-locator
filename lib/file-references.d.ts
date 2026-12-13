@@ -12,6 +12,14 @@ export interface FileReferenceServiceLike {
         maxResults?: number;
     };
 }
+/** Runtime diagnostic surfaced by locator_status detail:"full". */
+export interface FileReferenceAugmentStatus {
+    enabled: boolean;
+    installed: boolean;
+    lastQueryAt?: number;
+    lastQueryMs?: number;
+    lastError?: string;
+}
 /** Whether a bare query is worth a whole-disk probe. */
 export declare function shouldAugmentFileReferenceQuery(query: string): boolean;
 /** The session cwd used to canonicalize relative local candidates. */
@@ -31,5 +39,5 @@ export declare function augmentFileReferenceList(rt: LocatorRuntime, agent: unkn
  * Wrap the mounted `ctx.fileReferences` service when it appears. The wrapper is
  * optional: profiles without the DSH file-reference provider keep working.
  */
-export declare function installFileReferenceAugment(ctx: Context, rt: LocatorRuntime): void;
+export declare function installFileReferenceAugment(ctx: Context, rt: LocatorRuntime, status?: FileReferenceAugmentStatus): void;
 //# sourceMappingURL=file-references.d.ts.map

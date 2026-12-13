@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-light.svg" width="100%" alt="dsh-locator 0.24.0：记得名字就搜名字，记得原话就搜正文；默认 3+1 agent 工具面（locator_find、locator_read、locator_status，另加延后加载的 locator_admin），右侧为 0.21.1 名称索引实测延迟">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-light.svg" width="100%" alt="dsh-locator 0.24.1：记得名字就搜名字，记得原话就搜正文；默认 3+1 agent 工具面（locator_find、locator_read、locator_status，另加延后加载的 locator_admin），右侧为 0.21.1 名称索引实测延迟">
 </picture>
 
 # 🔎 dsh-locator
 
-当前版本 `0.24.0`。
+当前版本 `0.24.1`。
 
 **记得名字就搜名字，记得内容就搜内容；找到之后直接打开，或者跳回那次对话。**
 
@@ -30,8 +30,8 @@
 
 ```sh
 # npm 0.23.x 尚未发布；先下载 GitHub Release tarball
-curl -L -o dsh-locator-0.24.0.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.0/dsh-locator-0.24.0.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
+curl -L -o dsh-locator-0.24.1.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.1/dsh-locator-0.24.1.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.1.tgz
 ```
 
 </div>
@@ -105,8 +105,8 @@ dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
 
 ```sh
 # npm 0.23.x 尚未发布；先下载 GitHub Release tarball
-curl -L -o dsh-locator-0.24.0.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.0/dsh-locator-0.24.0.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
+curl -L -o dsh-locator-0.24.1.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.1/dsh-locator-0.24.1.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.1.tgz
 ```
 
 - 发版当天请**钉住具体版本**：如果 npm 侧启用了 `minimumReleaseAge` 或镜像滞后，`@latest` 可能仍解析到上一版。
@@ -148,7 +148,7 @@ dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
 
 ## Web 面板
 
-在 Web GUI 里按 `Ctrl+Shift+F`，或者点会话头部的放大镜。面板语言跟随 DSH 界面语言（`<html lang>`），没有有效语言标签时默认中文；可通过 profile 的 `locale` 配置（`preference: zh`）固定。面板只用同源路由——`search`、`content`、`content/rebuild`、`combined`、`status`、`reveal`、`open`、`capabilities`——不另起服务、不占额外端口。0.23.2 新增给脚本/集成用的版本化 `POST /dsh-locator/v1/{find,read,status}`（files-only；`/content*` 已标记 deprecated，0.24.0 删除）。
+在 Web GUI 里按 `Ctrl+Shift+F`，或者点会话头部的放大镜。面板语言跟随 DSH 界面语言（`<html lang>`），没有有效语言标签时默认中文；可通过 profile 的 `locale` 配置（`preference: zh`）固定。面板只用同源路由——`search`、`content`、`content/rebuild`、`combined`、`status`、`reveal`、`open`、`capabilities`——不另起服务、不占额外端口。0.23.2 新增给脚本/集成用的版本化 `POST /dsh-locator/v1/{find,read,status}`（files-only；`/content*` 已标记 deprecated，0.24.1 删除）。
 
 - **默认同时搜索三个范围**：内容（正文 + 会话）、文件、目录；结果按“内容 → 文件 → 目录”分组并显示组内数量。
 - **双击或 `Enter` 激活**：会话命中打开对应会话并高亮；文件/目录在文件管理器中定位。`Ctrl+Shift+C` 复制路径，`Ctrl+O` 打开，`Ctrl+Enter` 插入 `@file`，`Alt+1–3` 切换范围。
@@ -246,7 +246,7 @@ Windows USN/MFT 默认关闭（`windowsUsn: false`），因为卷 ioctl 需要�
 | 装完没有工具/面板 | 刷新 F5；确认装进 `web` profile；见 [安装校验](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#verify-the-install)。 |
 | profile 被重置、bundle 丢失、突然大重建 | **不要删** state；跑只读 doctor（`node scripts/doctor.mjs --print-restore`）并对比 `stateDir/last-good-profile.json`——见 [profile 恢复](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#profile-reset-or-lost-bundles)。 |
 | Windows 升级报文件占用 | 0.23.2 已改为按版本复制引擎；旧版本请正常退出 DSH 后再装——见 [说明](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade)。 |
-| 发版当天 `@latest` 装到旧版 | 钉住具体版本（`v0.24.0`）；见 [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade)。 |
+| 发版当天 `@latest` 装到旧版 | 钉住具体版本（`v0.24.1`）；见 [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade)。 |
 | 卸载后状态目录还在 | 正常：它是缓存。DSH 停止后手动删除即可——见 [卸载残留](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue)。 |
 | 首次内容构建很久 / 占盘大 | 约 4–5 分钟、正文预算 3 倍属正常；调小预算或腾出磁盘——见 [首次构建](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb)。 |
 
@@ -326,7 +326,7 @@ DeepSeek Harness
 - **`mode: 'auto'` 改为跨源合并**：symbol exact → body 词/BM25 → symbol prefix → name prefix/substring，按身份去重并合并 `why`/`sources`；`resolvedMode` 可为 `mixed`；auto 页用 cursor v2，单源模式继续 v1 游标。
 - **CJK/短词**：有长词时 1 字符 term 丢弃（`terms-dropped`）；2 字符 term 不再让整个查询退化为 LIKE，改为 FTS + 后置过滤；`includeArchived` 成为 `locator_find` 显式参数。
 - **status brief 不再报喜不报忧**：包含引擎 warning、roots 列表与内容 `truncated`（上限 600 → 1,400 字符）。
-- **HTTP `/v1/{find,read,status}`**（files-only、同一信封）新增；`/content`、`/content/rebuild` 标记 deprecated，0.24.0 删除。
+- **HTTP `/v1/{find,read,status}`**（files-only、同一信封）新增；`/content`、`/content/rebuild` 标记 deprecated，0.24.1 删除。
 - **MCP/CLI 新增 `--api=2026-11`** 可选面；旧默认面冻结。MCP 支持协议 `2025-11-25`，未知版本回最新而不是最老。
 - **安全修复**：`notReadable` 围栏在 read/resolve/cite 生效；状态目录/文件按 `0700`/`0600` 创建并在启动时纠正。
 - **运维**：config-drift guard（预算变小不再删库）、磁盘余量预检、引擎写锁、`meta.json` 缺失重建、Windows 按版本复制引擎（status 暴露 `engineVersion`）、`stateDir` 内的 last-good-profile、GitHub Release tarball + `sha256sums.txt`。

@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## 0.24.1 — 2026-12-13
+
+- Diagnostics: `locator_status` with `detail: "full"` now carries
+  `status.fileReferenceAugment` (`enabled`, `installed`, `lastQueryAt`,
+  `lastQueryMs`, `lastError`), so the whole-disk `@file` wrapper can be
+  verified in a live profile without a browser. The full-status `status`
+  object already admits extra properties, so the resident tool schema did not
+  grow.
+- `@file`: wrapper installation/query timestamps are recorded; a service whose
+  `list` cannot be replaced reports `lastError` instead of throwing during
+  injection.
+
 ## 0.24.0 — 2026-12-13
 
 - **Whole-disk `@file` completion**: when DSH mounts `ctx.fileReferences`, the

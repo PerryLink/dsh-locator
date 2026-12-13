@@ -20,7 +20,7 @@ import { packageVersion, recordLastGoodProfile, resolveBinary, resolveRoots, res
 import { LocatorRuntime } from './runtime.ts'
 import { makeCapabilityTools, preflightCapabilityCard, searchCapabilityCards, type CapabilitySources } from './capabilities.ts'
 import { makeCiteTool, makeResolveTool } from './ref-tools.ts'
-import { installFileReferenceAugment } from './file-references.ts'
+import { installFileReferenceAugment, type FileReferenceAugmentStatus } from './file-references.ts'
 import { runOcrCommand, scopeFromConfig } from './scope.ts'
 import { makeOutlineTool, makeRebuildTool, makeRepoMapTool, makeSearchTool, makeSymbolTool } from './tools.ts'
 
@@ -88,7 +88,9 @@ export function apply(ctx: Context, config: Config): void {
   // 0.24.0: fill DSH @file completion with whole-disk name hits. The wrapper
   // keeps the workspace provider first and is a no-op when that provider is
   // absent (headless profiles, older hosts).
-  if (config.fileReferenceAugment !== false) installFileReferenceAugment(ctx, rt)
+  const fileReferenceAugment: FileReferenceAugmentStatus = { enabled: config.fileReferenceAugment !== false, installed: false }
+  if (fileReferenceAugment.enabled) installFileReferenceAugment(ctx, rt, fileReferenceAugment)
+  ;(rt as unknown as { fileReferenceAugment?: FileReferenceAugmentStatus }).fileReferenceAugment = fileReferenceAugment
   // Layered ignore rules and the shared result budget are compiled once and
   // handed to every tool, the HTTP surface and the status report.
   const scope = scopeFromConfig(config)

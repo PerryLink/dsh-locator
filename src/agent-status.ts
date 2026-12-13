@@ -363,10 +363,11 @@ export function makeAgentStatusTool(rt: LocatorRuntime, content?: ContentIndex, 
       const meta = detail === 'brief' ? await cachedEngineMeta(rt) : {}
       const summary = briefSummary(value, meta)
       if (detail === 'full') {
+        const fileReferenceAugment = (rt as unknown as { fileReferenceAugment?: unknown }).fileReferenceAugment
         return succeed(TOOL, {
           detail: 'full' as const,
           summary,
-          status: value,
+          status: fileReferenceAugment === undefined ? value : { ...value, fileReferenceAugment },
         }, timing)
       }
       const fields = briefFields(value, meta)

@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.0: search names when you remember the name and bodies when you remember the phrase, with the 3+1 agent surface (locator_find, locator_read, locator_status plus deferred locator_admin) and the measured 0.21.1 name-index latencies">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.1: search names when you remember the name and bodies when you remember the phrase, with the 3+1 agent surface (locator_find, locator_read, locator_status plus deferred locator_admin) and the measured 0.21.1 name-index latencies">
 </picture>
 
 # 🔎 dsh-locator
 
-Current version `0.24.0`.
+Current version `0.24.1`.
 
 **Search names when you remember the name, contents when you remember the phrase — then open the file or jump back to the conversation.**
 
@@ -30,8 +30,8 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 ```sh
 # npm 0.23.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.0.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.0/dsh-locator-0.24.0.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
+curl -L -o dsh-locator-0.24.1.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.1/dsh-locator-0.24.1.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.1.tgz
 ```
 
 </div>
@@ -105,8 +105,8 @@ In short: the **idea** behind Everything (persistent index + structured query) i
 
 ```sh
 # npm 0.23.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.0.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.0/dsh-locator-0.24.0.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
+curl -L -o dsh-locator-0.24.1.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.1/dsh-locator-0.24.1.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.1.tgz
 ```
 
 - Pin the exact version on release day: `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is involved.
@@ -148,7 +148,7 @@ Example: `locator_find{query:'retry policy', mode:'auto', limit:10}` → follow 
 
 ## Web panel
 
-Press `Ctrl+Shift+F` anywhere in the Web GUI, or click the magnifier in the conversation header. The panel follows the DSH UI language (`<html lang>`) and defaults to Chinese when no supported tag is present; pin it with a profile `locale` config (`preference: zh`). It uses same-origin routes only — `search`, `content`, `content/rebuild`, `combined`, `status`, `reveal`, `open`, `capabilities` — so it needs no second server and no extra port. 0.23.2 adds the versioned `POST /dsh-locator/v1/{find,read,status}` routes for scripts and other integrations (files-only; `/content*` is deprecated and removed in 0.24.0).
+Press `Ctrl+Shift+F` anywhere in the Web GUI, or click the magnifier in the conversation header. The panel follows the DSH UI language (`<html lang>`) and defaults to Chinese when no supported tag is present; pin it with a profile `locale` config (`preference: zh`). It uses same-origin routes only — `search`, `content`, `content/rebuild`, `combined`, `status`, `reveal`, `open`, `capabilities` — so it needs no second server and no extra port. 0.23.2 adds the versioned `POST /dsh-locator/v1/{find,read,status}` routes for scripts and other integrations (files-only; `/content*` is deprecated and removed in 0.24.1).
 
 - **All three scopes are on by default**: content (bodies + sessions), files and folders; results are grouped **content → files → folders** with a count per group.
 - **Double-click or `Enter` activates a hit**: a session hit opens the conversation and highlights the match; file/folder hits are revealed in the file manager. `Ctrl+Shift+C` copies the path, `Ctrl+O` opens, `Ctrl+Enter` inserts `@file`, `Alt+1–3` toggles the scopes.
@@ -246,7 +246,7 @@ Windows USN/MFT is **off by default** (`windowsUsn: false`) because the volume i
 | Tools/panel missing after install | Reload `F5`; check the `web` profile; see [install verification](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#verify-the-install). |
 | Profile reset, bundles lost, huge rebuild | Do **not** delete state; run the read-only doctor (`node scripts/doctor.mjs --print-restore`) and compare `stateDir/last-good-profile.json` — [profile recovery](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#profile-reset-or-lost-bundles). |
 | Upgrade fails on Windows (locked exe) | 0.23.2 copies the engine per version; for older versions quit DSH normally, then install again — [details](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade). |
-| `@latest` installs the old version on release day | Pin the exact version (`v0.24.0`); see [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade). |
+| `@latest` installs the old version on release day | Pin the exact version (`v0.24.1`); see [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade). |
 | State directory still there after uninstall | Expected: it is a cache. Delete it manually only while DSH is stopped — [residue](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue). |
 | First content build takes minutes / fills disk | ~4–5 min and about 3× the body budget are normal; lower the budget or free space — [first build](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb). |
 
@@ -327,7 +327,7 @@ DeepSeek Harness
 - **`mode: 'auto'` is a cross-source merge**: symbol exact → body term/BM25 → symbol prefix → name prefix/substring, deduped by identity with `why`/`sources` union; `resolvedMode` can be `mixed`; auto pages use cursor v2, single-source modes keep v1 cursors.
 - **CJK/short terms**: a 1-code-point term is dropped when a longer term exists (`terms-dropped`), 2-code-point terms use FTS + post-filter instead of degrading the whole query, and `includeArchived` is an explicit `locator_find` parameter.
 - **Status brief is honest**: it includes the engine warning, the roots and the content `truncated` flag (ceiling 600 → 1,400 characters).
-- **HTTP `/v1/{find,read,status}`** (files-only, same envelope) is new; `/content` and `/content/rebuild` are deprecated and removed in 0.24.0.
+- **HTTP `/v1/{find,read,status}`** (files-only, same envelope) is new; `/content` and `/content/rebuild` are deprecated and removed in 0.24.1.
 - **MCP/CLI `--api=2026-11`** opt-in faces; legacy defaults are frozen. MCP supports protocol `2025-11-25` and answers unknown revisions with the latest.
 - **Security fixes**: the `notReadable` fence is enforced by read/resolve/cite; state directory/files are created `0700`/`0600` and corrected at startup.
 - **Operations**: config-drift guard (a shrunken budget no longer deletes the database), disk-space preflight, engine write lock, `meta.json` rebuild, per-version Windows engine copies (`engineVersion` in status), last-good-profile in `stateDir`, GitHub Release tarball + `sha256sums.txt`.

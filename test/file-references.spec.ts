@@ -8,6 +8,7 @@ import {
   mergeFileReferenceCandidates,
   shouldAugmentFileReferenceQuery,
   type FileReferenceCandidate,
+  type FileReferenceAugmentStatus,
 } from '../src/file-references.ts'
 
 const candidate = (path: string, kind: 'file' | 'directory' = 'file'): FileReferenceCandidate => ({ path, kind })
@@ -103,10 +104,13 @@ describe('@file whole-disk augmentation', () => {
       effect: (callback: () => (() => void) | void) => { const dispose = callback(); if (typeof dispose === 'function') disposers.push(dispose) },
     }
     const ctx = { inject: (_names: string[], callback: (value: typeof scope) => void) => { callback(scope) } } as unknown as Context
-    installFileReferenceAugment(ctx, locatorRuntime([{ path: absolute('other/b.ts') }]))
+    const status: FileReferenceAugmentStatus = { enabled: true, installed: false }
+    installFileReferenceAugment(ctx, locatorRuntime([{ path: absolute('other/b.ts') }]), status)
     const wrapped = await service.list({ session: { header: { cwd } } }, 'app')
     expect(wrapped).toEqual([candidate('src/app.ts'), candidate('other/b.ts')])
     expect(service.list).not.toBe(original)
+    expect(status.installed).toBe(true)
+    expect(status.lastQueryAt).toBeGreaterThan(0)
     for (const dispose of disposers) dispose()
     expect(service.list).toBe(original)
   })

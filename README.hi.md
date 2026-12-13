@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.0: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; 3+1 एजेंट सतह (locator_find, locator_read, locator_status और विलंबित locator_admin)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.1: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; 3+1 एजेंट सतह (locator_find, locator_read, locator_status और विलंबित locator_admin)">
 </picture>
 
 # 🔎 dsh-locator
 
-वर्तमान संस्करण: `0.24.0`।
+वर्तमान संस्करण: `0.24.1`।
 
 **नाम याद है तो नाम से खोजें, बात याद है तो सामग्री से खोजें; फिर फ़ाइल खोलें या उसी बातचीत पर वापस जाएँ।**
 
@@ -26,8 +26,8 @@
 
 ```sh
 # npm 0.23.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.0.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.0/dsh-locator-0.24.0.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
+curl -L -o dsh-locator-0.24.1.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.1/dsh-locator-0.24.1.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.1.tgz
 ```
 
 </div>
@@ -66,8 +66,8 @@ dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
 
 ```sh
 # npm 0.23.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.0.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.0/dsh-locator-0.24.0.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.0.tgz
+curl -L -o dsh-locator-0.24.1.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.1/dsh-locator-0.24.1.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.1.tgz
 ```
 
 - रिलीज़ के दिन सटीक संस्करण पिन करें: `minimumReleaseAge` या धीमे npm मिरर के कारण `@latest` पिछला संस्करण ला सकता है।
