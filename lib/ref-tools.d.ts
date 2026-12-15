@@ -24,6 +24,8 @@ export interface ResolveToolOptions {
     urlFreshnessTimeoutMs?: number;
     /** Body-prefix cap hashed for URL revalidation (default 65536, at most 1048576). */
     urlFreshnessMaxBytes?: number;
+    /** Test seam: allow private/loopback URL freshness targets (production default false). */
+    urlFreshnessAllowPrivate?: boolean;
     /**
      * Layered ignore rules. When present, a path matching notReadable is refused
      * before any bytes are read or hashed: the tool answers content-scope-denied

@@ -220,6 +220,8 @@ export interface UrlFreshnessCheckOptions {
     timeoutMs?: number;
     /** Cap on bytes read for the body hash (default 65536, min 1024, max 1048576). */
     maxBytes?: number;
+    /** Allow loopback/private/link-local targets (test seam; default false = SSRF fail-closed). */
+    allowPrivateAddresses?: boolean;
 }
 /** Result of one URL freshness check. */
 export interface UrlFreshnessCheck {
