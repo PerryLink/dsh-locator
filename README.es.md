@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.4: busca por nombre cuando recuerdas el nombre y por contenido cuando recuerdas la frase; superficie 3+1 (locator_find, locator_read, locator_status y locator_admin diferido)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.5: busca por nombre cuando recuerdas el nombre y por contenido cuando recuerdas la frase; cinco herramientas de lectura por defecto (locator_find, locator_read y locator_status residentes; locator_resolve y locator_cite con carga diferida) y herramientas administrativas solo con enableAdminTools: true">
 </picture>
 
 # 🔎 dsh-locator
 
-Versión actual: `0.24.4`.
+Versión actual: `0.24.5`.
 
 **Busca por nombre cuando recuerdas el nombre y por contenido cuando recuerdas la frase; después abre el archivo o vuelve a la conversación.**
 
@@ -26,8 +26,8 @@ Búsqueda de archivos en todo el disco para [DeepSeek Harness](https://github.co
 
 ```sh
 # npm 0.24.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.4.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/dsh-locator-0.24.4.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
+curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
 ```
 
 </div>
@@ -48,26 +48,34 @@ Esta página es un resumen; la documentación completa está en inglés en `docs
 
 El índice es local: sin llamadas de red, sin telemetría, sin subidas; el plugin nunca modifica, mueve ni borra los archivos indexados.
 
-## La superficie de agentes 3+1 (0.23.2)
+<a id="superficie-de-agentes"></a>
+<a id="la-superficie-de-agentes-31-0232"></a>
 
-| Herramienta | Residente | Función |
-|---|---|---|
-| `locator_find` | sí | Única entrada de búsqueda: `mode auto|name|body|symbol`, `kinds[]`, `where{}`, `scope`, `cursor`, `detail`, `count`, `includeArchived`; `auto` fusiona nombre/cuerpo/símbolos y deduplica |
-| `locator_read` | sí | Lee `ref` / `refs[]` / `path` como `meta`, `excerpt` o `quote` |
-| `locator_status` | sí | Estado de índice/contenido; `brief` por defecto, con el aviso del motor |
-| `locator_admin` | diferido | `rebuild`, `reindex`, `export` |
+## Superficie de agentes: 5 herramientas de lectura por defecto
+
+Por defecto se registran cinco herramientas de lectura: `locator_find`, `locator_read` y `locator_status` son declaraciones residentes; `locator_resolve` y `locator_cite` se registran por defecto con carga diferida (`deferLoading`). `locator_admin` y `capability_*` solo se registran si el perfil activa `enableAdminTools: true` (`locator_admin` queda diferida).
+
+| Herramienta | Por defecto | Residente / diferida | Función |
+|---|---|---|---|
+| `locator_find` | sí | residente | Única entrada de búsqueda: `mode auto\|name\|body\|symbol`, `kinds[]`, `where{}`, `scope`, `cursor`, `detail`, `count`, `includeArchived`; `auto` fusiona nombre/cuerpo/símbolos y deduplica |
+| `locator_read` | sí | residente | Lee `ref` / `refs[]` / `path` como `meta`, `excerpt` o `quote` |
+| `locator_status` | sí | residente | Estado de índice/contenido; `brief` por defecto, con el aviso del motor |
+| `locator_resolve` | sí | diferida (`deferLoading`) | Resuelve una referencia de símbolo o archivo y devuelve metadatos, frescura, permisos y estado |
+| `locator_cite` | sí | diferida (`deferLoading`) | Genera un sobre de cita para una o varias referencias |
+| `locator_admin` | no (`enableAdminTools: true`) | diferida (`deferLoading`) | `rebuild`, `reindex`, `export` |
+| `capability_search` / `capability_preflight` | no (`enableAdminTools: true`) | — (se registran con la opción admin) | Adaptadores de descubrimiento de herramientas y habilidades; no indexan archivos |
 
 - Un solo sobre (`apiVersion 2026-11`) con 12 códigos de error cerrados, cursores opacos y presupuestos por llamada.
-- Las herramientas antiguas (`locator_search`, `locator_rebuild`, `locator_resolve`, ...) **ya no se registran** por defecto; se restauran con `legacyTools: true` en el perfil.
-- Las herramientas administrativas (`locator_admin`, `capability_*` y, con `legacyTools: true`, `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore`) tampoco se registran por defecto; actívelas con `enableAdminTools: true`.
+- Las herramientas antiguas de lectura (`locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map`) **ya no se registran** por defecto; se restauran con `legacyTools: true` en el perfil. `locator_resolve` y `locator_cite` no son antiguas: se registran por defecto, con carga diferida.
+- Las herramientas administrativas (`locator_admin`, `capability_*` y las antiguas `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore`, que también exigen `legacyTools: true`) no se registran por defecto; actívelas con `enableAdminTools: true` (`locator_admin` queda diferida).
 - Contrato completo: [docs/agent.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/agent.md).
 
 ## Instalación rápida
 
 ```sh
 # npm 0.24.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.4.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/dsh-locator-0.24.4.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
+curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
 ```
 
 - Fija la versión exacta el día del lanzamiento: `@latest` puede resolver a la versión anterior con `minimumReleaseAge` o un espejo npm retrasado.
@@ -87,7 +95,7 @@ La búsqueda responde durante el primer escaneo (resultados parciales con `index
 
 ## Rendimiento y recursos
 
-Medición más reciente (0.21.1/0.22.x, 2026-11-21/22; 0.23.2 no cambia las rutas de consulta): instantánea de nombres de **35 MB** para 0,48 M de entradas; consultas de nombre habituales **10,7 ms / 6,0 ms**; cobertura de contenido **99,9%**; `content.db` de **5,45 GB** para 1,74 GB de cuerpos. Declaraciones residentes para agentes: **4.136 B** (límite de CI ≤4.500 B); con `legacyTools: false` el total baja a unos **21 KB** (0.22: 54.764 B).
+Medición más reciente (0.21.1/0.22.x, 2026-11-21/22; 0.23.2 no cambia las rutas de consulta): instantánea de nombres de **35 MB** para 0,48 M de entradas; consultas de nombre habituales **10,7 ms / 6,0 ms**; cobertura de contenido **99,9%**; `content.db` de **5,45 GB** para 1,74 GB de cuerpos. Declaraciones residentes (`locator_find`/`locator_read`/`locator_status`): **4.408 B** (límite de CI ≤4.500 B, que cubre solo estas tres; medición 0.23.0; 0.22: 4.136 B); `locator_resolve` y `locator_cite` se registran por defecto con carga diferida y quedan fuera de ese presupuesto; con `legacyTools: false` el total baja a unos **21 KB** (0.22: 54.764 B).
 
 Tablas, método y comandos de reproducción: [docs/performance.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/performance.md).
 

@@ -11,6 +11,7 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import type { ContentIndex } from './content.ts'
 import { makeStatusTool } from './tools.ts'
+import { packageVersion } from './paths.ts'
 import type { LocatorRuntime } from './runtime.ts'
 import type { Scope } from './scope.ts'
 import {
@@ -364,10 +365,17 @@ export function makeAgentStatusTool(rt: LocatorRuntime, content?: ContentIndex, 
       const summary = briefSummary(value, meta)
       if (detail === 'full') {
         const fileReferenceAugment = (rt as unknown as { fileReferenceAugment?: unknown }).fileReferenceAugment
+        // Read the plugin version from disk on every call (no module cache), so
+        // a long-running host that hot-reloaded the plugin reports the current
+        // package version next to the engine's own version.
         return succeed(TOOL, {
           detail: 'full' as const,
           summary,
-          status: fileReferenceAugment === undefined ? value : { ...value, fileReferenceAugment },
+          status: {
+            ...value,
+            packageVersion: packageVersion(),
+            ...(fileReferenceAugment === undefined ? {} : { fileReferenceAugment }),
+          },
         }, timing)
       }
       const fields = briefFields(value, meta)

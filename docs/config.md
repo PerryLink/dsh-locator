@@ -13,7 +13,7 @@ Every field is a [Schemastery](https://github.com/shigma/schemastery) config fie
 
 Invalid values fail the profile load loudly instead of being silently guessed. Reload the page (Web profile) or restart the host after a change. Unknown keys are ignored by the loader but are a good sign of a typo — compare against this page.
 
-The defaults below are the ones in 0.23.0. `resourcePreset` is applied on top of explicit values (see [Resource presets](#resource-presets)).
+The defaults below are the ones in 0.24.5 (from `src/config.ts`). `resourcePreset` is applied on top of explicit values (see [Resource presets](#resource-presets)).
 
 ## Indexing and scope
 
@@ -67,7 +67,7 @@ The defaults below are the ones in 0.23.0. `resourcePreset` is applied on top of
 | `contentExtractDocuments` | `true` | Extract PDF/Word/Excel/PowerPoint/EPUB bodies (lazy, failures only warn). |
 | `contentExtractMaxBytes` | `8000000` | Largest document handed to the extractor (worker thread, 512 MB heap, 5 s deadline). |
 | `contentEvict` | `true` | Evict the oldest documents when the body budget is full instead of freezing the index. |
-| `contentIndexSymbols` | `true` | Build the code-symbol store behind `locator_symbol`/`locator_outline`/`locator_repo_map` and `mode: 'symbol'`. |
+| `contentIndexSymbols` | `true` | Build the code-symbol store behind `mode: 'symbol'` and, with `legacyTools: true`, `locator_symbol`/`locator_outline`/`locator_repo_map`. |
 | `contentSymbolsPerFile` | `500` | Symbols kept per code file. |
 | `contentSymbolMaxBytes` | `524288` | Largest code file considered for symbol extraction. |
 | `contentFullIndex` | `false` | One-switch full mode: overrides body/file caps to unlimited. |
@@ -84,8 +84,8 @@ The defaults below are the ones in 0.23.0. `resourcePreset` is applied on top of
 
 | Key | Default | Meaning |
 |---|---|---|
-| `legacyTools` | **`false`** (0.23) | Register the pre-0.22 tools again (`locator_search`, `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_resolve`, `locator_cite`, `locator_explore`, `locator_outline`, `locator_symbol`, `locator_repo_map`), deferred out of the initial prompt. Query tools (`locator_search`, `locator_resolve`, `locator_cite`, `locator_outline`, `locator_symbol`, `locator_repo_map`) are registered; admin tools additionally need `enableAdminTools`. |
-| `enableAdminTools` | **`false`** | Register the administrative tools: `locator_admin`, `capability_search`, `capability_preflight` and, with `legacyTools: true`, `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore`. `false` keeps the default surface query-only: `locator_find`, `locator_read`, `locator_status`, `locator_resolve`, `locator_cite`. |
+| `legacyTools` | **`false`** (0.23) | Register the pre-0.22 tools again, deferred out of the initial prompt: the read tools `locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map`, and — only together with `enableAdminTools: true` — the admin tools `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore`. `locator_resolve` and `locator_cite` are no longer gated by this key; they are registered by default with `deferLoading: true`. |
+| `enableAdminTools` | **`false`** | Register the administrative tools: `locator_admin`, `capability_search`, `capability_preflight` and, with `legacyTools: true`, `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore`. `false` keeps the default surface query-only: the five read tools `locator_find`, `locator_read`, `locator_status` (resident declarations) plus `locator_resolve` and `locator_cite` (registered with `deferLoading: true`). |
 | `outputBudgetChars` | `8000` | Default `maxChars` for `locator_find` and the per-tool-result character budget for the legacy tools; `0` disables the budget. |
 | `notIndexed` | credentials | Globs never read into the content database (see [Privacy fences](#privacy-fences)). |
 | `notSearchable` | `[]` | Globs never returned as hits by the legacy/content surfaces (still readable by `locator_read`). |

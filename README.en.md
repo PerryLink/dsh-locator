@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.4: search names when you remember the name and bodies when you remember the phrase, with the 3+1 agent surface (locator_find, locator_read, locator_status plus deferred locator_admin) and the measured 0.21.1 name-index latencies">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.5: search names when you remember the name and bodies when you remember the phrase, with five read tools by default (locator_find, locator_read and locator_status resident; locator_resolve and locator_cite deferred), admin tools only with enableAdminTools, and the measured 0.21.1 name-index latencies">
 </picture>
 
 # 🔎 dsh-locator
 
-Current version `0.24.4`.
+Current version `0.24.5`.
 
 **Search names when you remember the name, contents when you remember the phrase — then open the file or jump back to the conversation.**
 
@@ -30,8 +30,8 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-15).
 
 ```sh
 # npm 0.24.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.4.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/dsh-locator-0.24.4.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
+curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
 ```
 
 </div>
@@ -44,7 +44,7 @@ dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
 - [How it differs from Everything / Spotlight / grep](#how-it-differs-from-everything--spotlight--grep)
 - [Install](#install)
 - [First run](#first-run)
-- [The 3+1 agent surface](#the-31-agent-surface)
+- [Agent tool surface (5 read tools)](#agent-tool-surface-5-read-tools)
 - [Web panel](#web-panel)
 - [Find in the conversation (Ctrl+F)](#find-in-the-conversation-ctrlf)
 - [Query language](#query-language)
@@ -57,7 +57,7 @@ dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
 - [Limitations](#limitations)
 - [Security and privacy](#security-and-privacy)
 - [Version and compatibility](#version-and-compatibility)
-- [0.23.2 upgrade notes](#0230-upgrade-notes)
+- [0.23.2 upgrade notes](#0232-upgrade-notes)
 - [Roadmap](#roadmap)
 - [License](#license)
 
@@ -83,10 +83,10 @@ The index is local: no network calls, no telemetry, no uploads, and the plugin n
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-flow-v5-light.svg" width="100%" alt="dsh-locator structure: roots are scanned and watched into a 35 MB name snapshot in the Go engine; locator_find merges name, body and symbol hits; the host-side SQLite FTS5 index answers body/session searches; locator_read and locator_status complete the 3+1 surface, feeding the tools, the Ctrl+Shift+F panel, the CLI and the MCP server">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-flow-v5-light.svg" width="100%" alt="dsh-locator structure: roots are scanned and watched into a 35 MB name snapshot in the Go engine; locator_find merges name, body and symbol hits; the host-side SQLite FTS5 index answers body/session searches; locator_find, locator_read and locator_status stay resident while locator_resolve and locator_cite are default-registered and deferred, feeding the tools, the Ctrl+Shift+F panel, the CLI and the MCP server">
 </picture>
 
-*Structure: scan/watch → 35 MB name snapshot (Go) and a host-side FTS5 body index → `locator_find` / `locator_read` / `locator_status` → the 3+1 agent surface, the `Ctrl+Shift+F` panel, the CLI, the MCP server and HTTP `/v1`. Every stage carries the real tool, field and config names.*
+*Structure: scan/watch → 35 MB name snapshot (Go) and a host-side FTS5 body index → five default read tools (`locator_find` / `locator_read` / `locator_status` resident; `locator_resolve` / `locator_cite` deferred; `locator_admin` and `capability_*` only with `enableAdminTools: true`) → the `Ctrl+Shift+F` panel, the CLI, the MCP server and HTTP `/v1`. Every stage carries the real tool, field and config names.*
 
 ## How it differs from Everything / Spotlight / grep
 
@@ -96,7 +96,7 @@ The index is local: no network calls, no telemetry, no uploads, and the plugin n
 | Index | Persistent, self-built | Persistent (NTFS USN) | System metadata/content index | Re-walk per call |
 | Body search | Text files, extracted documents and DSH session messages | Names only by default | Yes, varies by system | Yes, unindexed |
 | Session jump | Hits carry `sessionId` / `messageId` / `eventRef` | No | No | No |
-| Agent tools | 3+1 locator tools (+2 capability adapters), one envelope and one query language | Needs a CLI/service | Needs glue scripts | Native, no persistent index |
+| Agent tools | Five default locator read tools (3 resident + 2 deferred; `locator_admin` and `capability_*` require `enableAdminTools: true`), one envelope and one query language | Needs a CLI/service | Needs glue scripts | Native, no persistent index |
 | Windows speed | Close to Everything (USN optional) | Fastest and lightest | N/A | Slower than an index |
 
 In short: the **idea** behind Everything (persistent index + structured query) is implemented independently and cross-platform, with DSH sessions added on top. It is not a wrapper around Everything.
@@ -105,8 +105,8 @@ In short: the **idea** behind Everything (persistent index + structured query) i
 
 ```sh
 # npm 0.24.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.4.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/dsh-locator-0.24.4.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
+curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
 ```
 
 - Pin the exact version on release day: `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is involved.
@@ -128,23 +128,28 @@ Requests are served **during** the first name scan: search returns the entries i
 
 The content index is **lazy**: the first content search starts the build in the background. On a large home directory the first full build takes roughly **4–5 minutes** and the database can be **several GB** (about 3× the body budget: the live 1.74 GB corpus produced a 5.45 GB `content.db`). 0.23.2 adds a disk-space preflight so a rebuild that cannot fit is deferred instead of filling the disk. See [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb).
 
-## The 3+1 agent surface
+<a id="the-31-agent-surface"></a>
 
-0.23.2 registers four locator tools: three resident and one deferred:
+## Agent tool surface (5 read tools)
 
-| Tool | Resident | What it does |
-|---|---|---|
-| `locator_find` | yes | The single search entry: `mode auto|name|body|symbol`, `kinds[]`, `where{pathPrefix,ext,modifiedAfter,minSize}`, `scope workspace|roots|all`, `cursor`, `detail compact|standard|full`, `count`, `includeArchived`. `auto` merges name/body/symbol sources and dedupes by identity. |
-| `locator_read` | yes | Read `ref` / `refs[]` / `path` as `meta`, `excerpt` or `quote`, with `line`, `window` and `maxBytes`. Reads session hits through their `eventRef`. |
-| `locator_status` | yes | Index/content/scope status; brief by default, including the engine warning and the content `truncated` flag. |
-| `locator_admin` | deferred | `rebuild`, `reindex`, `export` — loaded only on demand. |
+Five read tools are registered by default: `locator_find`, `locator_read` and `locator_status` are resident, while `locator_resolve` and `locator_cite` are default-registered and load deferred (`deferLoading`). `locator_admin` and `capability_*` are **not registered** unless the profile sets `enableAdminTools: true` (`locator_admin` is a deferred maintenance tool):
+
+| Tool | Default | Resident/Deferred | What it does |
+|---|---|---|---|
+| `locator_find` | yes | resident | The single search entry: `mode auto\|name\|body\|symbol`, `kinds[]`, `where{pathPrefix,ext,modifiedAfter,minSize}`, `scope workspace\|roots\|all`, `cursor`, `detail compact\|standard\|full`, `count`, `includeArchived`. `auto` merges name/body/symbol sources and dedupes by identity. |
+| `locator_read` | yes | resident | Read `ref` / `refs[]` / `path` as `meta`, `excerpt` or `quote`, with `line`, `window` and `maxBytes`. Reads session hits through their `eventRef`. |
+| `locator_status` | yes | resident | Index/content/scope status; brief by default, including the engine warning and the content `truncated` flag. |
+| `locator_resolve` | yes | deferred (`deferLoading`) | Resolve an evidence ref from `locator_find` into metadata (`provenance`, `hash`, `freshness`/`status`, `permissions`); `mode: 'excerpt'` adds a bounded excerpt (`maxBytes`), and `urlFreshness: true` revalidates URL refs with one bounded conditional request. |
+| `locator_cite` | yes | deferred (`deferLoading`) | Render citations for `refs[]`: `format: markdown\|json\|mention`, `detail: exact\|compact`, `maxBytes`; `exact` adds the verbatim text, offsets, status and fallback link. |
+| `locator_admin` | no (`enableAdminTools: true`) | deferred (`deferLoading`) | `rebuild`, `reindex`, `export` — loaded only on demand. |
+| `capability_search` / `capability_preflight` | no (`enableAdminTools: true`) | — (registered with the admin flag) | Tool/skill discovery adapters; they index no files. |
 
 - **One envelope**: `apiVersion 2026-11`, `ok`, `items`, `page`/`nextCursor`, `counts`, `coverage`, `budget`, `timing`; failures use 12 closed codes with `retryable`/`remediation`/`nextTools`.
 - **Defaults**: `limit=10` (max 50), `maxChars` = the profile's `outputBudgetChars` (8,000 by default; the schema fallback is 6,000), `detail='compact'`, `scope='workspace'`; an empty workspace page is widened once and echoed in `scope.fallback`.
-- **No legacy tax**: the pre-0.22 tools (`locator_search`, `locator_rebuild`, `locator_resolve`, `locator_cite`, `locator_explore`, `locator_outline`, `locator_symbol`, `locator_repo_map`, ...) are **not registered** unless the profile sets `legacyTools: true`; they then load deferred.
+- **Legacy tools are off by default**: `locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map` and the other pre-0.22 read tools are **not registered** unless the profile sets `legacyTools: true` (they then load deferred); the legacy admin tools `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore` additionally require `enableAdminTools: true`. This also removes the legacy declarations from prompt-caching/`run_code` listings.
 - Full contract: [docs/agent.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/agent.md).
 
-Example: `locator_find{query:'retry policy', mode:'auto', limit:10}` → follow `page.nextCursor` → `locator_read{ref, as:'excerpt', window:2}`. For a session hit use `items[n].eventRef` directly.
+Example: `locator_find{query:'retry policy', mode:'auto', limit:10}` → follow `page.nextCursor` → `locator_read{ref, as:'excerpt', window:2}`; when the answer needs a citation, follow with `locator_cite{refs:[ref], detail:'exact'}`. For a session hit use `items[n].eventRef` directly.
 
 ## Web panel
 
@@ -208,7 +213,7 @@ Override the `dsh-locator` entry in the profile patch:
 | `contentMaxFiles` / `contentMaxSessions` | `200000` / `1000` | Per-build file cap / most recent session logs. |
 | `notIndexed` / `notSearchable` / `notReadable` | credentials / `[]` / `[]` | Privacy fences; `notReadable` is a hard read fence enforced by `locator_read`/`resolve`/`cite`. |
 | `legacyTools` | **`false`** | Register the pre-0.22 tools again (deferred). |
-| `enableAdminTools` | **`false`** | Register the admin tools (`locator_admin`, `capability_*`, plus `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore` when `legacyTools: true`); the default surface is query tools only. |
+| `enableAdminTools` | **`false`** | Register the admin tools (`locator_admin`, `capability_*`, plus `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore` when `legacyTools: true`); the default surface is five read tools only. |
 | `stateDir` | platform cache | Snapshot/content database directory; one per DSH process. |
 | `resourcePreset` | `'balanced'` | `eco` / `balanced` / `performance` budget preset. |
 
@@ -225,7 +230,7 @@ Measured on a WSL2 development laptop (warm page cache); your machine will diffe
 | Common name queries | func **10.7 ms**, go **6.0 ms**, `*.go` **4.4 ms**, `ext:` **3.3 ms** |
 | Content index | 1.74 GB of bodies in a **5.45 GB** `content.db`; **99.9%** coverage (163,791/163,951 files) |
 | First full content build | ~**4–5 minutes** on a large home directory |
-| Agent prompt cost | **4,408 B** resident declarations (CI gate ≤4,500 B); about **21 KB** total with `legacyTools: false` (0.23.2 pre-release measurement; 0.22 PTC: 54,764 B) |
+| Agent prompt cost | **4,408 B** of resident declarations (`locator_find` 2,518 B + `locator_read` 1,405 B + `locator_status` 485 B; the CI gate is ≤4,500 B and covers these three resident declarations only). `locator_resolve` and `locator_cite` are default-registered but load deferred (`deferLoading`) and are not part of that gate; about **21 KB** total with `legacyTools: false` (0.23.2 pre-release measurement; 0.22 PTC: 54,764 B) |
 
 Tables, method and reproduction commands: [docs/performance.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/performance.md). The content database is a cache: deleting `stateDir` rebuilds it and never touches the source files.
 
@@ -246,7 +251,7 @@ Windows USN/MFT is **off by default** (`windowsUsn: false`) because the volume i
 | Tools/panel missing after install | Reload `F5`; check the `web` profile; see [install verification](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#verify-the-install). |
 | Profile reset, bundles lost, huge rebuild | Do **not** delete state; run the read-only doctor (`node scripts/doctor.mjs --print-restore`) and compare `stateDir/last-good-profile.json` — [profile recovery](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#profile-reset-or-lost-bundles). |
 | Upgrade fails on Windows (locked exe) | 0.23.2 copies the engine per version; for older versions quit DSH normally, then install again — [details](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade). |
-| `@latest` installs the old version on release day | Pin the exact version (`v0.24.4`); see [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade). |
+| `@latest` installs the old version on release day | Pin the exact version (`v0.24.5`); see [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade). |
 | State directory still there after uninstall | Expected: it is a cache. Delete it manually only while DSH is stopped — [residue](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue). |
 | First content build takes minutes / fills disk | ~4–5 min and about 3× the body budget are normal; lower the budget or free space — [first build](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb). |
 
@@ -272,8 +277,9 @@ The engine is a separate Go module under `engine/`; run its tests with `cd engin
 ```text
 DeepSeek Harness
   └─ dsh-locator (TypeScript plugin)
-       ├─ locator_find / locator_read / locator_status (+ deferred locator_admin)
-       ├─ legacy tools only with legacyTools: true (search, rebuild, resolve, cite, ...)
+       ├─ locator_find / locator_read / locator_status resident; locator_resolve / locator_cite default-registered but deferred (deferLoading)
+       ├─ locator_admin and capability_* only with enableAdminTools: true (admin deferred)
+       ├─ legacy tools only with legacyTools: true (search, outline, symbol, repo_map, rebuild, ...; admin legacy tools also need enableAdminTools)
        ├─ client.js: Ctrl+Shift+F overlay (shell.overlay slot)
        ├─ POST /dsh-locator/{search,status,combined,reveal,open,capabilities} + /v1/{find,read,status}
        ├─ content store: SQLite FTS5 (trigram) in the host process,
@@ -322,6 +328,8 @@ DeepSeek Harness
 - Node `^22.19.0 || >=24.9.0`; DSH `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0` (see `engines` in `package.json`).
 - Releases are published with GitHub Actions provenance, so the npm package's origin can be verified; Gitee / GitCode are synced by a mirror workflow. GitHub Releases attach the tarball and `sha256sums.txt` since 0.23.3.
 - Changelog: [CHANGELOG.md](CHANGELOG.md); questions and reports: [Issues](https://github.com/PerryLink/dsh-locator/issues).
+
+<a id="0230-upgrade-notes"></a>
 
 ## 0.23.2 upgrade notes
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="520" viewBox="0 0 1440 520" role="img" aria-labelledby="t d">
-<title id="t">dsh-locator 0.24.4 概览</title>
+<title id="t">dsh-locator 0.24.5 概览</title>
 <desc id="d">记得名字就搜名字， 记得原话就搜正文。</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -21,7 +21,7 @@
   <text x="66" y="362" font-size="19" fill="#55536e">SQLite FTS5 正文 + DSH 会话消息</text>
   <text x="66" y="394" font-size="19" fill="#55536e">面板 Ctrl+Shift+F · 命中可跳回对话</text>
   <rect x="64" y="432" width="300" height="3" rx="1.5" fill="url(#accent)"/>
-  <text x="66" y="466" font-size="15" fill="#55536e">3+1 agent 工具 · 2 个能力适配器 · 同一套查询语法</text>
+  <text x="66" y="466" font-size="15" fill="#55536e">5 个读工具（3 常驻 + 2 延迟）· 2 个能力适配器 · 同一套查询语法</text>
   <text x="66" y="492" font-size="15" fill="#55536e">Apache-2.0 · PerryLink DSH plugin family</text>
   <rect x="740" y="44" width="636" height="196" rx="20" fill="#ffffff" stroke="#e2ddff"/>
   <text x="768" y="82" font-size="18" font-weight="700" fill="#1c1a2e">名称索引 · 0.21.1 实测</text>
@@ -30,21 +30,28 @@
   <text x="768" y="150" font-size="14" fill="#55536e">go</text><text x="960" y="150" font-size="14" text-anchor="end" fill="#4338ca" font-weight="700">6.0 ms</text><text x="1160" y="150" font-size="13" text-anchor="end" fill="#55536e">was 16 ms</text>
   <text x="768" y="180" font-size="14" fill="#55536e">config.*test</text><text x="960" y="180" font-size="14" text-anchor="end" fill="#4338ca" font-weight="700">~11 ms</text><text x="1160" y="180" font-size="13" text-anchor="end" fill="#55536e">was ~102 ms</text>
   <text x="768" y="214" font-size="13" fill="#55536e">48 万条目 · 冷扫描 1.4s · 快照 35MB</text>
-  <rect x="740" y="262" width="636" height="214" rx="20" fill="#ffffff" stroke="#e2ddff"/>
-  <text x="768" y="298" font-size="18" font-weight="700" fill="#1c1a2e">3+1 agent 工具面</text>
-  <text x="1348" y="298" text-anchor="end" font-size="13" fill="#55536e">apiVersion 2026-11 · 常驻声明 4,136B</text>
-  <rect x="762" y="316" width="592" height="28" rx="8" fill="#efeaff"/>
-  <text x="776" y="335" font-size="14" font-weight="700" fill="#4338ca">locator_find</text>
-  <text x="1000" y="335" font-size="13" fill="#55536e">auto · name · body · symbol</text>
-  <rect x="762" y="352" width="592" height="28" rx="8" fill="#efeaff"/>
-  <text x="776" y="371" font-size="14" font-weight="700" fill="#4338ca">locator_read</text>
-  <text x="1000" y="371" font-size="13" fill="#55536e">refs · excerpt · quote</text>
-  <rect x="762" y="388" width="592" height="28" rx="8" fill="#efeaff"/>
-  <text x="776" y="407" font-size="14" font-weight="700" fill="#4338ca">locator_status</text>
-  <text x="1000" y="407" font-size="13" fill="#55536e">brief · full</text>
-  <rect x="762" y="424" width="592" height="28" rx="8" fill="#efeaff"/>
-  <text x="776" y="443" font-size="14" font-weight="700" fill="#4338ca">locator_admin</text>
-  <text x="1000" y="443" font-size="13" fill="#55536e">deferred · 维护操作</text>
-  <rect x="762" y="466" width="120" height="2" fill="url(#accent)"/>
+  <rect x="740" y="256" width="636" height="240" rx="20" fill="#ffffff" stroke="#e2ddff"/>
+  <text x="768" y="292" font-size="18" font-weight="700" fill="#1c1a2e">5 个读工具（3 常驻 + 2 延迟）</text>
+  <text x="1348" y="292" text-anchor="end" font-size="13" fill="#55536e">apiVersion 2026-11</text>
+  <rect x="762" y="310" width="592" height="24" rx="8" fill="#efeaff"/>
+  <text x="776" y="327" font-size="14" font-weight="700" fill="#4338ca">locator_find</text>
+  <text x="1000" y="327" font-size="13" fill="#55536e">auto · name · body · symbol</text>
+  <rect x="762" y="337" width="592" height="24" rx="8" fill="#efeaff"/>
+  <text x="776" y="354" font-size="14" font-weight="700" fill="#4338ca">locator_read</text>
+  <text x="1000" y="354" font-size="13" fill="#55536e">refs · excerpt · quote</text>
+  <rect x="762" y="364" width="592" height="24" rx="8" fill="#efeaff"/>
+  <text x="776" y="381" font-size="14" font-weight="700" fill="#4338ca">locator_status</text>
+  <text x="1000" y="381" font-size="13" fill="#55536e">brief · full</text>
+  <rect x="762" y="391" width="592" height="24" rx="8" fill="#f6f4ff"/>
+  <text x="776" y="408" font-size="14" font-weight="700" fill="#625ab0">locator_resolve</text>
+  <text x="1000" y="408" font-size="13" fill="#6d6b83">deferred · ref 元数据</text>
+  <rect x="762" y="418" width="592" height="24" rx="8" fill="#f6f4ff"/>
+  <text x="776" y="435" font-size="14" font-weight="700" fill="#625ab0">locator_cite</text>
+  <text x="1000" y="435" font-size="13" fill="#6d6b83">deferred · 引用生成</text>
+  <line x1="762" y1="447" x2="1354" y2="447" stroke="#e6e1ff" stroke-width="1"/>
+  <rect x="762" y="453" width="592" height="24" rx="8" fill="#fbfaff" stroke="#c9c1ff" stroke-dasharray="4 3"/>
+  <text x="776" y="470" font-size="14" font-weight="700" fill="#5f57b0">locator_admin</text>
+  <text x="1000" y="470" font-size="13" fill="#6d6b83">需 enableAdminTools · 维护操作</text>
+  <rect x="762" y="485" width="120" height="2" fill="url(#accent)"/>
 </g>
 </svg>

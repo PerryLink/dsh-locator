@@ -1,30 +1,30 @@
 # Installing and verifying dsh-locator
 
-This page covers installation, first run, verification and removal for `dsh-locator` 0.24.4.
+This page covers installation, first run, verification and removal for `dsh-locator` 0.24.5.
 For upgrade steps and behaviour changes see [upgrade.md](upgrade.md); for configuration keys see [config.md](config.md).
 
 ## Requirements
 
 - **Node** `^22.19.0 || >=24.9.0` (the versions `package.json` declares).
-- **DeepSeek Harness** `>=0.2.1-rc.2 <0.4.0-0`; the release is verified against `dsh-v0.3.0-rc.2` (2026-12-15).
-- **No Go, no Everything, no `es.exe`.** The npm tarball ships prebuilt engines for `linux-x64`, `linux-arm64`, `win32-x64`, `win32-arm64`, `darwin-x64` and `darwin-arm64`.
+- **DeepSeek Harness** `>=0.2.1-rc.2 <0.4.0-0` (simplified). The authoritative range is `engines.dsh` in `package.json`: `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0`. DSH evaluates that range with `includePrerelease: true`, which admits prereleases such as `0.3.0-rc.2` and makes the authoritative range equivalent to the simplified form in that mode. A plain `node-semver` check **without** `includePrerelease` rejects the simplified range; for the authoritative range it still admits `0.3.0` prereleases through the explicit `>=0.3.0-0` clause, but rejects `0.2.x` prereleases such as `0.2.4-rc.1`. The release is verified against `dsh-v0.3.0-rc.2` (2026-12-15); see [compatibility.md](compatibility.md) for what was runtime-verified and what is declaration-only.
+- **No Go, no Everything, no `es.exe`.** The release tarball ships prebuilt engines for `linux-x64`, `linux-arm64`, `win32-x64`, `win32-arm64`, `darwin-x64` and `darwin-arm64`.
 - A Web profile if you want the `Ctrl+Shift+F` panel; headless/TUI profiles get the tools and the HTTP routes only when their host exposes a Web server.
 
 ## Install
 
 ### GitHub Release tarball (required while npm 0.24.x is pending)
 
-The registry token is unavailable, so `dsh-locator@0.24.4` is not on npm yet. Install the tarball from the release:
+The registry token is unavailable, so `dsh-locator@0.24.5` is not on npm yet. Install the tarball from the release:
 
 ```sh
-curl -L -o dsh-locator-0.24.4.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/dsh-locator-0.24.4.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
+curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
 ```
 
 Once npm publishing resumes, the npm forms work too:
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.24.4
+dsh plugin --profile web add dsh-locator@0.24.5
 dsh plugin --profile web add dsh-locator
 ```
 
@@ -32,11 +32,7 @@ After installing into a **running** Web profile, reload the page (`F5`): host to
 
 ### Release-day pinning (`minimumReleaseAge`)
 
-If your npm client or the profile manager enforces `minimumReleaseAge` (or your registry mirror lags), `@latest` can silently resolve to the **previous** release on the day a version ships. Always pin the exact version when you need 0.24.4:
-
-```sh
-dsh plugin --profile web add dsh-locator@0.24.4
-```
+If your npm client or the profile manager enforces `minimumReleaseAge` (or your registry mirror lags), `@latest` can silently resolve to the **previous** release on the day a version ships. Always pin the exact version when you need 0.24.5: while npm 0.24.x is pending, pin with the `v0.24.5` GitHub Release tarball shown above; once npm publishing resumes, pin with `dsh plugin --profile web add dsh-locator@0.24.5`.
 
 Confirm the installed version with `npx dsh-locator --version` (it prints the package version).
 
@@ -46,17 +42,17 @@ Since 0.23.3 every GitHub Release attaches the published tarball next to `sha256
 
 ```sh
 # Linux / macOS
-curl -LO https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/dsh-locator-0.24.4.tgz
-curl -LO https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/sha256sums.txt
+curl -LO https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+curl -LO https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/sha256sums.txt
 sha256sum -c sha256sums.txt --ignore-missing
-dsh plugin --profile web add /absolute/path/to/dsh-locator-0.24.4.tgz
+dsh plugin --profile web add /absolute/path/to/dsh-locator-0.24.5.tgz
 ```
 
 ```powershell
 # Windows PowerShell
-Get-FileHash .\dsh-locator-0.24.4.tgz -Algorithm SHA256
+Get-FileHash .\dsh-locator-0.24.5.tgz -Algorithm SHA256
 # Compare the value with the one in sha256sums.txt before installing
-dsh plugin --profile web add C:\absolute\path\to\dsh-locator-0.24.4.tgz
+dsh plugin --profile web add C:\absolute\path\to\dsh-locator-0.24.5.tgz
 ```
 
 From a checkout:
@@ -70,17 +66,17 @@ dsh plugin --profile web add /absolute/path/to/dsh-locator
 
 ### Registry/mirror caveat
 
-If your npm mirror lags, add `--registry=https://registry.npmjs.org` to the install command (or set it for the profile manager). A version that is missing from the mirror is not a plugin bug.
+Once npm publishing resumes, if your npm mirror lags, add `--registry=https://registry.npmjs.org` to the npm install command (or set it for the profile manager). A version that is missing from the mirror is not a plugin bug. The GitHub Release tarball path above does not use the registry.
 
 ## Verify the install
 
 Run these checks in order; each one is read-only.
 
-1. **The binary runs**: `npx dsh-locator --version` prints `0.24.4`; `npx dsh-locator status --json` returns JSON with `ok: true` (CLI/MCP bind the config from `--state`/`DSH_LOCATOR_STATE` and are read-only).
+1. **The binary runs**: `npx dsh-locator --version` prints `0.24.5`; `npx dsh-locator status --json` returns JSON with `ok: true` (CLI/MCP bind the config from `--state`/`DSH_LOCATOR_STATE` and are read-only).
 2. **The plugin mounted**: in DSH ask for `locator_status` with `detail: 'brief'`. The brief reports the roots, entry counts, watcher state and whether the content index is enabled.
 3. **The panel exists** (Web profile): press `Ctrl+Shift+F`; on a fresh install the first scan is still running and the footer says the index is building.
 4. **The state directory exists**: see the platform table below. `index.snapshot` + `meta.json` appear after the first scan; `content.db` appears only after the first content search (the content index is lazy by default).
-5. **The tool surface is the 0.23 default**: the initial tool list contains `locator_find`, `locator_read`, `locator_status` (plus the deferred `locator_admin`). Pre-0.22 tool names such as `locator_search` are **not registered by default**; see [legacy tools](#legacy-tools).
+5. **The tool surface is the 0.24.5 default**: the host registers five read tools by default — `locator_find`, `locator_read` and `locator_status` as resident declarations, plus `locator_resolve` and `locator_cite` with `deferLoading: true`. `locator_admin` and `capability_*` are **not registered** unless the profile sets `enableAdminTools: true`; pre-0.22 tool names such as `locator_search` are **not registered by default** either; see [legacy tools](#legacy-tools).
 6. **Optional deeper check**: `node scripts/doctor.mjs --print-restore` from the plugin directory is a read-only diagnosis of the package, engines, profile patch, state directory and disk; it prints recovery commands instead of changing anything.
 
 ## First run
@@ -108,13 +104,15 @@ Defaults skip `node_modules`, `.git`, `.hg`, `.svn`, `.cache`, `__pycache__`, `.
 
 ## Upgrade
 
-Use the normal profile command, then reload the page:
+Install the new release the same way, then reload the page. While npm 0.24.x is pending, re-run the exact tarball command (`v0.24.5`); once npm publishing resumes, use the npm form:
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.24.4
+curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
+# once npm publishing resumes: dsh plugin --profile web add dsh-locator@0.24.5
 ```
 
-The 0.24.4 upgrade is **content-schema compatible**: no full content rebuild is required by the plugin itself. A rebuild can still be triggered by a missing/corrupt database or by explicit maintenance; see [upgrade.md](upgrade.md) for the full procedure, the Windows engine-lock note and the profile-reset recovery steps.
+The 0.24.5 upgrade is **content-schema compatible**: no full content rebuild is required by the plugin itself. A rebuild can still be triggered by a missing/corrupt database or by explicit maintenance; see [upgrade.md](upgrade.md) for the full procedure, the Windows engine-lock note and the profile-reset recovery steps.
 
 ## Uninstall
 
@@ -135,7 +133,7 @@ dsh plugin --profile web remove dsh-locator
 
 ## Legacy tools
 
-0.23.0 keeps the pre-0.22 tool names available only when the profile opts in:
+Pre-0.22 tool names are available only when the profile opts in (`legacyTools: true`), as introduced in 0.23.0:
 
 ```yaml
 - id: dsh-locator
@@ -144,7 +142,7 @@ dsh plugin --profile web remove dsh-locator
     legacyTools: true
 ```
 
-`legacyTools: true` adds `locator_search`, `locator_outline`, `locator_symbol` and `locator_repo_map` (read), plus the admin names `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore`. `enableAdminTools: true` adds `locator_admin`, `capability_search` and `capability_preflight`. The default keeps the five-tool read surface: see [agent.md](agent.md).
+`legacyTools: true` adds the read names `locator_search`, `locator_outline`, `locator_symbol` and `locator_repo_map`; together with `enableAdminTools: true` it also adds the admin names `locator_rebuild`, `locator_reindex`, `locator_export` and `locator_explore`. `enableAdminTools: true` alone adds `locator_admin`, `capability_search` and `capability_preflight`. The default keeps the five read tools (`locator_find`, `locator_read`, `locator_status` resident; `locator_resolve`, `locator_cite` registered with `deferLoading: true`): see [agent.md](agent.md).
 
 ## Next
 

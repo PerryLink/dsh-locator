@@ -1,26 +1,29 @@
 # Upgrading dsh-locator
 
-Applies to **0.23.0** (2026-11-27). Installation basics are in [install.md](install.md); the release history is in [CHANGELOG.md](../CHANGELOG.md).
+Applies to **0.24.5** (2026-12-15). Installation basics are in [install.md](install.md); the release history is in [CHANGELOG.md](../CHANGELOG.md). [What changed in 0.23.0](#what-changed-in-0230) is kept below as the migration reference for the default agent surface and the HTTP route deprecations.
 
 ## Before you upgrade
 
-1. **Pin the version** you want. On release day `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is in play:
+1. **Pin the version** you want. On release day `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is in play. While npm 0.24.x is pending, pin the exact GitHub Release tarball (currently `v0.24.5`):
 
    ```sh
-   dsh plugin --profile web add dsh-locator@0.23.0
+   curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+   dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
    ```
 
-2. **Check free space** on the state volume. The 0.23.0 upgrade itself does not rebuild the content database, but explicit maintenance or a corrupt database does; a full rebuild needs roughly the current `content.db` size × 1.25 plus a 256 MiB reserve.
+2. **Check free space** on the state volume. The 0.24.5 upgrade itself does not rebuild the content database, but explicit maintenance or a corrupt database does; a full rebuild needs roughly the current `content.db` size × 1.25 plus a 256 MiB reserve.
 3. **Copy the profile patch** (`cordis.patch.yml` or the profile equivalent) before changing bundles. It is the only place the plugin configuration lives.
 4. Read [What changed in 0.23.0](#what-changed-in-0230) below, especially the default tool surface and the HTTP deprecations.
 
 ## Procedure
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.23.0
+curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
+# once npm publishing resumes: dsh plugin --profile web add dsh-locator@0.24.5
 ```
 
-Then reload the Web page (`F5`). Headless/TUI profiles pick the new plugin up on the next host start. No action is needed for a profile that was already using the content index: the schema is unchanged in 0.23.0 and an existing `content.db` is reused incrementally.
+Then reload the Web page (`F5`). Headless/TUI profiles pick the new plugin up on the next host start. No action is needed for a profile that was already using the content index: the schema is unchanged by 0.24.5 and an existing `content.db` is reused incrementally.
 
 Verify with the checklist in [install.md](install.md#verify-the-install). In particular `locator_status` (brief) should report `engineVersion`/`generation` and the same entry count as before the upgrade.
 
@@ -28,7 +31,7 @@ Verify with the checklist in [install.md](install.md#verify-the-install). In par
 
 ### Default agent surface is now five read tools
 
-`locator_find` / `locator_read` / `locator_status` / `locator_resolve` / `locator_cite` remain resident. `locator_admin` and the capability adapters are registered only with `enableAdminTools: true`; the pre-0.22 tools are **not registered by default**. They remain callable when the profile sets `legacyTools: true` (and, for the admin names, also `enableAdminTools: true`):
+`locator_find` / `locator_read` / `locator_status` are the resident declarations; `locator_resolve` and `locator_cite` are registered by default with `deferLoading: true`. `locator_admin` and the capability adapters are registered only with `enableAdminTools: true`; the pre-0.22 tools are **not registered by default**. They remain callable when the profile sets `legacyTools: true` (and, for the admin names, also `enableAdminTools: true`):
 
 ```yaml
 - id: dsh-locator
@@ -83,7 +86,7 @@ In 0.22 an effective `contentMaxTotalBytes` that fell below the stored bodies (a
 0.23.0 detects that shape (cap back at the platform default, stored bodies over it, no explicit change from the operator) and keeps the database: it records `content-config-reset-suspected` in the content warnings, sets `configResetSuspected` in the content status and lets normal eviction converge. An explicit full rebuild still forces the destructive path:
 
 ```text
-locator_admin { action: 'reindex', full: true }
+locator_admin { action: 'reindex', full: true }   # requires enableAdminTools: true
 ```
 
 ### Operations
@@ -120,7 +123,7 @@ Recovery (read-only diagnosis first):
 
    It checks the package manifest, the bundle patch, peer dependencies, the compiled `lib`, the six engine binaries, state-directory permissions, snapshot/journal/meta, the content schema and warning counters, quarantine archives, stale temporary files, the engine write lock, the last-good-profile records and free disk space. `--print-restore` prints recovery commands for a human; the script **never changes the profile** and never restarts the host (exit code 1 means at least one error-level finding).
 4. Compare with the last-good records: `stateDir/last-good-profile.json` plus two rotations (`last-good-profile.1.json`, `last-good-profile.2.json`), newest first, written 0600 on each successful boot. Each record stores the package/engine version, platform, Node version, indexed roots, boot warnings and a sanitized configuration snapshot — use it to restore bundle names and configuration values by hand.
-5. Re-add missing bundles, for example `dsh plugin --profile web add dsh-locator@0.23.0`, then reload the page.
+5. Re-add missing bundles — while npm 0.24.x is pending, reinstall the current `v0.24.5` GitHub Release tarball (see [install.md](install.md#github-release-tarball-required-while-npm-024x-is-pending)); once npm publishing resumes, `dsh plugin --profile web add dsh-locator@0.24.5` — then reload the page.
 6. Confirm the index did not need a rebuild: `locator_status` should show the previous entry count; the content database is independent of the profile.
 7. If `content-config-reset-suspected` is reported, decide between keeping the current cap (eviction converges) and an explicit `locator_admin { action: 'reindex', full: true }` (rebuild under the new cap).
 
@@ -138,8 +141,8 @@ Downgrading is possible but not supported as a first-class path. Keep in mind:
 
 Each release publishes:
 
-- the npm package `dsh-locator@0.23.0`,
-- the GitHub Release tarball `dsh-locator-0.23.0.tgz` plus `sha256sums.txt`,
+- the GitHub Release tarball `dsh-locator-<version>.tgz` plus `sha256sums.txt` (since 0.23.3); 0.24.5 ships as `dsh-locator-0.24.5.tgz`,
+- the npm package `dsh-locator@<version>` when npm publishing is available — the 0.24.x line is currently tarball-only because the registry token is unavailable,
 - six engine binaries inside the tarball, rebuilt from the tagged commit and verified by `scripts/verify.mjs` in CI.
 
 See [RELEASE.md](../RELEASE.md) for the maintainer-side checklist.

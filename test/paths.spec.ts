@@ -1,10 +1,11 @@
-import { chmodSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import {
   LAST_GOOD_PROFILE_RETENTION,
   lastGoodProfilePaths,
+  packageRoot,
   packageVersion,
   readLastGoodProfiles,
   recordLastGoodProfile,
@@ -130,8 +131,30 @@ describe('last-good profile records', () => {
 })
 
 describe('package version', () => {
-  it('reads the package manifest once', () => {
+  it('reads the current package.json on every call without re-importing', () => {
+    const root = tempState()
+    const manifest = join(root, 'package.json')
+    writeFileSync(manifest, JSON.stringify({ name: 'dsh-locator', version: '1.0.0' }))
+    expect(packageVersion(root)).toBe('1.0.0')
+    // An in-place hot upgrade rewrites package.json inside the same JS realm.
+    writeFileSync(manifest, JSON.stringify({ name: 'dsh-locator', version: '2.0.0' }))
+    expect(packageVersion(root)).toBe('2.0.0')
+  })
+
+  it('reads the installed package manifest by default', () => {
+    const manifest = JSON.parse(readFileSync(join(packageRoot(), 'package.json'), 'utf8')) as { version: string }
+    expect(packageVersion()).toBe(manifest.version)
     expect(packageVersion()).toMatch(/^\d+\.\d+\.\d+/)
-    expect(packageVersion()).toBe(packageVersion())
+  })
+
+  it('falls back to 0.0.0 when package.json is missing or unreadable', () => {
+    const root = tempState()
+    expect(packageVersion(root)).toBe('0.0.0')
+    writeFileSync(join(root, 'package.json'), '{not json')
+    expect(packageVersion(root)).toBe('0.0.0')
+    writeFileSync(join(root, 'package.json'), JSON.stringify({ version: '' }))
+    expect(packageVersion(root)).toBe('0.0.0')
+    writeFileSync(join(root, 'package.json'), JSON.stringify({ version: 42 }))
+    expect(packageVersion(root)).toBe('0.0.0')
   })
 })

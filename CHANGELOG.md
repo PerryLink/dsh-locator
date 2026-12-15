@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## 0.24.5 — 2026-12-15
+
+### Fixed
+
+- Version reporting after a hot upgrade: `packageVersion()` now reads `package.json` on every call instead of caching the value at module load, so `locator_status` (full details), the boot-time `last-good-profile` record and the Windows per-version engine copy path use the version actually on disk after an HMR/hot upgrade. Existing `last-good-profile` records are updated on the next boot, not retroactively.
+- `locator_status` with `detail: "full"` now exposes the plugin's `packageVersion` under the full `status` payload, next to the existing `fileReferenceAugment` status, so the installed plugin version can be verified without reading the package manifest. The brief payload and the resident tool schema are unchanged.
+
+### Docs
+
+- Shared docs and release metadata synced to 0.24.5: `llms.txt`, `docs/install.md`, `docs/compatibility.md`, `docs/agent.md`, `docs/config.md`, `docs/cli-mcp.md`, `docs/upgrade.md`, `docs/troubleshooting.md`, `docs/performance.md` and the five READMEs now agree on the version/date, on the default agent surface (five read tools registered by default: `locator_find`/`locator_read`/`locator_status` as the three resident declarations, `locator_resolve`/`locator_cite` with `deferLoading: true`; `locator_admin`/`capability_search`/`capability_preflight` only with `enableAdminTools: true`; legacy tools only with `legacyTools: true`) and on installing the exact `v0.24.5` GitHub Release tarball while npm 0.24.x is pending (the registry token is still unavailable; no npm command is presented as currently working).
+- `docs/compatibility.md` now separates runtime verification (live Web profile on DeepSeek Harness `dsh-v0.3.0-rc.2`, 2026-12-15) from declaration-only compatibility, removing the contradiction with the README/install `dsh-v0.3.0-rc.2` verification stamp. `docs/install.md` records that DSH evaluates the declared range with `includePrerelease: true`, which admits `0.3.0` prereleases and makes the authoritative range equivalent to the simplified form; a plain `node-semver` check rejects the simplified range and `0.2.x` prereleases, while the authoritative range still admits `0.3.0` prereleases through the explicit `>=0.3.0-0` clause.
+- `docs/troubleshooting.md` and `docs/upgrade.md` install guidance, tool-surface statements and release-asset notes updated to 0.24.5 while keeping historical version sections; `/dsh-locator/content` and `/content/rebuild` remain deprecated, kept through 0.24.x and planned for removal in 0.25.0. `llms.txt` now lists the real schema content defaults (1.6 GB body / 200k files / 1 MB per file / 1000 sessions / 8 GB `content.db`; a profile may override them).
+- Tests: new cases in `test/paths.spec.ts` and `test/agent-status.spec.ts` cover `packageVersion()` re-reading `package.json` and `status.packageVersion` in `detail: "full"`; `pnpm typecheck`, the full `pnpm test` suite (33 files, 852 tests), `pnpm build`, `node scripts/gen-agent-schemas.mjs --check` and `node scripts/pack-check.mjs` pass.
+
 ## 0.24.4 — 2026-12-15
 
 ### Fixed

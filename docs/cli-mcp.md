@@ -1,6 +1,6 @@
 # CLI and MCP
 
-Applies to `dsh-locator` **0.23.0**. Both surfaces are **read-only**: they never create, rewrite or append to the caller's state directory. File bodies come from an immutable SQLite connection, and the Go engine runs against a temporary copy of `index.snapshot` / `index.journal` / `meta.json` (reflink when the filesystem supports it).
+Applies to `dsh-locator` **0.24.5**. Both surfaces are **read-only**: they never create, rewrite or append to the caller's state directory. File bodies come from an immutable SQLite connection, and the Go engine runs against a temporary copy of `index.snapshot` / `index.journal` / `meta.json` (reflink when the filesystem supports it).
 
 Two npm bins are published:
 
@@ -69,7 +69,7 @@ npx dsh-locator status --api=2026-11 [--detail brief|full]
 
 ## MCP: legacy default (frozen)
 
-`dsh-locator-mcp` speaks MCP over stdio and exposes five read-only tools by default: `locator_search`, `locator_find`, `locator_status`, `locator_resolve`, `locator_cite`. This is the 0.22 face and it stays frozen for compatibility; it is not scheduled to switch in 0.23.x.
+`dsh-locator-mcp` speaks MCP over stdio and exposes five read-only tools by default: `locator_search`, `locator_find`, `locator_status`, `locator_resolve`, `locator_cite`. This is the 0.22 face and it stays frozen for compatibility; it is not scheduled to switch in 0.24.x.
 
 ```sh
 npx dsh-locator-mcp

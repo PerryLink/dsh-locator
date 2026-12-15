@@ -13,6 +13,7 @@ import {
   STATUS_BRIEF_WARNING_MAX_CHARS,
 } from '../src/agent-status.ts'
 import type { ContentIndex } from '../src/content.ts'
+import { packageVersion } from '../src/paths.ts'
 import type { LocatorRuntime } from '../src/runtime.ts'
 import { Scope } from '../src/scope.ts'
 
@@ -25,6 +26,7 @@ interface FakeRuntimeOptions {
   roots?: string[]
   generation?: number
   watchDegraded?: boolean
+  fileReferenceAugment?: { enabled: boolean; installed: boolean; lastQueryAt?: number }
 }
 
 const ENGINE_VERSION = '0.23.2'
@@ -56,6 +58,7 @@ function fakeRuntime(options: FakeRuntimeOptions = {}): LocatorRuntime {
     roots,
     stateDir: '/tmp/locator-status-state',
     binary: '/tmp/locator-indexd',
+    ...(options.fileReferenceAugment === undefined ? {} : { fileReferenceAugment: options.fileReferenceAugment }),
     start() {},
     async engineStatus() {
       if (options.withEngine === false) return undefined
@@ -100,7 +103,8 @@ interface StatusView {
   engineVersion?: string
   generation?: number
   truncated?: string[]
-  status?: { entries?: number; roots?: string[]; content?: { files?: number }; scope?: { activeRules?: number }; watching?: boolean; warning?: string }
+  packageVersion?: string
+  status?: { entries?: number; roots?: string[]; content?: { files?: number }; scope?: { activeRules?: number }; watching?: boolean; warning?: string; version?: string; packageVersion?: string; fileReferenceAugment?: unknown }
   timing?: { tookMs: number }
   error?: { code?: string; retryable?: boolean; message?: string }
 }
@@ -146,6 +150,16 @@ describe('locator_status brief', () => {
     expect(text).toContain('123 entries')
     expect(text).toContain('2 rule(s)')
   })
+
+  it('keeps the plugin packageVersion out of the brief payload', async () => {
+    const tool = makeAgentStatusTool(fakeRuntime(), fakeContent(), scope())
+    const value = await tool.execute({}, exec()) as StatusView
+    expect(value.detail).toBe('brief')
+    expect(value.status).toBeUndefined()
+    expect(value.packageVersion).toBeUndefined()
+    expect(JSON.stringify(value).length).toBeLessThanOrEqual(STATUS_BRIEF_MAX_CHARS)
+    expect(validateJsonSchemaValue(schemaOf(tool), value)).toEqual([])
+  })
 })
 
 describe('locator_status full', () => {
@@ -159,6 +173,19 @@ describe('locator_status full', () => {
     expect(value.status?.watching).toBe(true)
     expect(value.status?.content?.files).toBe(10)
     expect(value.status?.scope?.activeRules).toBe(2)
+    expect(value.status?.version).toBe(ENGINE_VERSION)
+    expect(value.status?.packageVersion).toBe(packageVersion())
+    expect(validateJsonSchemaValue(schemaOf(tool), value)).toEqual([])
+  })
+
+  it('reports the plugin package version next to the engine version and fileReferenceAugment', async () => {
+    const augment = { enabled: true, installed: true, lastQueryAt: 123 }
+    const tool = makeAgentStatusTool(fakeRuntime({ fileReferenceAugment: augment }), fakeContent(), scope())
+    const value = await tool.execute({ detail: 'full' }, exec()) as StatusView
+    // The engine's own version (legacy `version`) and the plugin version are distinct.
+    expect(value.status?.version).toBe(ENGINE_VERSION)
+    expect(value.status?.packageVersion).toBe(packageVersion())
+    expect(value.status?.fileReferenceAugment).toEqual(augment)
     expect(validateJsonSchemaValue(schemaOf(tool), value)).toEqual([])
   })
 

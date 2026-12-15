@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Applies to `dsh-locator` **0.23.0**. Start with the [quick triage](#quick-triage), then jump to the symptom. If you are about to delete anything, read [Before you delete state](#before-you-delete-state) first.
+Applies to `dsh-locator` **0.24.5**. Start with the [quick triage](#quick-triage), then jump to the symptom. If you are about to delete anything, read [Before you delete state](#before-you-delete-state) first.
 
 ## Quick triage
 
@@ -18,15 +18,15 @@ locator_status { detail: 'brief' }              # roots, entries, watcher, conte
 node scripts/doctor.mjs --print-restore        # bundles, deps, patch, bin, stateDir, schema, disk, .bak-*
 ```
 
-`locator_status` (brief) answers most questions in one line: it reports the engine warning (for example a degraded watcher), the content `truncated` flag and the roots. `detail: 'full'` adds content diagnostics (`warningCounts`, `warningSamples`, `configResetSuspected`, `symbols`, `archivedSessions`).
+`locator_status` (brief) answers most questions in one line: it reports the engine warning (for example a degraded watcher), the content `truncated` flag and the roots. `detail: 'full'` adds content diagnostics (`warningCounts`, `warningSamples`, `configResetSuspected`, `symbols`, `archivedSessions`), `fileReferenceAugment` status and — since 0.24.5 — the plugin's `packageVersion` under `status`. Maintenance actions (`locator_admin`) require `enableAdminTools: true` in the profile.
 
 Where things live: the plugin logger writes `dsh-locator` lines to the DSH host log/console; the state directory contains `index.snapshot`, `index.journal`, `meta.json`, `content.db`, `content-config.json` and, since 0.23, engine copies under `engine/<version>/`.
 
 ## Installing and verifying
 
-**I installed it but the version is still old.** On release day, `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is involved. Pin the version explicitly (`dsh plugin --profile web add dsh-locator@0.23.0`) and confirm with `npx dsh-locator --version`. See [install.md](install.md#release-day-pinning-minimumreleaseage).
+**I installed it but the version is still old.** On release day, `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is involved. Pin the exact release: while npm 0.24.x is pending, install the `v0.24.5` GitHub Release tarball (`curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz`, then `dsh plugin --profile web add ./dsh-locator-0.24.5.tgz`); once npm publishing resumes, `dsh plugin --profile web add dsh-locator@0.24.5` works as well. Confirm with `npx dsh-locator --version`. See [install.md](install.md#release-day-pinning-minimumreleaseage).
 
-**How do I verify the install?** Run the five checks in [install.md](install.md#verify-the-install): binary version, `locator_status`, panel, state directory, and the 3+1 tool surface. A quick machine check is `npx dsh-locator status --json` (must return `ok: true`).
+**How do I verify the install?** Run the checks in [install.md](install.md#verify-the-install): binary version, `locator_status`, panel, state directory, and the default five-read-tool surface. A quick machine check is `npx dsh-locator status --json` (must return `ok: true`).
 
 **The plugin is installed but no tools appear.** Check `dsh plugin --profile web list`; a missing bundle means a profile problem (see [Profile reset or lost bundles](#profile-reset-or-lost-bundles)). If the bundle is present, reload the page/restart the host — tools mount at plugin activation. Headless/TUI profiles have no panel by design.
 
@@ -56,13 +56,15 @@ Where things live: the plugin logger writes `dsh-locator` lines to the DSH host 
 
 ## Upgrade
 
-**Behaviour changed after an upgrade.** Read [upgrade.md](upgrade.md#what-changed-in-0230); the two changes that surprise most callers are the 3+1 default surface (legacy tool names are off unless `legacyTools: true`) and `mode: 'auto'` merging sources (cursor v2).
+**Behaviour changed after an upgrade.** Read [upgrade.md](upgrade.md#what-changed-in-0230); the two changes that surprise most callers are the default surface (five registered read tools — `locator_find`/`locator_read`/`locator_status` resident, `locator_resolve`/`locator_cite` registered with `deferLoading: true`; admin and `capability_*` only with `enableAdminTools: true`; legacy tool names off unless `legacyTools: true`) and `mode: 'auto'` merging sources (cursor v2).
 
 **Upgrade fails with a locked engine binary on Windows.** Older versions (< 0.23.0) kept `bin\win32-x64\indexd.exe` open while running, so replacing the package in place could fail. 0.23.0 copies the engine under `stateDir/engine/<version>/` before spawning and no longer locks the installed file. One-time recovery from an older version: quit the DSH host normally, install again, start DSH. Do not kill the host process.
 
-**After upgrading, `locator_status` shows a different engine version than the package.** That is the intended visibility: 0.23 exposes `engineVersion` next to the package version. A stale engine means the host is still running an old process — restart DSH. On Windows both versions are kept under `stateDir/engine/`; delete old version directories only when DSH is stopped.
+**After upgrading, `locator_status` shows a different engine version than the package.** That is the intended visibility: 0.23 exposes `engineVersion`, and since 0.24.5 `detail: 'full'` also reports the plugin's own `packageVersion` under `status` so you can compare the two without reading the manifest. A stale engine means the host is still running an old process — restart DSH. On Windows both versions are kept under `stateDir/engine/`; delete old version directories only when DSH is stopped.
 
-**After upgrading, the content index looks empty or rebuilding once.** 0.23.0 does not change the content schema, so a normal upgrade reuses `content.db`. A rebuild still happens when the database is missing, corrupt, or left unfinished; it is incremental otherwise. Check `content.building` before assuming a problem.
+**After a hot upgrade, the plugin still reports the old version.** 0.24.5 re-reads `package.json` on every `packageVersion()` call instead of caching it at module load, so `status.packageVersion`, the Windows per-version engine copy and the boot-time `last-good-profile` record use the version on disk. Existing `last-good-profile` records are refreshed on the next boot, not retroactively; if the host still runs an old loaded module, reload the page or restart DSH.
+
+**After upgrading, the content index looks empty or rebuilding once.** 0.24.5 does not change the content schema (unchanged since 0.23.0), so a normal upgrade reuses `content.db`. A rebuild still happens when the database is missing, corrupt, or left unfinished; it is incremental otherwise. Check `content.building` before assuming a problem.
 
 ## Profile reset or lost bundles
 
@@ -76,7 +78,7 @@ Recovery, in order:
 2. Inspect the profile patch for the `dsh-locator` entry/config; look for host-created `.bak-*` backups.
 3. Run the read-only doctor from the plugin directory: `node scripts/doctor.mjs --print-restore` (add `--state`/`--root` when they are not the defaults). It checks the package, bundle patch, dependencies, engine binaries, state permissions and schema, quarantine/lock/temp files, last-good-profile records and disk space, and **prints** restore commands for a human. It never changes the profile and never restarts the host.
 4. Compare with the last-good records (`stateDir/last-good-profile.json`, plus `.1`/`.2` rotations; 0600; written on each successful boot) and restore bundle names/config values by hand.
-5. Re-add missing bundles, e.g. `dsh plugin --profile web add dsh-locator@0.23.0`, then reload the page.
+5. Re-add missing bundles — while npm 0.24.x is pending, reinstall the current `v0.24.5` GitHub Release tarball (see [install.md](install.md#github-release-tarball-required-while-npm-024x-is-pending)); once npm publishing resumes, `dsh plugin --profile web add dsh-locator@0.24.5` — then reload the page.
 6. Verify the index was not lost: `locator_status` should show the previous entry count; the state directory is independent of the profile.
 
 **Do not** copy a `stateDir` from another machine, and do not delete it to "fix" a profile problem — that only forces a rebuild.

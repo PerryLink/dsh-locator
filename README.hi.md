@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.4: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; 3+1 एजेंट सतह (locator_find, locator_read, locator_status और विलंबित locator_admin)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.5: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; डिफ़ॉल्ट रूप से पाँच पढ़ने वाले टूल (locator_find, locator_read और locator_status निवासी; locator_resolve और locator_cite विलंबित लोडिंग के साथ) और प्रशासनिक टूल केवल enableAdminTools: true के साथ">
 </picture>
 
 # 🔎 dsh-locator
 
-वर्तमान संस्करण: `0.24.4`।
+वर्तमान संस्करण: `0.24.5`।
 
 **नाम याद है तो नाम से खोजें, बात याद है तो सामग्री से खोजें; फिर फ़ाइल खोलें या उसी बातचीत पर वापस जाएँ।**
 
@@ -26,8 +26,8 @@
 
 ```sh
 # npm 0.24.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.4.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/dsh-locator-0.24.4.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
+curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
 ```
 
 </div>
@@ -48,26 +48,34 @@ dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
 
 इंडेक्स पूरी तरह स्थानीय है: कोई नेटवर्क कॉल नहीं, टेलीमेट्री नहीं, अपलोड नहीं; प्लगइन इंडेक्स की गई फ़ाइलों को कभी नहीं बदलता, हटाता या स्थानांतरित करता।
 
-## 3+1 एजेंट सतह (0.23.2)
+<a id="एजेंट-सतह"></a>
+<a id="31-एजेंट-सतह-0232"></a>
 
-| टूल | निवासी | कार्य |
-|---|---|---|
-| `locator_find` | हाँ | एकमात्र खोज प्रवेश: `mode auto|name|body|symbol`, `kinds[]`, `where{}`, `scope`, `cursor`, `detail`, `count`, `includeArchived`; `auto` नाम/सामग्री/सिंबल स्रोतों को मिलाकर डुप्लिकेट हटाता है |
-| `locator_read` | हाँ | `ref` / `refs[]` / `path` को `meta`, `excerpt` या `quote` के रूप में पढ़ता है |
-| `locator_status` | हाँ | इंडेक्स/सामग्री स्थिति; डिफ़ॉल्ट `brief`, इंजन चेतावनी सहित |
-| `locator_admin` | विलंबित | `rebuild`, `reindex`, `export` |
+## एजेंट सतह: 5 डिफ़ॉल्ट पढ़ने वाले टूल
+
+डिफ़ॉल्ट रूप से पाँच पढ़ने वाले टूल पंजीकृत होते हैं: `locator_find`, `locator_read` और `locator_status` निवासी घोषणाएँ हैं; `locator_resolve` और `locator_cite` डिफ़ॉल्ट रूप से पंजीकृत हैं पर विलंबित लोडिंग (`deferLoading`) के साथ आते हैं। `locator_admin` और `capability_*` केवल तब पंजीकृत होते हैं जब प्रोफ़ाइल में `enableAdminTools: true` हो (`locator_admin` विलंबित रहता है)।
+
+| टूल | डिफ़ॉल्ट | निवासी / विलंबित | कार्य |
+|---|---|---|---|
+| `locator_find` | हाँ | निवासी | एकमात्र खोज प्रवेश: `mode auto\|name\|body\|symbol`, `kinds[]`, `where{}`, `scope`, `cursor`, `detail`, `count`, `includeArchived`; `auto` नाम/सामग्री/सिंबल स्रोतों को मिलाकर डुप्लिकेट हटाता है |
+| `locator_read` | हाँ | निवासी | `ref` / `refs[]` / `path` को `meta`, `excerpt` या `quote` के रूप में पढ़ता है |
+| `locator_status` | हाँ | निवासी | इंडेक्स/सामग्री स्थिति; डिफ़ॉल्ट `brief`, इंजन चेतावनी सहित |
+| `locator_resolve` | हाँ | विलंबित (`deferLoading`) | सिंबल या फ़ाइल संदर्भ हल करता है और मेटाडेटा, ताज़गी, अनुमतियाँ व स्थिति लौटाता है |
+| `locator_cite` | हाँ | विलंबित (`deferLoading`) | एक या अधिक संदर्भों के लिए उद्धरण एनवेलप बनाता है |
+| `locator_admin` | नहीं (`enableAdminTools: true`) | विलंबित (`deferLoading`) | `rebuild`, `reindex`, `export` |
+| `capability_search` / `capability_preflight` | नहीं (`enableAdminTools: true`) | — (एडमिन फ़्लैग के साथ पंजीकृत) | टूल/स्किल खोज एडाप्टर; फ़ाइलें इंडेक्स नहीं करते |
 
 - एक ही एनवेलप (`apiVersion 2026-11`), 12 बंद त्रुटि कोड, अपारदर्शी कर्सर और प्रति-कॉल बजट।
-- पुराने टूल (`locator_search`, `locator_rebuild`, `locator_resolve`, ...) डिफ़ॉल्ट रूप से **पंजीकृत नहीं** होते; प्रोफ़ाइल में `legacyTools: true` से वापस आते हैं।
-- प्रशासनिक टूल (`locator_admin`, `capability_*`, और `legacyTools: true` के साथ `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore`) भी डिफ़ॉल्ट रूप से पंजीकृत नहीं होते; `enableAdminTools: true` से खुलते हैं।
+- पुराने पढ़ने वाले टूल (`locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map`) डिफ़ॉल्ट रूप से **पंजीकृत नहीं** होते; प्रोफ़ाइल में `legacyTools: true` से वापस आते हैं। `locator_resolve` और `locator_cite` पुराने नहीं हैं: वे डिफ़ॉल्ट रूप से विलंबित लोडिंग के साथ पंजीकृत होते हैं।
+- प्रशासनिक टूल (`locator_admin`, `capability_*` और पुराने `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore`, जिनके लिए `legacyTools: true` भी आवश्यक है) डिफ़ॉल्ट रूप से पंजीकृत नहीं होते; `enableAdminTools: true` से खुलते हैं (`locator_admin` विलंबित रहता है)।
 - पूरा अनुबंध: [docs/agent.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/agent.md)।
 
 ## त्वरित इंस्टॉल
 
 ```sh
 # npm 0.24.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.4.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/dsh-locator-0.24.4.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
+curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
 ```
 
 - रिलीज़ के दिन सटीक संस्करण पिन करें: `minimumReleaseAge` या धीमे npm मिरर के कारण `@latest` पिछला संस्करण ला सकता है।
@@ -87,7 +95,7 @@ dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
 
 ## प्रदर्शन और संसाधन
 
-नवीनतम माप (0.21.1/0.22.x, 2026-11-21/22; 0.23.2 क्वेरी पथ नहीं बदलता): 0.48M प्रविष्टियों के लिए **35 MB** नाम स्नैपशॉट; सामान्य नाम क्वेरी **10.7 ms / 6.0 ms**; सामग्री कवरेज **99.9%**; 1.74 GB बॉडी के लिए **5.45 GB** `content.db`। एजेंट घोषणाएँ: **4,136 B** (CI सीमा ≤4,500 B); `legacyTools: false` के साथ कुल लगभग **21 KB** (0.22: 54,764 B)।
+नवीनतम माप (0.21.1/0.22.x, 2026-11-21/22; 0.23.2 क्वेरी पथ नहीं बदलता): 0.48M प्रविष्टियों के लिए **35 MB** नाम स्नैपशॉट; सामान्य नाम क्वेरी **10.7 ms / 6.0 ms**; सामग्री कवरेज **99.9%**; 1.74 GB बॉडी के लिए **5.45 GB** `content.db`। निवासी घोषणाएँ (`locator_find`/`locator_read`/`locator_status`): **4,408 B** (CI सीमा ≤4,500 B, जो केवल इन तीन को कवर करती है; 0.23.0 मापन; 0.22: 4,136 B); `locator_resolve` और `locator_cite` डिफ़ॉल्ट रूप से विलंबित लोडिंग के साथ पंजीकृत हैं और उस बजट से बाहर हैं; `legacyTools: false` के साथ कुल लगभग **21 KB** (0.22: 54,764 B)।
 
 तालिकाएँ, विधि और पुनरुत्पादन कमांड: [docs/performance.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/performance.md)।
 

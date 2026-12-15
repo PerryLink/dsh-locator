@@ -61,24 +61,28 @@ export function resolveStateDir(config: Config, cwd: string): string {
 }
 
 /**
- * The version of this package (package.json), read once.
+ * The version of this package (package.json), read from disk on every call.
  *
  * The engine copy below the state directory is keyed by this version, so a
  * Windows in-place upgrade can never spawn a half-overwritten executable: each
  * package version gets its own copy and the old ones are removed.
+ *
+ * Deliberately uncached: a DSH host can hot-reload the plugin in place, so a
+ * module-level cache would keep reporting the version loaded at first boot
+ * (for example a stale `last-good-profile.json` after an in-place upgrade).
+ * The manifest is tiny and this only runs on the boot path and for
+ * `locator_status` detail:"full", never per query.
+ * @param root - directory containing `package.json`; defaults to {@link packageRoot}.
  * @returns the package version, or `'0.0.0'` when package.json is unreadable.
  */
-let cachedPackageVersion: string | undefined
-export function packageVersion(): string {
-  if (cachedPackageVersion !== undefined) return cachedPackageVersion
+export function packageVersion(root: string = packageRoot()): string {
   let version = '0.0.0'
   try {
-    const parsed = JSON.parse(readFileSync(join(packageRoot(), 'package.json'), 'utf8')) as { version?: unknown }
+    const parsed = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version?: unknown }
     if (typeof parsed.version === 'string' && parsed.version !== '') version = parsed.version
   } catch {
     // A bundled/stripped install may not ship package.json next to the code.
   }
-  cachedPackageVersion = version
   return version
 }
 

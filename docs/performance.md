@@ -49,7 +49,7 @@ With the content database page cache, the DSH host process sat around **700 MB R
 
 ## Agent prompt cost (0.23.0)
 
-Baseline measured on the 0.22.0 tree, 2026-11-22 (`JSON.stringify(name + description + parameters)`); 0.23.0 keeps the same three resident tools and gates the resident total at **≤4,500 B** with a schema-budget test (the exact 0.23.0 byte counts are recorded by the release CI report):
+Baseline measured on the 0.22.0 tree, 2026-11-22 (`JSON.stringify(name + description + parameters)`); the 0.23.0 schema-budget test gates the **three largest resident declarations** (`locator_find`, `locator_read`, `locator_status`) at **≤4,500 B** (the exact 0.23.0 byte counts are recorded by the release CI report). The default surface also registers `locator_resolve` and `locator_cite` with `deferLoading: true`; they are not part of this measurement.
 
 | Declaration | Bytes |
 |---|---|
@@ -58,7 +58,7 @@ Baseline measured on the 0.22.0 tree, 2026-11-22 (`JSON.stringify(name + descrip
 | `locator_status` | 500 |
 | **Resident total (0.22.0 baseline)** | **4,136** (0.23.0 CI gate: ≤4,500) |
 
-`locator_admin` and (when enabled) the legacy tools are deferred and stay out of the initial prompt. With `legacyTools: false` (0.23 default) the legacy declarations no longer appear in prompt-caching/`run_code` tool listings either: the 2026-11-27 pre-release measurement reports about **21 KB** total instead of the **54,764 B** measured in 0.22 with all legacy tools injected. The 0.22 claim that the 4,136 B figure applied to PTC/`run_code` was wrong; 0.23 fixes the cause instead of the promise.
+`locator_admin` (only with `enableAdminTools: true`) and (when enabled) the legacy tools are deferred and stay out of the initial prompt. With `legacyTools: false` (0.23 default) the legacy declarations no longer appear in prompt-caching/`run_code` tool listings either: the 2026-11-27 pre-release measurement reports about **21 KB** total instead of the **54,764 B** measured in 0.22 with all legacy tools injected. The 0.22 claim that the 4,136 B figure applied to PTC/`run_code` was wrong; 0.23 fixes the cause instead of the promise.
 
 ## Tuning
 

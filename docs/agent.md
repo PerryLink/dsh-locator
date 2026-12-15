@@ -1,21 +1,21 @@
 # Agent guide — the 2026-11 tool contract
 
-Applies to `dsh-locator` **0.23.0**. This page is for the agents and integrations that call the tools; installation is in [install.md](install.md) and configuration in [config.md](config.md).
+Applies to `dsh-locator` **0.24.5**. This page is for the agents and integrations that call the tools; installation is in [install.md](install.md) and configuration in [config.md](config.md).
 
-## Default surface: 5 read tools
+## Default surface: 5 read tools (3 resident declarations + 2 default-registered, deferred)
 
-The host registers five resident read tools by default. `locator_admin` and the capability adapters are gated behind `enableAdminTools: true`:
+The host registers five read tools by default. Three are **resident declarations** — part of the initial agent prompt and the declarations measured by the schema-budget gate (`≤4,500 B`; 0.23.0 measured 4,408 B). Two more (`locator_resolve`, `locator_cite`) are registered by default with `deferLoading: true` in their factories, so they are available without configuration but loaded on demand. `locator_admin` and the capability adapters are gated behind `enableAdminTools: true`:
 
-| Tool | Resident | Purpose |
-|---|---|---|
-| `locator_find` | yes | The single search entry point: names, body text, DSH session messages and code symbols, with one envelope. |
-| `locator_read` | yes | Read a ref / `refs[]` / an absolute path as `meta`, `excerpt` or `quote`. |
-| `locator_status` | yes | Index/content/scope status; brief by default. |
-| `locator_resolve` | yes | Resolve a symbol/file reference. |
-| `locator_cite` | yes | Produce a citation envelope for a ref. |
-| `locator_admin` | deferred | Maintenance: `rebuild`, `reindex`, `export`. |
+| Tool | Registered by default | Initial prompt | Purpose |
+|---|---|---|---|
+| `locator_find` | yes | resident declaration | The single search entry point: names, body text, DSH session messages and code symbols, with one envelope. |
+| `locator_read` | yes | resident declaration | Read a ref / `refs[]` / an absolute path as `meta`, `excerpt` or `quote`. |
+| `locator_status` | yes | resident declaration | Index/content/scope status; brief by default. `detail: 'full'` also carries `status.packageVersion` (0.24.5) and `status.fileReferenceAugment`. |
+| `locator_resolve` | yes (`deferLoading: true`) | deferred | Resolve a file/session/symbol/URL/attachment ref: provenance, hash, freshness, permissions and lifecycle status. |
+| `locator_cite` | yes (`deferLoading: true`) | deferred | Produce a citation envelope for a ref (markdown, mention or json). |
+| `locator_admin` | only with `enableAdminTools: true` | deferred | Maintenance: `rebuild`, `reindex`, `export`. |
 
-The pre-0.22 tools are **not registered by default**. Set `legacyTools: true` to add `locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map` (read) and `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore` (admin). Set `enableAdminTools: true` to register `locator_admin`, `capability_search` and `capability_preflight`; admin+legacy is required for rebuild/reindex/export/explore. The default surface is therefore five read tools, not the old 3+1.
+The pre-0.22 tools are **not registered by default**. Set `legacyTools: true` to add `locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map` (read) and — together with `enableAdminTools: true` — `locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore` (admin). Set `enableAdminTools: true` to register `locator_admin`, `capability_search` and `capability_preflight`. The default surface is therefore five read tools (three resident declarations plus two default-registered deferred tools), not the old 3+1.
 
 ### Capability adapters (0.23 fixes)
 
@@ -141,7 +141,7 @@ Provide exactly one of `ref`, `refs[]` or `path`. Output: `items[]` with `ref/ki
 
 `detail: 'brief'` (default, ≤1,400 serialized characters) returns `summary`, `index{running,entries,files,dirs,watching,scanning,roots,watchDegraded}`, `content{enabled,building,files,sessions,messages,truncated}`, `scope{activeRules,outputBudgetChars,rerank,ocr}`, bounded `roots[]`, `warning` (truncated to 240 characters), `engineVersion`, `generation` and `truncated[]` (`warning`, `roots`). The brief now includes the engine warning (for example degraded watcher coverage) and the content `truncated` flag — it no longer reports "watcher active" while the full payload says otherwise.
 
-`detail: 'full'` returns every legacy status field under `status`, including content diagnostics (`warningCounts`, `warningSamples`, `configResetSuspected`, `symbols`, `archivedSessions`, ...).
+`detail: 'full'` returns every legacy status field under `status`, including content diagnostics (`warningCounts`, `warningSamples`, `configResetSuspected`, `symbols`, `archivedSessions`, ...). Since 0.24.5 the full `status` payload also carries `packageVersion` — the installed plugin version, re-read from `package.json` on every call so a hot upgrade no longer reports a cached version — alongside the existing `fileReferenceAugment` status (`enabled`, `installed`; `lastQueryAt`/`lastQueryMs`/`lastError` once the `@file` provider has been queried). The brief payload is unchanged and does not include `status` or `packageVersion`.
 
 ## `locator_admin`
 
@@ -176,7 +176,7 @@ Twelve closed codes; `retryable` and `remediation` come from the code, `nextTool
 
 ## HTTP `/v1` face
 
-The same three read-only tools are reachable over the Web server (same trust fence as the panel routes):
+Three read-only operations are reachable over the Web server through the `/v1` routes (same trust fence as the panel routes); `locator_resolve`, `locator_cite` and admin stay host-tool only:
 
 ```text
 POST /dsh-locator/v1/find    { query, mode, kinds, where, scope, limit, cursor, maxChars, detail, count, includeArchived, pathPrefix? }
@@ -197,19 +197,21 @@ Legacy routes `/dsh-locator/search`, `/status`, `/combined`, `/reveal`, `/open`,
 
 ## Prompt cost
 
-The three resident declarations are gated by the schema-budget test at **≤4,500 B** (0.23.0 measured `locator_find` 2,518 B + `locator_read` 1,405 B + `locator_status` 485 B = 4,408 B; 0.22 was 4,136 B). With `legacyTools: false` the legacy declarations are gone from prompt-caching/`run_code` tool listings as well; the 2026-11-27 pre-release measurement reports about 21 KB total instead of the 0.22 54,764 B when all legacy tools were injected.
+The schema-budget test gates the **three largest resident declarations** — `locator_find`, `locator_read` and `locator_status` — at **≤4,500 B** (0.23.0 measured 2,518 B + 1,405 B + 485 B = 4,408 B; 0.22 was 4,136 B). It is a budget for those declarations, not the total number of tools registered by default: since 0.23.0 the default surface also registers `locator_resolve` and `locator_cite` with `deferLoading: true` in their factories, and they are not part of the 4,408 B measurement. With `legacyTools: false` the legacy declarations are gone from prompt-caching/`run_code` tool listings as well; the 2026-11-27 pre-release measurement reports about 21 KB total instead of the 0.22 54,764 B when all legacy tools were injected.
 
 ## Parity and precedence
 
 | Face | Search | Read | Status | Maintenance |
 |---|---|---|---|---|
-| Host tools (0.23 default) | `locator_find` | `locator_read` | `locator_status` | `locator_admin` (deferred) |
-| Host tools (`legacyTools: true`) | + `locator_search`, `locator_explore`, `locator_symbol`, `locator_repo_map`, `locator_outline` | + `locator_resolve`, `locator_cite` | same | + `locator_rebuild`, `locator_reindex`, `locator_export` (deferred) |
+| Host tools (0.24.5 default: 5 read tools) | `locator_find` | `locator_read`, `locator_resolve` (deferred), `locator_cite` (deferred) | `locator_status` | — (`locator_admin` needs `enableAdminTools: true`, deferred) |
+| Host tools (`legacyTools: true`) | + `locator_search`, `locator_explore`, `locator_symbol`, `locator_repo_map`, `locator_outline` | same | same | + `locator_rebuild`, `locator_reindex`, `locator_export` (deferred; also need `enableAdminTools: true`) |
 | MCP default (legacy face, frozen) | `locator_search`, `locator_find` | `locator_resolve`, `locator_cite` | `locator_status` | never |
 | MCP `--api=2026-11` | `locator_find` | `locator_read` | `locator_status` | never |
 | CLI default | `search`, `find` | `resolve`, `cite` | `status` | never |
 | CLI `--api=2026-11` | `find` | `read` | `status` | never |
 | HTTP `/v1` | `find` | `read` | `status` | never |
+
+`enableAdminTools: true` adds `locator_admin` (deferred) and the `capability_search`/`capability_preflight` adapters; the legacy admin names (`locator_rebuild`, `locator_reindex`, `locator_export`, `locator_explore`) also need `legacyTools: true`.
 
 When two faces disagree, the host tool contract on this page is authoritative; the CLI/MCP/HTTP faces are thin carriers that add their identity rules (see [cli-mcp.md](cli-mcp.md)).
 
