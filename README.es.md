@@ -111,6 +111,21 @@ Tablas, método y comandos de reproducción: [docs/performance.md](https://githu
 
 Los problemas más comunes (perfil restablecido, bloqueo del ejecutable en Windows al actualizar, `@latest` antiguo por `minimumReleaseAge`, residuo del directorio de estado, primera construcción lenta) están resueltos paso a paso en [docs/troubleshooting.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md) y [docs/upgrade.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md). Para un diagnóstico de solo lectura ejecuta `node scripts/doctor.mjs --print-restore` desde el directorio del plugin: imprime comandos de recuperación y nunca modifica el perfil; los últimos arranques correctos quedan registrados en `stateDir/last-good-profile.json` (más dos rotaciones).
 
+## Limitaciones
+
+- **Autorización de reveal/open y su ventana residual.** La autorización resuelve raíces y objetivo con `realpath`; la ruta de open usa además `O_NOFOLLOW` más verificación de inodo/dispositivo, y reveal vuelve a canonicalizar antes de lanzar el proceso. El gestor de archivos/abridor predeterminado de la plataforma sigue resolviendo la ruta final por sí mismo, dejando una pequeña ventana residual ante un reemplazo concurrente adversarial.
+- **Las comprobaciones de frescura de URL (solo con `urlFreshness: true`) tienen protección SSRF.** El objetivo y cada salto de redirección deben resolverse solo a direcciones públicas; loopback/private/link-local/multicast/reservadas se rechazan por defecto (`url-blocked-address`). Sigue existiendo una ventana teórica de DNS rebinding entre nuestra comprobación DNS y la resolución del fetch; mantén la opción desactivada en entornos de alta sensibilidad.
+- La búsqueda de contenido cubre archivos de texto, documentos extraídos (PDF/Word/Excel/PowerPoint/EPUB, activados por defecto) y registros de sesión de DSH. **Las imágenes no se extraen como texto** salvo que se configure un comando OCR explícito (`ocrCommand`), y los PDF sin capa de texto solo usan ese hook.
+- El presupuesto de contenido se consume por antigüedad del archivo, no por importancia; los archivos que superan el límite no son buscables (`truncated` es true).
+- El índice cubre las raíces configuradas; no es un controlador del sistema de archivos.
+- Linux inotify vigila un descriptor por directorio; un directorio personal con cientos de miles de directorios puede superar el límite del kernel. El plugin informa del aviso y la instantánea sigue siendo utilizable.
+- Las escrituras de WSL en `/mnt/c` pueden no generar notificaciones en Windows; reconstruye esas raíces explícitamente o confía en la actualización más lenta de raíces no vigiladas.
+- Los recursos de red solo se escanean si son accesibles como directorios normales; no hay un flujo de cambios específico para SMB.
+- El contenido de las sesiones proviene de registros locales; los mensajes que aún no se han volcado a disco no son buscables.
+- Dos procesos DSH que comparten un `stateDir` están protegidos contra corrupción por un bloqueo del motor, pero deberían usar directorios de estado separados.
+- macOS usa FSEvents en los binarios publicados; una compilación con `CGO_ENABLED=0` recurre a kqueue, limitado a 4.096 directorios.
+- La regex de contenido **no** se ejecuta intencionadamente sobre todo el corpus (la barra de búsqueda en conversación admite regex); el panel pausa el grupo de contenido en modo regex.
+
 ## Seguridad y privacidad
 
 - Índice local: sin red, sin telemetría, sin subidas; nunca modifica los archivos indexados.
