@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## 0.24.4 — 2026-12-15
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
+- Docs: add the Limitations section to the Spanish, Portuguese and Hindi READMEs so they match the Chinese and English editions (design-doc parity); no code/API change.
+
 ## 0.24.3 — 2026-12-15
 
 ### Fixed

@@ -1,6 +1,6 @@
 # Installing and verifying dsh-locator
 
-This page covers installation, first run, verification and removal for `dsh-locator` 0.24.3.
+This page covers installation, first run, verification and removal for `dsh-locator` 0.24.4.
 For upgrade steps and behaviour changes see [upgrade.md](upgrade.md); for configuration keys see [config.md](config.md).
 
 ## Requirements
@@ -14,17 +14,17 @@ For upgrade steps and behaviour changes see [upgrade.md](upgrade.md); for config
 
 ### GitHub Release tarball (required while npm 0.24.x is pending)
 
-The registry token is unavailable, so `dsh-locator@0.24.3` is not on npm yet. Install the tarball from the release:
+The registry token is unavailable, so `dsh-locator@0.24.4` is not on npm yet. Install the tarball from the release:
 
 ```sh
-curl -L -o dsh-locator-0.24.3.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.3/dsh-locator-0.24.3.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.3.tgz
+curl -L -o dsh-locator-0.24.4.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/dsh-locator-0.24.4.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.4.tgz
 ```
 
 Once npm publishing resumes, the npm forms work too:
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.24.3
+dsh plugin --profile web add dsh-locator@0.24.4
 dsh plugin --profile web add dsh-locator
 ```
 
@@ -32,10 +32,10 @@ After installing into a **running** Web profile, reload the page (`F5`): host to
 
 ### Release-day pinning (`minimumReleaseAge`)
 
-If your npm client or the profile manager enforces `minimumReleaseAge` (or your registry mirror lags), `@latest` can silently resolve to the **previous** release on the day a version ships. Always pin the exact version when you need 0.24.3:
+If your npm client or the profile manager enforces `minimumReleaseAge` (or your registry mirror lags), `@latest` can silently resolve to the **previous** release on the day a version ships. Always pin the exact version when you need 0.24.4:
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.24.3
+dsh plugin --profile web add dsh-locator@0.24.4
 ```
 
 Confirm the installed version with `npx dsh-locator --version` (it prints the package version).
@@ -46,17 +46,17 @@ Since 0.23.3 every GitHub Release attaches the published tarball next to `sha256
 
 ```sh
 # Linux / macOS
-curl -LO https://github.com/PerryLink/dsh-locator/releases/download/v0.24.3/dsh-locator-0.24.3.tgz
-curl -LO https://github.com/PerryLink/dsh-locator/releases/download/v0.24.3/sha256sums.txt
+curl -LO https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/dsh-locator-0.24.4.tgz
+curl -LO https://github.com/PerryLink/dsh-locator/releases/download/v0.24.4/sha256sums.txt
 sha256sum -c sha256sums.txt --ignore-missing
-dsh plugin --profile web add /absolute/path/to/dsh-locator-0.24.3.tgz
+dsh plugin --profile web add /absolute/path/to/dsh-locator-0.24.4.tgz
 ```
 
 ```powershell
 # Windows PowerShell
-Get-FileHash .\dsh-locator-0.24.3.tgz -Algorithm SHA256
+Get-FileHash .\dsh-locator-0.24.4.tgz -Algorithm SHA256
 # Compare the value with the one in sha256sums.txt before installing
-dsh plugin --profile web add C:\absolute\path\to\dsh-locator-0.24.3.tgz
+dsh plugin --profile web add C:\absolute\path\to\dsh-locator-0.24.4.tgz
 ```
 
 From a checkout:
@@ -76,7 +76,7 @@ If your npm mirror lags, add `--registry=https://registry.npmjs.org` to the inst
 
 Run these checks in order; each one is read-only.
 
-1. **The binary runs**: `npx dsh-locator --version` prints `0.24.3`; `npx dsh-locator status --json` returns JSON with `ok: true` (CLI/MCP bind the config from `--state`/`DSH_LOCATOR_STATE` and are read-only).
+1. **The binary runs**: `npx dsh-locator --version` prints `0.24.4`; `npx dsh-locator status --json` returns JSON with `ok: true` (CLI/MCP bind the config from `--state`/`DSH_LOCATOR_STATE` and are read-only).
 2. **The plugin mounted**: in DSH ask for `locator_status` with `detail: 'brief'`. The brief reports the roots, entry counts, watcher state and whether the content index is enabled.
 3. **The panel exists** (Web profile): press `Ctrl+Shift+F`; on a fresh install the first scan is still running and the footer says the index is building.
 4. **The state directory exists**: see the platform table below. `index.snapshot` + `meta.json` appear after the first scan; `content.db` appears only after the first content search (the content index is lazy by default).
@@ -111,10 +111,10 @@ Defaults skip `node_modules`, `.git`, `.hg`, `.svn`, `.cache`, `__pycache__`, `.
 Use the normal profile command, then reload the page:
 
 ```sh
-dsh plugin --profile web add dsh-locator@0.24.3
+dsh plugin --profile web add dsh-locator@0.24.4
 ```
 
-The 0.24.3 upgrade is **content-schema compatible**: no full content rebuild is required by the plugin itself. A rebuild can still be triggered by a missing/corrupt database or by explicit maintenance; see [upgrade.md](upgrade.md) for the full procedure, the Windows engine-lock note and the profile-reset recovery steps.
+The 0.24.4 upgrade is **content-schema compatible**: no full content rebuild is required by the plugin itself. A rebuild can still be triggered by a missing/corrupt database or by explicit maintenance; see [upgrade.md](upgrade.md) for the full procedure, the Windows engine-lock note and the profile-reset recovery steps.
 
 ## Uninstall
 
