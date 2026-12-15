@@ -295,6 +295,8 @@ DeepSeek Harness
 
 ## 限制
 
+- **reveal/open 的路径校验与残余窗口。** 授权先用 `realpath` 解析根与目标，打开路径额外用 `O_NOFOLLOW` 打开并以 inode/设备号复核；reveal 在 spawn 前重新 canonicalize。平台文件管理器/默认打开器仍会自行解析最终路径，极端并发替换下存在很小的残余窗口。
+- **URL 新鲜度检查（`urlFreshness: true` 时才启用）有 SSRF 限制。** 目标及每一次重定向跳转都必须只解析到公网地址；loopback/private/link-local/multicast/保留地址默认拒绝（`url-blocked-address`）。DNS 校验与实际 fetch 解析之间仍存在 DNS rebinding 理论窗口，高敏感环境请保持关闭。
 - 内容索引覆盖文本文件、抽取文档（PDF/Word/Excel/PowerPoint/EPUB，默认开启）与 DSH 会话日志；**图片不做文字提取**，除非显式配置 OCR 命令（`ocrCommand`）。
 - 内容预算按文件新旧消耗，不按重要性；超出上限的文件不可搜（`truncated` 为 true）。
 - 索引只覆盖配置的根目录，不是文件系统驱动。

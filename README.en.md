@@ -296,6 +296,8 @@ DeepSeek Harness
 
 ## Limitations
 
+- **Reveal/open authorization and its residual window.** Authorization resolves roots and target with `realpath`; the open path additionally uses `O_NOFOLLOW` plus inode/device verification, and reveal re-canonicalizes before spawning. The platform file manager/default opener still resolves the final path itself, leaving a small residual window under adversarial concurrent replacement.
+- **URL freshness checks (only when `urlFreshness: true`) are SSRF-guarded.** The target and every redirect hop must resolve only to public addresses; loopback/private/link-local/multicast/reserved addresses are refused by default (`url-blocked-address`). A theoretical DNS-rebinding window remains between our DNS check and fetch resolution; keep the option off in high-sensitivity environments.
 - Content search covers text files, extracted documents (PDF/Word/Excel/PowerPoint/EPUB, on by default) and DSH session logs. **Images are not text-extracted** unless an explicit OCR command is configured (`ocrCommand`), and PDFs without a text layer use that hook only.
 - The content budget is consumed by file recency, not file importance; files beyond the cap are not searchable (`truncated` is true).
 - The index covers configured roots; it is not a filesystem driver.

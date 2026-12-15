@@ -120,7 +120,7 @@ Los problemas más comunes (perfil restablecido, bloqueo del ejecutable en Windo
 
 ## Versión y compatibilidad
 
-- Node `^22.19.0 || >=24.9.0`; DSH 0.2.x (probado con `dsh-v0.2.3-alpha.1`).
+- Node `^22.19.0 || >=24.9.0`; DSH `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0` (consulta `engines` en `package.json`).
 - Registro de cambios: [CHANGELOG.md](CHANGELOG.md); las notas de actualización se mantienen en inglés y chino en la página principal del README.
 
 ## Licencia

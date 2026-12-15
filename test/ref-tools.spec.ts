@@ -587,6 +587,25 @@ describe('locator_resolve — URL freshness (P1-5)', () => {
     }
   })
 
+  it('refuses private/loopback URL freshness targets by default (SSRF fail-closed)', async () => {
+    forgetUrlFreshness()
+    let requests = 0
+    const { server, url } = await serve((_req, res) => {
+      requests += 1
+      res.writeHead(200, { 'content-type': 'text/plain' })
+      res.end('internal')
+    })
+    try {
+      const tool = makeResolveTool(runtime([]), undefined, { urlFreshness: true })
+      const value = await tool.execute({ ref: urlRef(url + '/internal') }, exec()) as { status?: string; warnings?: string[] }
+      expect(value.status).toBe('stale')
+      expect(value.warnings).toContain('url-blocked-address')
+      expect(requests).toBe(0)
+    } finally {
+      await stop(server)
+    }
+  })
+
   it('baselines, persists and then revalidates a URL with If-None-Match', async () => {
     forgetUrlFreshness()
     const seen: Array<string | undefined> = []
@@ -608,7 +627,7 @@ describe('locator_resolve — URL freshness (P1-5)', () => {
           return true
         },
       })
-      const tool = makeResolveTool(runtime([]), content, { urlFreshness: true })
+      const tool = makeResolveTool(runtime([]), content, { urlFreshness: true, urlFreshnessAllowPrivate: true })
       const ref = urlRef(url + '/doc')
       const schema = schemaOf(tool)
       const first = await tool.execute({ ref }, exec()) as { ok: boolean; status?: string; checkedAt?: number; hash?: string; warnings?: string[]; freshness?: { state?: string } }
@@ -653,7 +672,7 @@ describe('locator_resolve — URL freshness (P1-5)', () => {
       expect(cachedOnly).toMatchObject({ status: 'fresh', checkedAt: 111 })
       expect(cachedOnly.warnings).toContain('url-freshness-cached')
       expect(seen).toHaveLength(0)
-      const checked = await makeResolveTool(runtime([]), content, { urlFreshness: true }).execute({ ref }, exec()) as { status?: string; warnings?: string[] }
+      const checked = await makeResolveTool(runtime([]), content, { urlFreshness: true, urlFreshnessAllowPrivate: true }).execute({ ref }, exec()) as { status?: string; warnings?: string[] }
       expect(checked.status).toBe('fresh')
       expect(seen[0]).toBe('"v1"')
     } finally {
@@ -668,7 +687,7 @@ describe('locator_resolve — URL freshness (P1-5)', () => {
       res.end()
     })
     try {
-      const tool = makeResolveTool(runtime([]), undefined, { urlFreshness: true })
+      const tool = makeResolveTool(runtime([]), undefined, { urlFreshness: true, urlFreshnessAllowPrivate: true })
       const value = await tool.execute({ ref: urlRef(gone.url + '/gone') }, exec()) as { ok: boolean; status?: string; warnings?: string[]; freshness?: { state?: string } }
       expect(value).toMatchObject({ ok: true, status: 'missing', freshness: { state: 'missing' } })
       expect(value.warnings).toContain('url-gone')
@@ -682,7 +701,7 @@ describe('locator_resolve — URL freshness (P1-5)', () => {
     })
     const deadUrl = closed.url + '/dead'
     await stop(closed.server)
-    const unreachable = await makeResolveTool(runtime([]), undefined, { urlFreshness: true, urlFreshnessTimeoutMs: 500 })
+    const unreachable = await makeResolveTool(runtime([]), undefined, { urlFreshness: true, urlFreshnessAllowPrivate: true, urlFreshnessTimeoutMs: 500 })
       .execute({ ref: urlRef(deadUrl) }, exec()) as { status?: string; warnings?: string[] }
     expect(unreachable.status).toBe('stale')
     expect(unreachable.warnings).toContain('url-unreachable')
@@ -731,7 +750,7 @@ describe('locator_resolve — URL freshness persistence', () => {
       for (let i = 0; i < 200 && content.status().building; i++) await tick(25)
       const ref = urlRef(target)
       const caller = exec('/work/a')
-      const first = await makeResolveTool(runtime([]), content, { urlFreshness: true })
+      const first = await makeResolveTool(runtime([]), content, { urlFreshness: true, urlFreshnessAllowPrivate: true })
         .execute({ ref }, caller) as { ok: boolean; status?: string; checkedAt?: number; hash?: string }
       expect(first).toMatchObject({ ok: true, kind: 'url', status: 'fresh' })
       expect(first.hash).toMatch(/^[0-9a-f]{64}$/)
@@ -739,7 +758,7 @@ describe('locator_resolve — URL freshness persistence', () => {
       expect(rows.length).toBeGreaterThan(0)
       expect(parseUrlFreshnessMeta(rows[0]?.meta)).toMatchObject({ status: 'fresh', etag: '"v1"' })
       expect(conditionals).toBe(1)
-      const second = await makeResolveTool(runtime([]), content, { urlFreshness: true })
+      const second = await makeResolveTool(runtime([]), content, { urlFreshness: true, urlFreshnessAllowPrivate: true })
         .execute({ ref }, caller) as { ok: boolean; status?: string; warnings?: string[] }
       expect(second.status).toBe('fresh')
       expect(conditionals).toBe(2)

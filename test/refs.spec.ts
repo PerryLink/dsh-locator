@@ -241,11 +241,11 @@ describe('url freshness checks', () => {
       res.end('hello evidence')
     })
     try {
-      const first = await checkUrlFreshness(url + '/doc')
+      const first = await checkUrlFreshness(url + '/doc', undefined, { allowPrivateAddresses: true })
       expect(first.record).toMatchObject({ status: 'fresh', statusCode: 200, etag: '"v1"' })
       expect(first.record.contentSha256).toMatch(/^[0-9a-f]{64}$/)
       expect(first.warnings).toContain('url-freshness-baseline')
-      const second = await checkUrlFreshness(url + '/doc', first.record)
+      const second = await checkUrlFreshness(url + '/doc', first.record, { allowPrivateAddresses: true })
       expect(second.record).toMatchObject({ status: 'fresh', statusCode: 304, etag: '"v1"' })
       expect(second.record.contentSha256).toBe(first.record.contentSha256)
       expect(second.warnings).toEqual([])
@@ -263,9 +263,9 @@ describe('url freshness checks', () => {
       res.end(body)
     })
     try {
-      const first = await checkUrlFreshness(url + '/a')
+      const first = await checkUrlFreshness(url + '/a', undefined, { allowPrivateAddresses: true })
       body = 'changed body'
-      const second = await checkUrlFreshness(url + '/a', first.record)
+      const second = await checkUrlFreshness(url + '/a', first.record, { allowPrivateAddresses: true })
       expect(second.record.status).toBe('stale')
       expect(second.warnings).toContain('url-content-changed')
     } finally {
@@ -276,7 +276,7 @@ describe('url freshness checks', () => {
       res.end()
     })
     try {
-      const check = await checkUrlFreshness(gone.url + '/gone')
+      const check = await checkUrlFreshness(gone.url + '/gone', undefined, { allowPrivateAddresses: true })
       expect(check.record).toMatchObject({ status: 'missing', statusCode: 410 })
       expect(check.warnings).toContain('url-gone')
     } finally {
@@ -292,7 +292,7 @@ describe('url freshness checks', () => {
       }, 400)
     })
     try {
-      const check = await checkUrlFreshness(slow.url + '/slow', undefined, { timeoutMs: 100 })
+      const check = await checkUrlFreshness(slow.url + '/slow', undefined, { timeoutMs: 100, allowPrivateAddresses: true })
       expect(check.record.status).toBe('stale')
       expect(check.warnings).toContain('url-check-timeout')
     } finally {
@@ -304,9 +304,29 @@ describe('url freshness checks', () => {
     })
     const deadUrl = closed.url + '/x'
     await stop(closed.server)
-    const unreachable = await checkUrlFreshness(deadUrl, undefined, { timeoutMs: 500 })
+    const unreachable = await checkUrlFreshness(deadUrl, undefined, { timeoutMs: 500, allowPrivateAddresses: true })
     expect(unreachable.record.status).toBe('stale')
     expect(unreachable.warnings).toContain('url-unreachable')
+  })
+
+  it('blocks loopback/private targets by default and only allows them with the explicit test opt-in', async () => {
+    let hits = 0
+    const { server, url } = await serve((_req, res) => {
+      hits += 1
+      res.writeHead(200, { 'content-type': 'text/plain' })
+      res.end('secret body')
+    })
+    try {
+      const blocked = await checkUrlFreshness(url + '/secret')
+      expect(blocked.warnings).toContain('url-blocked-address')
+      expect(blocked.record.status).toBe('stale')
+      expect(hits).toBe(0)
+      const allowed = await checkUrlFreshness(url + '/secret', undefined, { allowPrivateAddresses: true })
+      expect(allowed.record.status).toBe('fresh')
+      expect(hits).toBe(1)
+    } finally {
+      await stop(server)
+    }
   })
 
   it('rejects unsupported schemes and malformed URLs without a request', async () => {
