@@ -55,7 +55,7 @@ The brief (`locator_status` default) now includes the engine warning (for exampl
 
 The versioned HTTP face is new: `POST /dsh-locator/v1/find`, `POST /dsh-locator/v1/read`, `POST /dsh-locator/v1/status` answer the same envelope as the tools, are files-only (session rows are hidden and `read` accepts only file refs/absolute paths) and never expose admin.
 
-`/dsh-locator/content` and `/dsh-locator/content/rebuild` are **deprecated** and return `deprecated: true` plus the headers `deprecation: true` and `x-dsh-locator-deprecated: remove-in-0.24.0`, with `replacement` pointing at `/v1/find` and `/v1/status`. They are kept for the panel for one more minor release and are removed in 0.24.0. `/dsh-locator/search` is unchanged.
+`/dsh-locator/content` and `/dsh-locator/content/rebuild` are **deprecated** and return `deprecated: true` plus the headers `deprecation: true` and `x-dsh-locator-deprecated: remove-in-0.25.0`, with `replacement` pointing at `/v1/find` and `/v1/status`. They are kept through 0.24.x for compatibility and are planned for removal in 0.25.0. `/dsh-locator/search` is unchanged.
 
 ### CLI and MCP
 

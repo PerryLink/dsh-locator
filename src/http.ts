@@ -23,7 +23,7 @@
  * session identity: find is files-only and hides session rows, read accepts
  * only file refs and absolute paths, and admin is never exposed. The legacy
  * /search route is unchanged; /content and /content/rebuild are deprecated
- * (removed in 0.24.0).
+ * (kept through 0.24.x, planned for removal in 0.25.0).
  *
  * **Method contract, per route.** `/dsh-locator/search` accepts both POST and
  * GET on purpose: the panel keeps the POST JSON-body contract, while scripts and
@@ -223,8 +223,8 @@ export function registerHttp(
     route('/dsh-locator/reveal', async body => await reveal(rt, body))
     route('/dsh-locator/combined', async (body, res) => await combined(rt, content, ensure, body, res, options))
     if (content !== undefined) {
-      // Deprecated in 0.23.0, removed in 0.24.0: the panel keeps these routes
-      // for one more minor release. Both carriers (header + JSON body) mark the
+      // Deprecated in 0.23.0; kept through 0.24.x for compatibility and planned
+      // for removal in 0.25.0. Both carriers (header + JSON body) mark the
       // deprecation; the replacement is the versioned API.
       route('/dsh-locator/content/rebuild', async (body, res) => {
         markDeprecated(res, '/dsh-locator/content/rebuild', 'the locator_admin host tool (action rebuild/reindex)')
@@ -1556,6 +1556,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  */
 function markDeprecated(res: ServerResponse, route: string, replacement: string): void {
   res.setHeader('deprecation', 'true')
-  res.setHeader('x-dsh-locator-deprecated', 'remove-in-0.24.0')
-  res.setHeader('warning', '299 - "' + route + ' is deprecated and will be removed in 0.24.0; use ' + replacement + ' instead"')
+  res.setHeader('x-dsh-locator-deprecated', 'remove-in-0.25.0')
+  res.setHeader('warning', '299 - "' + route + ' is deprecated and will be removed in 0.25.0; use ' + replacement + ' instead"')
 }

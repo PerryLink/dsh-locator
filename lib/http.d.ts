@@ -23,7 +23,7 @@
  * session identity: find is files-only and hides session rows, read accepts
  * only file refs and absolute paths, and admin is never exposed. The legacy
  * /search route is unchanged; /content and /content/rebuild are deprecated
- * (removed in 0.24.0).
+ * (kept through 0.24.x, planned for removal in 0.25.0).
  *
  * **Method contract, per route.** `/dsh-locator/search` accepts both POST and
  * GET on purpose: the panel keeps the POST JSON-body contract, while scripts and

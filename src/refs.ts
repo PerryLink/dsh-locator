@@ -390,20 +390,60 @@ export const URL_FRESHNESS_MAX_BYTES = 64 * 1024
 /** Maximum redirect hops followed by a URL freshness check. */
 const URL_FRESHNESS_MAX_REDIRECTS = 5
 
+/** Parse one dotted IPv4 literal; malformed input returns null (fail closed). */
+function parseIPv4(address: string): number[] | null {
+  const parts = address.split('.')
+  if (parts.length !== 4) return null
+  const bytes = parts.map(part => Number(part))
+  if (bytes.some(byte => !Number.isInteger(byte) || byte < 0 || byte > 255)) return null
+  return bytes
+}
+
+/** Parse an IPv6 literal, including a dotted IPv4 tail, into eight 16-bit groups. */
+function parseIPv6(address: string): number[] | null {
+  let lower = address.toLowerCase()
+  const dotted = /(\d+\.\d+\.\d+\.\d+)$/u.exec(lower)
+  if (dotted?.[1] !== undefined) {
+    const v4 = parseIPv4(dotted[1])
+    if (v4 === null) return null
+    const high = ((v4[0]! << 8) | v4[1]!).toString(16)
+    const low = ((v4[2]! << 8) | v4[3]!).toString(16)
+    lower = lower.slice(0, dotted.index) + high + ':' + low
+  }
+  const halves = lower.split('::')
+  if (halves.length > 2) return null
+  const parseSide = (side: string): number[] | null => {
+    if (side === '') return []
+    const groups = side.split(':').map(part => Number.parseInt(part, 16))
+    if (groups.some(group => !Number.isFinite(group) || group < 0 || group > 0xffff)) return null
+    return groups
+  }
+  const left = parseSide(halves[0] ?? '')
+  const right = halves.length === 2 ? parseSide(halves[1] ?? '') : []
+  if (left === null || right === null) return null
+  if (halves.length === 1) return left.length === 8 ? left : null
+  const missing = 8 - left.length - right.length
+  if (missing < 1) return null
+  return [...left, ...Array<number>(missing).fill(0), ...right]
+}
+
 /** Whether one resolved IP is loopback/private/link-local/multicast/reserved (SSRF-deny). */
-function isPrivateAddress(address: string): boolean {
+export function isPrivateAddress(address: string): boolean {
   const version = isIP(address)
   if (version === 4) {
-    const parts = address.split('.').map(Number)
-    const a = parts[0] ?? 0
-    const b = parts[1] ?? 0
-    const c = parts[2] ?? 0
+    const v4 = parseIPv4(address)
+    if (v4 === null) return true
+    const a = v4[0]!
+    const b = v4[1]!
+    const c = v4[2]!
     if (a === 0 || a === 10 || a === 127) return true
     if (a === 100 && b >= 64 && b <= 127) return true
     if (a === 169 && b === 254) return true
     if (a === 172 && b >= 16 && b <= 31) return true
     if (a === 192 && b === 168) return true
-    if (a === 192 && b === 0 && c === 0) return true
+    if (a === 192 && b === 0 && (c === 0 || c === 2)) return true // 192.0.0.0/24, 192.0.2.0/24
+    if (a === 192 && b === 88 && c === 99) return true // 6to4 relay anycast
+    if (a === 192 && b === 175 && c === 48) return true // 192.175.48.0/24
     if (a === 198 && (b === 18 || b === 19)) return true
     if (a === 198 && b === 51 && c === 100) return true
     if (a === 203 && b === 0 && c === 113) return true
@@ -411,25 +451,28 @@ function isPrivateAddress(address: string): boolean {
     return false
   }
   if (version === 6) {
-    const lower = address.toLowerCase()
-    if (lower === '::' || lower === '::1') return true
-    const mappedDotted = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/u.exec(lower)
-    if (mappedDotted?.[1] !== undefined) return isPrivateAddress(mappedDotted[1])
-    const mappedHex = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/u.exec(lower)
-    if (mappedHex?.[1] !== undefined && mappedHex[2] !== undefined) {
-      const high = parseInt(mappedHex[1], 16)
-      const low = parseInt(mappedHex[2], 16)
-      return isPrivateAddress(`${high >> 8}.${high & 255}.${low >> 8}.${low & 255}`)
+    const groups = parseIPv6(address)
+    if (groups === null) return true
+    const first = groups[0]!
+    const second = groups[1]!
+    // 0000::/8: unspecified, loopback, IPv4-compatible, and all IPv4-mapped /
+    // IPv4-translated forms (e.g. ::ffff:0:127.0.0.1). Blocking the whole
+    // prefix is deliberately fail-closed.
+    if (first === 0) return true
+    if ((first & 0xfe00) === 0xfc00) return true // fc00::/7 unique-local
+    if ((first & 0xffc0) === 0xfe80) return true // fe80::/10 link-local
+    if ((first & 0xff00) === 0xff00) return true // ff00::/8 multicast
+    if (first === 0x0064 && second === 0xff9b) return true // 64:ff9b::/96 + local-use NAT64
+    if (first === 0x0100 && second === 0) return true // 100::/64 discard-only
+    if (first === 0x2001) {
+      if (second === 0x0000) return true // 2001::/32 Teredo
+      if (second === 0x0002) return true // 2001:2::/48 benchmarking
+      if (second === 0x0db8) return true // 2001:db8::/32 documentation
+      if ((second & 0xfff0) === 0x0010 || (second & 0xfff0) === 0x0020) return true // ORCHID / ORCHIDv2
     }
-    const headText = lower.split(':')[0] ?? ''
-    const head = headText === '' ? 0 : parseInt(headText, 16)
-    if (!Number.isNaN(head)) {
-      if ((head & 0xfe00) === 0xfc00) return true // fc00::/7 unique-local
-      if ((head & 0xffc0) === 0xfe80) return true // fe80::/10 link-local
-      if ((head & 0xff00) === 0xff00) return true // ff00::/8 multicast
-    }
-    const groups = lower.split(':')
-    if (groups[0] === '2001' && groups[1] === 'db8') return true
+    if (first === 0x2002) return true // 2002::/16 6to4
+    if (first === 0x3fff && (second & 0xf000) === 0) return true // 3fff::/20 documentation
+    if (first === 0x5f00) return true // 5f00::/16 segment routing
     return false
   }
   return true

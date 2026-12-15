@@ -193,7 +193,7 @@ Rules specific to HTTP (there is no caller session identity):
 - Unknown top-level arguments are rejected with `invalid-argument` instead of being ignored.
 - A **tool-level** failure is HTTP `200` with `ok:false` in the envelope; only carrier errors are non-2xx (`405` method, `415` content-type, `400` bad JSON, `500` unexpected). A trust-fence rejection keeps the host's bare status code.
 
-Legacy routes `/dsh-locator/search`, `/status`, `/combined`, `/reveal`, `/open`, `/capabilities` are unchanged. `/content` and `/content/rebuild` are deprecated in 0.23.0 (they return `deprecated:true` plus the headers `deprecation: true` and `x-dsh-locator-deprecated: remove-in-0.24.0`) and are removed in 0.24.0.
+Legacy routes `/dsh-locator/search`, `/status`, `/combined`, `/reveal`, `/open`, `/capabilities` are unchanged. `/content` and `/content/rebuild` are deprecated in 0.23.0 (they return `deprecated:true` plus the headers `deprecation: true` and `x-dsh-locator-deprecated: remove-in-0.25.0`) and are kept through 0.24.x; removal is planned for 0.25.0.
 
 ## Prompt cost
 

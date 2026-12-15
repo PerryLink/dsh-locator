@@ -1412,6 +1412,7 @@ describe('legacy route deprecation (0.23.0)', () => {
     expect(response.statusCode).toBe(200)
     expect(response.headers.get('deprecation')).toBe('true')
     expect(String(response.headers.get('warning'))).toContain('/dsh-locator/content')
+    expect(response.headers.get('x-dsh-locator-deprecated')).toBe('remove-in-0.25.0')
     expect(response.json()).toMatchObject({ ok: true, deprecated: true, replacement: '/dsh-locator/v1/find' })
   })
 
@@ -1424,6 +1425,7 @@ describe('legacy route deprecation (0.23.0)', () => {
     expect(response.statusCode).toBe(200)
     expect(response.headers.get('deprecation')).toBe('true')
     expect(String(response.headers.get('warning'))).toContain('locator_admin')
+    expect(response.headers.get('x-dsh-locator-deprecated')).toBe('remove-in-0.25.0')
     expect(response.json()).toMatchObject({ ok: true, deprecated: true, replacement: 'locator_admin' })
   })
 

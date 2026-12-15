@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.2: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; 3+1 एजेंट सतह (locator_find, locator_read, locator_status और विलंबित locator_admin)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.3: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; 3+1 एजेंट सतह (locator_find, locator_read, locator_status और विलंबित locator_admin)">
 </picture>
 
 # 🔎 dsh-locator
 
-वर्तमान संस्करण: `0.24.2`।
+वर्तमान संस्करण: `0.24.3`।
 
 **नाम याद है तो नाम से खोजें, बात याद है तो सामग्री से खोजें; फिर फ़ाइल खोलें या उसी बातचीत पर वापस जाएँ।**
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) के लिए पूरे डिस्क की फ़ाइल खोज, **अपने ही इंडेक्स** के साथ: Everything इंस्टॉल करने की ज़रूरत नहीं, `es.exe` पर निर्भरता नहीं, Windows / macOS / Linux पर एक ही टूल और एक ही पैनल।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12)।
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-15)।
 
 [![npm version](https://img.shields.io/npm/v/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
@@ -25,9 +25,9 @@
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-# npm 0.23.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.2.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.2/dsh-locator-0.24.2.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.2.tgz
+# npm 0.24.x is pending; install the GitHub Release tarball
+curl -L -o dsh-locator-0.24.3.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.3/dsh-locator-0.24.3.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.3.tgz
 ```
 
 </div>
@@ -65,9 +65,9 @@ dsh plugin --profile web add ./dsh-locator-0.24.2.tgz
 ## त्वरित इंस्टॉल
 
 ```sh
-# npm 0.23.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.2.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.2/dsh-locator-0.24.2.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.2.tgz
+# npm 0.24.x is pending; install the GitHub Release tarball
+curl -L -o dsh-locator-0.24.3.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.3/dsh-locator-0.24.3.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.3.tgz
 ```
 
 - रिलीज़ के दिन सटीक संस्करण पिन करें: `minimumReleaseAge` या धीमे npm मिरर के कारण `@latest` पिछला संस्करण ला सकता है।

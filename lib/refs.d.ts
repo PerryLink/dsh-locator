@@ -233,6 +233,8 @@ export interface UrlFreshnessCheck {
 export declare const URL_FRESHNESS_TIMEOUT_MS = 5000;
 /** Default cap on the body prefix hashed for a URL freshness check. */
 export declare const URL_FRESHNESS_MAX_BYTES: number;
+/** Whether one resolved IP is loopback/private/link-local/multicast/reserved (SSRF-deny). */
+export declare function isPrivateAddress(address: string): boolean;
 /**
  * Remember one URL observation for the rest of this process. Bounded LRU-ish:
  * the oldest inserted entry is evicted once the cache is full.
