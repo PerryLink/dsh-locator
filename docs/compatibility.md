@@ -24,9 +24,9 @@ This file keeps no separate version matrix of its own.
 
 ## Verification
 
-### Runtime verification (2026-12-15)
+### Runtime verification (2026-12-18)
 
-Exercised in a live Web profile on Linux/WSL against DeepSeek Harness `dsh-v0.3.0-rc.2` (checkout HEAD `5cbf6b8`), installed from the GitHub Release tarball (`dsh-locator-0.24.4.tgz` in the inspected pass; the `0.24.5` tarball is installed and checked in the same live profile as part of the 0.24.5 release round, including confirming that `status.packageVersion` matches the tarball version):
+Exercised in a live Web profile on Linux/WSL against DeepSeek Harness `dsh-v0.3.0-rc.2` (checkout HEAD `5cbf6b8`), installed from the GitHub Release tarball (`dsh-locator-0.24.4.tgz` in the inspected pass; the `0.24.5` tarball was installed and checked in the same live profile as part of the 0.24.5 release round, including confirming that `status.packageVersion` matches the tarball version; the 2026-12-18 0.24.6 round changes only dependency pins, documentation, and the rebuilt engine binaries, all covered by `pnpm run check` below):
 
 - the plugin bundle loads and is enabled/active;
 - the five default read tools are registered: `locator_find`, `locator_read` and `locator_status` as resident declarations, `locator_resolve` and `locator_cite` with `deferLoading: true`;
