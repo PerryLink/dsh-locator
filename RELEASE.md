@@ -45,7 +45,18 @@ by tags, and it refuses to run unless all of the following hold:
 
 Dry runs are the default: leave the `publish` input unchecked and the workflow
 stops after gates 1–4. Passing `publish=true` (or `-f publish=true` on the CLI)
-is required to actually publish.
+publishes to npm **and** creates/updates the GitHub Release with the tarball and
+`sha256sums.txt` (after the npm `gitHead` assertion). The `github_release=true`
+input is the assets-only path for when npm publishing is unavailable: it runs
+the same gates and GitHub Release step with `publish=false` and never publishes
+to npm. The 0.24.7 round dispatches `publish=true, github_release=true`; the
+GitHub Release step runs whenever either input is true.
+
+Do not create GitHub Release assets out of band. The `v0.24.6` release was
+originally populated by hand from a local engine build (macOS kqueue fallback,
+no npm publish, and only a Full Changelog body with no npm-pending note); it was
+marked superseded when the workflow-built `v0.24.7` shipped. Only the release
+workflow produces release-grade assets.
 
 ## Engine build matrix
 
@@ -76,7 +87,12 @@ binaries.
 ## Before dispatching a release
 
 1. Bump `version` in `package.json` and add a `## X.Y.Z — YYYY-MM-DD` heading to
-   `CHANGELOG.md` (the release preflight requires the heading).
+   `CHANGELOG.md`. The preflight matches `^## <version>`, so the heading must
+   not use the older bracketed `## [X.Y.Z] - YYYY-MM-DD` form — the `0.24.6`
+   preflight failed twice on exactly that. Check it locally before tagging:
+   ```sh
+   grep -Eq "^## $(node -p "require('./package.json').version")([^0-9]|$)" CHANGELOG.md
+   ```
 2. From a clean tree, run the local gates:
    ```sh
    pnpm install
@@ -106,10 +122,12 @@ binaries.
    tarball afterwards (npmmirror still serves 0.5.1), so this check runs
    *before* the publish, not after.
 4. Push the release commit to `main`, then **wait for the `ci` workflow on that
-   commit to finish green**. CI now runs Node 22 and 24 on Windows, macOS and
-   Linux, builds all six engines from source, and fails if the engine-dependent
-   suites (`runtime.spec.ts`, `plugin.spec.ts`, `export.spec.ts`) execute zero
-   tests — "no host binary, silently skipped" is no longer a passing state.
+   commit to finish green**. CI runs Node 22 and 24 on Linux and Windows, builds
+   all six engines from source on Linux/macOS (the `darwin-*` engines with
+   cgo/FSEvents), runs a non-blocking Node 24 macOS smoke job, and fails if the
+   engine-dependent suites (`runtime.spec.ts`, `plugin.spec.ts`,
+   `export.spec.ts`) execute zero tests — "no host binary, silently skipped" is
+   no longer a passing state.
 5. Tag and push the tag:
    ```sh
    git tag vX.Y.Z
@@ -135,17 +153,32 @@ Then publish:
 gh workflow run release.yml --ref vX.Y.Z -f publish=true
 ```
 
+Assets only, when npm publishing is unavailable (same gates, GitHub Release
+tarball + `sha256sums.txt`, no npm publish):
+
+```sh
+gh workflow run release.yml --ref vX.Y.Z -f github_release=true
+```
+
+The 0.24.7 release dispatches `publish=true, github_release=true`; passing both
+is harmless because `publish=true` already runs the GitHub Release step.
+
 The workflow checks out the tag commit itself; do not dispatch it from an
 unrelated branch.
 
 ## After publishing
 
 ```sh
-npm view dsh-locator version dist.tarball gitHead
-dsh plugin --profile web add dsh-locator
+npm view dsh-locator@X.Y.Z version dist.tarball gitHead
+dsh plugin --profile web add dsh-locator@X.Y.Z
+npx dsh-locator --version        # must print X.Y.Z
 ```
 
 `gitHead` must equal the release commit SHA; the publish job already asserts it.
+Pin the exact version on release day (`@latest` can still resolve to the
+previous release under `minimumReleaseAge`). In the live profile,
+`locator_status` with `detail: 'full'` should report `status.packageVersion` =
+`X.Y.Z`, matching the installed tarball.
 The `mirror` workflow mirrors `main` and the release tag to Gitee and GitCode
 (independent jobs with bounded retries and `ls-remote` verification; a missing
 token fails the mirror run instead of skipping it).

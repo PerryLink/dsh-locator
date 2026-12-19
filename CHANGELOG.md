@@ -2,9 +2,31 @@
 
 ## [Unreleased]
 
-## [0.24.6] - 2026-12-18
+## 0.24.7 — 2026-12-19
 
-- Compatibility: verify against DeepSeek Harness 0.3.0-rc.4 and refresh the README verification stamps; devDependencies/toolchain pins are aligned to 0.3.0-rc.4 (engines.dsh/peers only append >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).
+### Fixed
+
+- Release preflight: `CHANGELOG.md` now uses the bracket-free `## 0.24.7 — 2026-12-19` heading required by the `release` workflow (`^## <version>`). The 0.24.6 section had used the older `## [0.24.6] - 2026-12-18` bracket form, which failed the preflight twice.
+
+### Release
+
+- 0.24.7 is cut through the `release` workflow (`publish=true, github_release=true`), which rebuilds all six engines from the tag (the `darwin-*` engines with `CGO_ENABLED=1` / FSEvents), runs the strict `DSH_LOCATOR_REQUIRE_DARWIN_CGO=1` verify gate, the full test suite and the tarball payload check, then publishes `dsh-locator@0.24.7` to npm with provenance and attaches `dsh-locator-0.24.7.tgz` plus `sha256sums.txt` to the `v0.24.7` GitHub Release. 0.24.7 is the first npm release since 0.22.3; 0.23.x through 0.24.6 were never published to npm.
+
+### Compatibility
+
+- Verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (checkout HEAD `9e7a0955`, Linux/WSL live Web profile, 2026-12-19): the `dsh-locator-0.24.6.tgz` tarball (the same `src/`/`lib/` code as 0.24.7) was installed and hot-reloaded via HMR — bundle active, five default read tools mounted (`locator_find`/`locator_read`/`locator_status` resident, `locator_resolve`/`locator_cite` with `deferLoading: true`), `locator_status` and `POST /dsh-locator/v1/status` answer HTTP 200 with `version`/`packageVersion` = `0.24.6`. The content index finished building (`building: false`); at the 10:15 check it held 226,193 files (226,143 indexed / 226,314 candidates, 99.9% coverage) across 157 sessions / 2,436 messages (session and message counts move as DSH rotates sessions), `content.db` ≈ 7.36 GB, and the current session is included; `fileReferenceAugment` reports `enabled`/`installed`. The real `@file` `fileReferences.list` API was exercised through DSH: `query=agent-status` returned 20 hits (14 workspace-relative, 6 absolute paths outside the workspace), the slash-containing negative control `query=src/agent-status` returned 0, and after the third query status reported `lastQueryAt=1797645600403`, `lastQueryMs=22` (the first cold bare query took 94.2 s while the workspace provider built cold and the content index was building; later queries took 19–25 ms). The post-publish check in the same release round will install the `dsh-locator-0.24.7.tgz` release tarball built and published by the `release` workflow into the same live profile and verify `status.packageVersion = 0.24.7` (engine `0.24.7`). No browser `@file` popup E2E or Windows/macOS live run is claimed; see `docs/compatibility.md`.
+- No `src/`, `lib/`, dependency or lockfile change relative to 0.24.6; this release changes version metadata, shared docs/assets and the release fix only.
+
+### Docs
+
+- Shared docs, `llms.txt` and the four hero SVG `<title>` elements synced to 0.24.7 (2026-12-19) and DSH 0.3.0-rc.4: current version stamps, both install paths (npm `dsh-locator@0.24.7` and the `v0.24.7` GitHub Release tarball), `--version` expectations, verification stamps, and the tool-surface / caps / route / compatibility statements. The docs no longer describe npm 0.24.x as pending or the registry token as unavailable.
+- `docs/compatibility.md` Verification and Known limitations rewritten for the 2026-12-19 rc.4 live run (the 2026-12-15 rc.2 run is retained as history); npm is stated as published for 0.24.7, with 0.22.3 as the previous npm version and 0.23.x–0.24.6 never published. `docs/install.md` records that the out-of-band 0.24.6 release assets are superseded (macOS kqueue fallback, no npm) and that 0.24.7 is rebuilt with cgo FSEvents engines; `RELEASE.md` records the bracket-free CHANGELOG heading requirement and the `publish` / `github_release` workflow inputs.
+
+## 0.24.6 — 2026-12-18
+
+> Superseded by 0.24.7 (see above). The `v0.24.6` GitHub Release assets were produced out of band from commit `121dbe2` with a local engine build (the `darwin-*` engines are the `CGO_ENABLED=0` kqueue fallback, not release-grade FSEvents builds), it was originally published with only a Full Changelog link and no npm-pending note (a superseded notice was added once 0.24.7 shipped), and 0.24.6 was never published to npm. Use `v0.24.7`, which the `release` workflow rebuilds and publishes.
+
+- Compatibility: verify against DeepSeek Harness 0.3.0-rc.4 and refresh the README verification stamps; devDependencies/toolchain pins are aligned to 0.3.0-rc.4 (the declared engines.dsh and peer ranges already admitted 0.3.0-rc.4 and were unchanged).
 
 ## 0.24.5 — 2026-12-15
 

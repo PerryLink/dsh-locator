@@ -13,7 +13,7 @@ Every field is a [Schemastery](https://github.com/shigma/schemastery) config fie
 
 Invalid values fail the profile load loudly instead of being silently guessed. Reload the page (Web profile) or restart the host after a change. Unknown keys are ignored by the loader but are a good sign of a typo — compare against this page.
 
-The defaults below are the ones in 0.24.5 (from `src/config.ts`). `resourcePreset` is applied on top of explicit values (see [Resource presets](#resource-presets)).
+The defaults below are the ones in 0.24.7 (from `src/config.ts`; unchanged since 0.24.5). `resourcePreset` is applied on top of explicit values (see [Resource presets](#resource-presets)).
 
 ## Indexing and scope
 

@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.6: busque por nome quando lembra do nome e por conteúdo quando lembra da frase; cinco ferramentas de leitura por padrão (locator_find, locator_read e locator_status residentes; locator_resolve e locator_cite com carregamento adiado) e ferramentas administrativas apenas com enableAdminTools: true">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.7: busque por nome quando lembra do nome e por conteúdo quando lembra da frase; cinco ferramentas de leitura por padrão (locator_find, locator_read e locator_status residentes; locator_resolve e locator_cite com carregamento adiado) e ferramentas administrativas apenas com enableAdminTools: true">
 </picture>
 
 # 🔎 dsh-locator
 
-Versão atual: `0.24.6`.
+Versão atual: `0.24.7`.
 
 **Busque por nome quando lembra do nome e por conteúdo quando lembra da frase; depois abra o arquivo ou volte para a conversa.**
 
 Busca de arquivos em todo o disco para o [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) com **índice próprio**: sem instalar o Everything, sem `es.exe`, com as mesmas ferramentas e o mesmo painel no Windows, macOS e Linux.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (perfil Web ao vivo em Linux/WSL; checkout do DSH HEAD `9e7a0955`, rc.4 + commits do master; 2026-12-19).
 
 [![npm version](https://img.shields.io/npm/v/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
@@ -25,9 +25,12 @@ Busca de arquivos em todo o disco para o [DeepSeek Harness](https://github.com/d
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-# npm 0.24.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.6.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.6/dsh-locator-0.24.6.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.6.tgz
+# npm (0.23.x–0.24.6 nunca foram publicadas no npm; 0.24.7 é a primeira versão no npm depois da 0.22.3)
+dsh plugin --profile web add dsh-locator@0.24.7
+
+# ou o tarball do GitHub Release (os ativos da v0.24.6 estão substituídos)
+curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.7/dsh-locator-0.24.7.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
 ```
 
 </div>
@@ -73,12 +76,16 @@ Por padrão são registradas cinco ferramentas de leitura: `locator_find`, `loca
 ## Instalação rápida
 
 ```sh
-# npm 0.24.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.6.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.6/dsh-locator-0.24.6.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.6.tgz
+# npm (0.23.x–0.24.6 nunca foram publicadas no npm; 0.24.7 é a primeira versão no npm depois da 0.22.3)
+dsh plugin --profile web add dsh-locator@0.24.7
+
+# ou o tarball do GitHub Release (os ativos da v0.24.6 estão substituídos)
+curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.7/dsh-locator-0.24.7.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
 ```
 
-- Fixe a versão exata no dia do lançamento: `@latest` pode resolver para a versão anterior com `minimumReleaseAge` ou um espelho npm atrasado.
+- Fixe a versão exata no dia do lançamento: `@latest` pode resolver para a versão anterior com `minimumReleaseAge` ou um espelho npm atrasado; use `dsh-locator@0.24.7` no npm, ou o tarball `v0.24.7` acima quando estiver offline ou com um espelho atrasado.
+- `0.23.x`–`0.24.6` nunca foram publicadas no npm; **`0.24.7` é a primeira versão no npm depois da `0.22.3`**. Os ativos do GitHub Release `v0.24.6`, publicado fora do fluxo de trabalho de release (seus motores de macOS eram fallbacks kqueue com `CGO_ENABLED=0`, não release-grade), são substituídos pelos ativos da `v0.24.7` construídos a partir da tag pelo fluxo de trabalho de release; o release `v0.24.6` é mantido e marcado como superseded.
 - Outras formas (GitHub main, tarball do GitHub Release com `sha256sums.txt`, a partir do código-fonte) e a checklist de verificação estão em [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md).
 - Depois de instalar em um perfil Web em execução, recarregue a página (`F5`). Perfis headless/TUI só recebem as ferramentas.
 - Desinstalar não apaga o diretório de estado (é um cache): [docs/troubleshooting.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue).

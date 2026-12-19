@@ -2,7 +2,7 @@
 
 > Whole-disk, millisecond file and content search for DeepSeek Harness with its own cross-platform index: no Everything, no `es.exe`. Windows, macOS and Linux. Read-only: the plugin never modifies, moves or deletes indexed files.
 
-Current version: 0.24.5 (2026-12-15). License: Apache-2.0. Repository: https://github.com/PerryLink/dsh-locator
+Current version: 0.24.7 (2026-12-19). License: Apache-2.0. Repository: https://github.com/PerryLink/dsh-locator
 
 ## What it is
 
@@ -10,13 +10,13 @@ Current version: 0.24.5 (2026-12-15). License: Apache-2.0. Repository: https://g
 - One query language for file names (Everything-style `ext:`/`size:`/`dm:`/`path:` filters) and one envelope for agents.
 - A Web panel (`Ctrl+Shift+F`), a read-only CLI (`dsh-locator`) and a read-only MCP stdio server (`dsh-locator-mcp`).
 
-## Default agent surface (0.24.5): 5 read tools registered by default + opt-in admin
+## Default agent surface (0.24.7): 5 read tools registered by default + opt-in admin
 
 Three resident declarations (initial prompt; the ≤4,500 B schema-budget gate, 0.23.0 measured 4,408 B):
 
 - `locator_find` — the single search entry point: `mode auto|name|body|symbol`, `kinds[]`, `where{}`, `scope`, `cursor`, `detail`, `count`, `includeArchived`. `mode: 'auto'` merges name/body/symbol sources and dedupes by identity.
 - `locator_read` — read a ref / `refs[]` / path as `meta|excerpt|quote`, with `line`, `window`, `maxBytes`.
-- `locator_status` — index/content/scope status; brief by default (includes engine warnings). `detail: 'full'` adds `status.packageVersion` (0.24.5) and `status.fileReferenceAugment`.
+- `locator_status` — index/content/scope status; brief by default (includes engine warnings). `detail: 'full'` adds `status.packageVersion` (re-read from `package.json` on every call) and `status.fileReferenceAugment`.
 
 Two more read tools are registered by default with `deferLoading: true`: `locator_resolve` (resolve a file/session/symbol/URL/attachment ref: provenance, hash, freshness, permissions, lifecycle status) and `locator_cite` (render citations for refs as markdown, mention or json).
 
@@ -43,18 +43,20 @@ All agent answers use the `apiVersion: "2026-11"` envelope: `{apiVersion, ok, to
 
 ## Install
 
-npm 0.24.x is still pending (the registry token is unavailable), so install the exact GitHub Release tarball:
+Install 0.24.7 from npm, or pin the exact GitHub Release tarball:
 
 ```sh
-curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.5.tgz
+dsh plugin --profile web add dsh-locator@0.24.7
+# or the exact tarball:
+curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.7/dsh-locator-0.24.7.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
 ```
 
-Release day: pin the exact version — `@latest` may resolve to the previous release under `minimumReleaseAge` policies. GitHub Releases attach the tarball and `sha256sums.txt` for offline installs. Once npm publishing resumes, `dsh plugin --profile web add dsh-locator@0.24.5` works as well. The index is local: no network calls, no telemetry, no uploads.
+0.24.7 is the first npm release since 0.22.3; 0.23.x–0.24.6 were never published to npm. The v0.24.6 GitHub Release assets are superseded (out-of-band build, macOS kqueue fallback): use v0.24.7. Release day: pin the exact version — `@latest` may resolve to the previous release under `minimumReleaseAge` policies. GitHub Releases attach the tarball and `sha256sums.txt` for offline installs. Verify the install with `npx dsh-locator --version` (prints 0.24.7); `locator_status` with `detail: 'full'` reports `status.packageVersion = 0.24.7`. The index is local: no network calls, no telemetry, no uploads.
 
 ## Compatibility
 
-- Node `^22.19.0 || >=24.9.0`; DeepSeek Harness declared range in `package.json` `engines.dsh` (simplified `>=0.2.1-rc.2 <0.4.0-0`; DSH evaluates it with `includePrerelease: true`). Verified against `dsh-v0.3.0-rc.2` (2026-12-15); see [Compatibility](docs/compatibility.md).
+- Node `^22.19.0 || >=24.9.0` (DeepSeek Harness 0.3.0-rc.4 itself declares Node `^24.22.3 || >=26.13.1`); DeepSeek Harness declared range in `package.json` `engines.dsh` (simplified `>=0.2.1-rc.2 <0.4.0-0`; DSH evaluates it with `includePrerelease: true`). Runtime-verified against `dsh-v0.3.0-rc.4` (checkout HEAD `9e7a0955`, Linux/WSL, 2026-12-19); see [Compatibility](docs/compatibility.md).
 
 ## Documentation
 

@@ -1,10 +1,11 @@
 # Performance and resources
 
-This page records what was measured, how, and on what machine. Numbers are **historical measurements**, not guarantees: disk, file count, page-cache state and GC all change them.
+This page records what was measured for `dsh-locator` 0.24.7 (2026-12-19), how, and on what machine. Numbers are **historical measurements**, not guarantees: disk, file count, page-cache state and GC all change them.
 
 - **Most recent full measurement:** 2026-11-21/22, `dsh-locator` 0.21.1/0.22.x.
+- **0.24.7 status:** the 0.24.x line through 0.24.7 does not change the name/content search or build paths; it adds whole-disk `@file` completion (0.24.0), `@file` status diagnostics (0.24.1), refs/SSRF hardening and audit fixes (0.24.2–0.24.4), hot-upgrade version reporting (0.24.5), DSH 0.3.0-rc.4 compatibility pins (0.24.6), release/docs fixes (0.24.7) and documentation. The tables below remain the 0.21.1/0.22.x baselines.
 - **0.23.0-specific figures:** the 2026-11-27 pre-release measurement covers the agent prompt/declaration cost only (see [Agent prompt cost](#agent-prompt-cost-0230)); 0.23.0 does not change the search paths, so the engine tables below remain the 0.22.x measurements.
-- **Method:** WSL2 Ubuntu 24.04 on a laptop, ext4 over a warm page cache, one `/home/yy` root for name measurements; the live content figures use the maintainer profile (home + `/mnt/d`, 2 GB body budget). Wall clock from the tool envelope `timing.tookMs`, engine RSS from `/proc`, snapshot/database sizes from `stat`.
+- **Method:** WSL2 Ubuntu 24.04 on a laptop, ext4 over a warm page cache, one test home root for name measurements; the live content figures use a multi-root profile (home + a Windows drive mount, 2 GB body budget). Wall clock from the tool envelope `timing.tookMs`, engine RSS from `/proc`, snapshot/database sizes from `stat`.
 
 ## Name index
 
@@ -39,7 +40,7 @@ Live profile, 1–2 GB body budget (0.21.1 measurements):
 | Coverage | ~93.4 k files | **measured 163,791 / 163,951 = 99.9%**, 432 sessions / 4,492 messages |
 | Host latency | Queries in a worker | `/combined` enrichment asynchronous; HTTP common-word query **~3 ms** |
 
-0.23.0 does not change the build or query path (search paths are the 0.22 ones) except for the CJK term handling (`terms-dropped` / short-term post-filter), the disk preflight (defers a rebuild that would not fit) and the config-drift guard (skips destructive rebuilds after a suspected profile reset). The first full build is still expected to take about **4–5 minutes** on a large home directory.
+0.23.0 does not change the build or query path (search paths are the 0.22 ones) except for the CJK term handling (`terms-dropped` / short-term post-filter), the disk preflight (defers a rebuild that would not fit) and the config-drift guard (skips destructive rebuilds after a suspected profile reset). 0.24.x through 0.24.7 does not change these paths either. The first full build is still expected to take about **4–5 minutes** on a large home directory.
 
 ## Memory
 
@@ -49,7 +50,7 @@ With the content database page cache, the DSH host process sat around **700 MB R
 
 ## Agent prompt cost (0.23.0)
 
-Baseline measured on the 0.22.0 tree, 2026-11-22 (`JSON.stringify(name + description + parameters)`); the 0.23.0 schema-budget test gates the **three largest resident declarations** (`locator_find`, `locator_read`, `locator_status`) at **≤4,500 B** (the exact 0.23.0 byte counts are recorded by the release CI report). The default surface also registers `locator_resolve` and `locator_cite` with `deferLoading: true`; they are not part of this measurement.
+Baseline measured on the 0.22.0 tree, 2026-11-22 (`JSON.stringify(name + description + parameters)`); the 0.23.0 schema-budget test gates the **three largest resident declarations** (`locator_find`, `locator_read`, `locator_status`) at **≤4,500 B** (the exact 0.23.0 byte counts are recorded by the release CI report), and 0.24.7 keeps the same resident declarations and gate. The default surface also registers `locator_resolve` and `locator_cite` with `deferLoading: true`; they are not part of this measurement.
 
 | Declaration | Bytes |
 |---|---|

@@ -2,18 +2,18 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.6: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; डिफ़ॉल्ट रूप से पाँच पढ़ने वाले टूल (locator_find, locator_read और locator_status निवासी; locator_resolve और locator_cite विलंबित लोडिंग के साथ) और प्रशासनिक टूल केवल enableAdminTools: true के साथ">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.7: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; डिफ़ॉल्ट रूप से पाँच पढ़ने वाले टूल (locator_find, locator_read और locator_status निवासी; locator_resolve और locator_cite विलंबित लोडिंग के साथ) और प्रशासनिक टूल केवल enableAdminTools: true के साथ">
 </picture>
 
 # 🔎 dsh-locator
 
-वर्तमान संस्करण: `0.24.6`।
+वर्तमान संस्करण: `0.24.7`।
 
 **नाम याद है तो नाम से खोजें, बात याद है तो सामग्री से खोजें; फिर फ़ाइल खोलें या उसी बातचीत पर वापस जाएँ।**
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) के लिए पूरे डिस्क की फ़ाइल खोज, **अपने ही इंडेक्स** के साथ: Everything इंस्टॉल करने की ज़रूरत नहीं, `es.exe` पर निर्भरता नहीं, Windows / macOS / Linux पर एक ही टूल और एक ही पैनल।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18)।
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (Linux/WSL पर लाइव Web प्रोफ़ाइल; DSH checkout HEAD `9e7a0955`, rc.4 + master commits; 2026-12-19)।
 
 [![npm version](https://img.shields.io/npm/v/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
@@ -25,9 +25,12 @@
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-# npm 0.24.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.6.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.6/dsh-locator-0.24.6.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.6.tgz
+# npm (0.23.x–0.24.6 npm पर कभी प्रकाशित नहीं हुए; 0.24.7 0.22.3 के बाद पहला npm रिलीज़ है)
+dsh plugin --profile web add dsh-locator@0.24.7
+
+# या GitHub Release tarball (v0.24.6 की release assets प्रतिस्थापित हैं)
+curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.7/dsh-locator-0.24.7.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
 ```
 
 </div>
@@ -73,12 +76,16 @@ dsh plugin --profile web add ./dsh-locator-0.24.6.tgz
 ## त्वरित इंस्टॉल
 
 ```sh
-# npm 0.24.x is pending; install the GitHub Release tarball
-curl -L -o dsh-locator-0.24.6.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.6/dsh-locator-0.24.6.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.6.tgz
+# npm (0.23.x–0.24.6 npm पर कभी प्रकाशित नहीं हुए; 0.24.7 0.22.3 के बाद पहला npm रिलीज़ है)
+dsh plugin --profile web add dsh-locator@0.24.7
+
+# या GitHub Release tarball (v0.24.6 की release assets प्रतिस्थापित हैं)
+curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.7/dsh-locator-0.24.7.tgz
+dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
 ```
 
-- रिलीज़ के दिन सटीक संस्करण पिन करें: `minimumReleaseAge` या धीमे npm मिरर के कारण `@latest` पिछला संस्करण ला सकता है।
+- रिलीज़ के दिन सटीक संस्करण पिन करें: `minimumReleaseAge` या धीमे npm मिरर के कारण `@latest` पिछला संस्करण ला सकता है; npm पर `dsh-locator@0.24.7` या ऑफ़लाइन/धीमे मिरर पर ऊपर दिया `v0.24.7` tarball इस्तेमाल करें।
+- `0.23.x`–`0.24.6` npm पर कभी प्रकाशित नहीं हुए; **`0.24.7` `0.22.3` के बाद पहला npm रिलीज़ है**। रिलीज़ वर्कफ़्लो के बाहर बनाए गए `v0.24.6` GitHub Release की assets (उसके macOS इंजन `CGO_ENABLED=0` के kqueue fallback थे, release-grade नहीं) को रिलीज़ वर्कफ़्लो द्वारा tag से बनाई गई `v0.24.7` assets ने प्रतिस्थापित कर दिया है; `v0.24.6` रिलीज़ सुरक्षित रखी गई है और superseded चिह्नित है।
 - अन्य तरीके (GitHub main, `sha256sums.txt` के साथ GitHub Release tarball, स्रोत से) और सत्यापन सूची [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md) में।
 - चल रहे Web प्रोफ़ाइल में इंस्टॉल के बाद पेज रीलोड करें (`F5`); headless/TUI प्रोफ़ाइल को केवल टूल मिलते हैं।
 - अनइंस्टॉल करने पर स्टेट डायरेक्टरी नहीं हटती (वह कैश है): [docs/troubleshooting.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue)।

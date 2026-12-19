@@ -1,6 +1,6 @@
 # CLI and MCP
 
-Applies to `dsh-locator` **0.24.5**. Both surfaces are **read-only**: they never create, rewrite or append to the caller's state directory. File bodies come from an immutable SQLite connection, and the Go engine runs against a temporary copy of `index.snapshot` / `index.journal` / `meta.json` (reflink when the filesystem supports it).
+Applies to `dsh-locator` **0.24.7** (2026-12-19; runtime-verified on DeepSeek Harness `dsh-v0.3.0-rc.4`, checkout HEAD `9e7a0955` — see [compatibility.md](compatibility.md)). Both surfaces are **read-only**: they never create, rewrite or append to the caller's state directory. File bodies come from an immutable SQLite connection, and the Go engine runs against a temporary copy of `index.snapshot` / `index.journal` / `meta.json` (reflink when the filesystem supports it).
 
 Two npm bins are published:
 
@@ -132,11 +132,13 @@ Substitute a real state directory for your platform in the Cursor example (`%LOC
 
 ## Verifying a CLI/MCP install
 
+The bins ship in the npm package (`dsh-locator@0.24.7`) and in the `v0.24.7` GitHub Release tarball; install either as shown in [install.md](install.md#install).
+
 ```sh
-npx dsh-locator --version
+npx dsh-locator --version            # prints 0.24.7
 npx dsh-locator status --json
 npx dsh-locator-mcp --help
 npx dsh-locator find "readme" --api=2026-11 --limit 1
 ```
 
-A correct install answers `ok: true` in the 2026-11 commands and prints five legacy tools in the MCP legacy face (three in the versioned face).
+A correct install prints `0.24.7` for `--version`, answers `ok: true` in the 2026-11 commands and prints five legacy tools in the MCP legacy face (three in the versioned face).

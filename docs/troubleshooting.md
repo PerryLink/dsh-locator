@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Applies to `dsh-locator` **0.24.5**. Start with the [quick triage](#quick-triage), then jump to the symptom. If you are about to delete anything, read [Before you delete state](#before-you-delete-state) first.
+Applies to `dsh-locator` **0.24.7** (2026-12-19; runtime-verified on DeepSeek Harness `dsh-v0.3.0-rc.4`, checkout HEAD `9e7a0955` — see [compatibility.md](compatibility.md)). Start with the [quick triage](#quick-triage), then jump to the symptom. If you are about to delete anything, read [Before you delete state](#before-you-delete-state) first.
 
 ## Quick triage
 
@@ -24,7 +24,7 @@ Where things live: the plugin logger writes `dsh-locator` lines to the DSH host 
 
 ## Installing and verifying
 
-**I installed it but the version is still old.** On release day, `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is involved. Pin the exact release: while npm 0.24.x is pending, install the `v0.24.5` GitHub Release tarball (`curl -L -o dsh-locator-0.24.5.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.5/dsh-locator-0.24.5.tgz`, then `dsh plugin --profile web add ./dsh-locator-0.24.5.tgz`); once npm publishing resumes, `dsh plugin --profile web add dsh-locator@0.24.5` works as well. Confirm with `npx dsh-locator --version`. See [install.md](install.md#release-day-pinning-minimumreleaseage).
+**I installed it but the version is still old.** On release day, `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is involved. Pin the exact release: `dsh plugin --profile web add dsh-locator@0.24.7` (`0.24.7` is on npm), or install the `v0.24.7` GitHub Release tarball (`curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.7/dsh-locator-0.24.7.tgz`, then `dsh plugin --profile web add ./dsh-locator-0.24.7.tgz`). Do not use the superseded `v0.24.6` assets. Confirm with `npx dsh-locator --version` (it should print `0.24.7`). See [install.md](install.md#release-day-pinning-minimumreleaseage).
 
 **How do I verify the install?** Run the checks in [install.md](install.md#verify-the-install): binary version, `locator_status`, panel, state directory, and the default five-read-tool surface. A quick machine check is `npx dsh-locator status --json` (must return `ok: true`).
 
@@ -64,7 +64,7 @@ Where things live: the plugin logger writes `dsh-locator` lines to the DSH host 
 
 **After a hot upgrade, the plugin still reports the old version.** 0.24.5 re-reads `package.json` on every `packageVersion()` call instead of caching it at module load, so `status.packageVersion`, the Windows per-version engine copy and the boot-time `last-good-profile` record use the version on disk. Existing `last-good-profile` records are refreshed on the next boot, not retroactively; if the host still runs an old loaded module, reload the page or restart DSH.
 
-**After upgrading, the content index looks empty or rebuilding once.** 0.24.5 does not change the content schema (unchanged since 0.23.0), so a normal upgrade reuses `content.db`. A rebuild still happens when the database is missing, corrupt, or left unfinished; it is incremental otherwise. Check `content.building` before assuming a problem.
+**After upgrading, the content index looks empty or rebuilding once.** 0.24.7 does not change the content schema (unchanged since 0.23.0), so a normal upgrade reuses `content.db`. A rebuild still happens when the database is missing, corrupt, or left unfinished; it is incremental otherwise. Check `content.building` before assuming a problem.
 
 ## Profile reset or lost bundles
 
@@ -78,7 +78,7 @@ Recovery, in order:
 2. Inspect the profile patch for the `dsh-locator` entry/config; look for host-created `.bak-*` backups.
 3. Run the read-only doctor from the plugin directory: `node scripts/doctor.mjs --print-restore` (add `--state`/`--root` when they are not the defaults). It checks the package, bundle patch, dependencies, engine binaries, state permissions and schema, quarantine/lock/temp files, last-good-profile records and disk space, and **prints** restore commands for a human. It never changes the profile and never restarts the host.
 4. Compare with the last-good records (`stateDir/last-good-profile.json`, plus `.1`/`.2` rotations; 0600; written on each successful boot) and restore bundle names/config values by hand.
-5. Re-add missing bundles — while npm 0.24.x is pending, reinstall the current `v0.24.5` GitHub Release tarball (see [install.md](install.md#github-release-tarball-required-while-npm-024x-is-pending)); once npm publishing resumes, `dsh plugin --profile web add dsh-locator@0.24.5` — then reload the page.
+5. Re-add missing bundles — reinstall `dsh-locator@0.24.7`, or the `v0.24.7` GitHub Release tarball (see [install.md](install.md#install)); do not use the superseded `v0.24.6` assets — then reload the page.
 6. Verify the index was not lost: `locator_status` should show the previous entry count; the state directory is independent of the profile.
 
 **Do not** copy a `stateDir` from another machine, and do not delete it to "fix" a profile problem — that only forces a rebuild.
@@ -95,7 +95,7 @@ Recovery, in order:
 
 **Network shares are stale.** They are scanned only when reachable as ordinary directories, and there is no SMB change feed; rely on the periodic refresh or rebuild.
 
-**macOS: only 4,096 directories are watched.** That is the `CGO_ENABLED=0` kqueue fallback; release binaries use FSEvents. Content changes always rely on the periodic refresh on the fallback build.
+**macOS: only 4,096 directories are watched.** That is the `CGO_ENABLED=0` kqueue fallback; 0.24.7 release binaries use FSEvents (built with cgo by the release workflow). The superseded 0.24.6 release assets shipped the kqueue fallback — install 0.24.7 instead. Content changes always rely on the periodic refresh on the fallback build.
 
 **Windows USN/MFT does not activate.** It requires an elevated process and an active change journal; otherwise the portable walk is used with a warning. `size:`/`dm:` filters over a USN index are approximate until a metadata pass runs.
 

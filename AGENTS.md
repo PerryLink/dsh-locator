@@ -53,7 +53,7 @@ Write temporary files only under ./.tmp (gitignored) and delete them after use.
 
 ## Release
 
-Tag v0.23.0 and let .github/workflows/release.yml publish to npm; keep CHANGELOG.md current and set the GitHub Release notes from it.
+Tag vX.Y.Z and run .github/workflows/release.yml (workflow_dispatch, publish=true, github_release=true) to publish to npm and create the GitHub Release; keep CHANGELOG.md current with the bracket-free `## X.Y.Z — YYYY-MM-DD` heading and let the workflow set the release notes from it.
 
 ## Editing this file
 

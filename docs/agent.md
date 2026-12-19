@@ -1,6 +1,6 @@
 # Agent guide — the 2026-11 tool contract
 
-Applies to `dsh-locator` **0.24.5**. This page is for the agents and integrations that call the tools; installation is in [install.md](install.md) and configuration in [config.md](config.md).
+Applies to `dsh-locator` **0.24.7** (2026-12-19; runtime-verified on DeepSeek Harness `dsh-v0.3.0-rc.4`, checkout HEAD `9e7a0955` — see [compatibility.md](compatibility.md)). This page is for the agents and integrations that call the tools; installation is in [install.md](install.md) and configuration in [config.md](config.md).
 
 ## Default surface: 5 read tools (3 resident declarations + 2 default-registered, deferred)
 
@@ -10,7 +10,7 @@ The host registers five read tools by default. Three are **resident declarations
 |---|---|---|---|
 | `locator_find` | yes | resident declaration | The single search entry point: names, body text, DSH session messages and code symbols, with one envelope. |
 | `locator_read` | yes | resident declaration | Read a ref / `refs[]` / an absolute path as `meta`, `excerpt` or `quote`. |
-| `locator_status` | yes | resident declaration | Index/content/scope status; brief by default. `detail: 'full'` also carries `status.packageVersion` (0.24.5) and `status.fileReferenceAugment`. |
+| `locator_status` | yes | resident declaration | Index/content/scope status; brief by default. `detail: 'full'` also carries `status.packageVersion` and `status.fileReferenceAugment`. |
 | `locator_resolve` | yes (`deferLoading: true`) | deferred | Resolve a file/session/symbol/URL/attachment ref: provenance, hash, freshness, permissions and lifecycle status. |
 | `locator_cite` | yes (`deferLoading: true`) | deferred | Produce a citation envelope for a ref (markdown, mention or json). |
 | `locator_admin` | only with `enableAdminTools: true` | deferred | Maintenance: `rebuild`, `reindex`, `export`. |
@@ -203,7 +203,7 @@ The schema-budget test gates the **three largest resident declarations** — `lo
 
 | Face | Search | Read | Status | Maintenance |
 |---|---|---|---|---|
-| Host tools (0.24.5 default: 5 read tools) | `locator_find` | `locator_read`, `locator_resolve` (deferred), `locator_cite` (deferred) | `locator_status` | — (`locator_admin` needs `enableAdminTools: true`, deferred) |
+| Host tools (0.24.7 default: 5 read tools) | `locator_find` | `locator_read`, `locator_resolve` (deferred), `locator_cite` (deferred) | `locator_status` | — (`locator_admin` needs `enableAdminTools: true`, deferred) |
 | Host tools (`legacyTools: true`) | + `locator_search`, `locator_explore`, `locator_symbol`, `locator_repo_map`, `locator_outline` | same | same | + `locator_rebuild`, `locator_reindex`, `locator_export` (deferred; also need `enableAdminTools: true`) |
 | MCP default (legacy face, frozen) | `locator_search`, `locator_find` | `locator_resolve`, `locator_cite` | `locator_status` | never |
 | MCP `--api=2026-11` | `locator_find` | `locator_read` | `locator_status` | never |
