@@ -218,7 +218,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
           cache: pnpm
       - name: Prove the checkout is the released tag
         shell: bash
@@ -321,15 +320,9 @@ jobs:
             exit 1
           fi
           echo "dsh-locator@${VERSION} is not published yet"
-      - name: Publish with provenance
+      - name: Publish with provenance (OIDC trusted publishing)
         if: ${{ inputs.publish && env.SKIP_PUBLISH != '1' }}
-        # Requires npm trusted publishing or the NPM_TOKEN repository secret.
-        # npm may place the version in the staging queue instead of publishing
-        # directly: a maintainer with 2FA must approve it before it becomes
-        # installable (see RELEASE.md).
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Assert the published tarball points back at this SHA
         if: ${{ inputs.publish && env.SKIP_PUBLISH != '1' }}
         shell: bash
@@ -339,7 +332,7 @@ jobs:
         run: |
           set -euo pipefail
           published=""
-          for attempt in $(seq 1 12); do
+          for attempt in $(seq 1 40); do
             published="$(npm view "dsh-locator@${VERSION}" gitHead 2>/dev/null || true)"
             if [ "${published}" = "${SHA}" ]; then
               echo "npm gitHead ${published} matches the release SHA"
@@ -348,11 +341,9 @@ jobs:
             echo "attempt ${attempt}: registry gitHead is '${published:-<not visible yet>}', retrying"
             sleep 10
           done
-          # npm's staged publishing flow reports a successful publish while the
-          # version waits in the staging queue; it becomes visible only after a
-          # maintainer approves it with 2FA. Say so instead of implying a build
-          # failure, and let the rerun-after-approval path above finish cleanly.
-          echo "::error::dsh-locator@${VERSION} is not publicly visible yet. npm staged publishing requires a maintainer to approve it with 2FA (CLI: 'npm stage list' then 'npm stage approve <id>', or the package page on npmjs.com). Re-run this job after approval: the guard above treats an already published matching SHA as a no-op."
+          # npm accepts the publish asynchronously; allow up to about 400 seconds
+          # for the new version (and its gitHead) to become publicly readable.
+          echo "::error::dsh-locator@${VERSION} is not publicly visible after 400 seconds. Check the npm publish job output and the npmjs.com package page."
           exit 1
       - name: Create or update the GitHub Release with the tarball
         # Runs after the published version has been proven to point at this SHA
