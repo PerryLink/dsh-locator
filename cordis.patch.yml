@@ -5,7 +5,7 @@
 # snapshot under `stateDir`, and applies filesystem notifications when the
 # platform backend is available.
 - insert:
-    - id: dsh-locator
+    - id: perrylink-locator
       name: dsh-locator
       config:
         # Master switch. `false` mounts no tools and starts no engine.
