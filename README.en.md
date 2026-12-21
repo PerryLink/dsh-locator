@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.7: search names when you remember the name and bodies when you remember the phrase, with five read tools by default (locator_find, locator_read and locator_status resident; locator_resolve and locator_cite deferred), admin tools only with enableAdminTools, and the measured 0.21.1 name-index latencies">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.8: search names when you remember the name and bodies when you remember the phrase, with five read tools by default (locator_find, locator_read and locator_status resident; locator_resolve and locator_cite deferred), admin tools only with enableAdminTools, and the measured 0.21.1 name-index latencies">
 </picture>
 
 # 🔎 dsh-locator
 
-Current version `0.24.7`.
+Current version `0.24.8`.
 
 **Search names when you remember the name, contents when you remember the phrase — then open the file or jump back to the conversation.**
 
@@ -29,11 +29,11 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (live Web profile on Linux/W
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-# npm (0.23.x–0.24.6 were never published to npm; 0.24.7 is the first npm release after 0.22.3)
-dsh plugin --profile web add dsh-locator@0.24.7
+# npm (0.23.x–0.24.6 were never published to npm; 0.24.8 is the first npm release after 0.22.3)
+dsh plugin --profile web add dsh-locator@0.24.8
 
 # or the GitHub Release tarball (v0.24.6 release assets are superseded)
-curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.7/dsh-locator-0.24.7.tgz
+curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.8/dsh-locator-0.24.7.tgz
 dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
 ```
 
@@ -107,16 +107,16 @@ In short: the **idea** behind Everything (persistent index + structured query) i
 ## Install
 
 ```sh
-# npm (0.23.x–0.24.6 were never published to npm; 0.24.7 is the first npm release after 0.22.3)
-dsh plugin --profile web add dsh-locator@0.24.7
+# npm (0.23.x–0.24.6 were never published to npm; 0.24.8 is the first npm release after 0.22.3)
+dsh plugin --profile web add dsh-locator@0.24.8
 
 # or the GitHub Release tarball (v0.24.6 release assets are superseded)
-curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.7/dsh-locator-0.24.7.tgz
+curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.8/dsh-locator-0.24.7.tgz
 dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
 ```
 
-- Pin the exact version on release day: `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is involved; use `dsh-locator@0.24.7` on npm, or the `v0.24.7` tarball above when offline or when a mirror lags.
-- `0.23.x`–`0.24.6` were never published to npm; **0.24.7 is the first npm release after 0.22.3**. The out-of-band `v0.24.6` GitHub Release assets (their macOS engines were `CGO_ENABLED=0` kqueue fallbacks, not release-grade) are superseded by the `v0.24.7` assets built from the tag by the release workflow; the `v0.24.6` release is kept and marked superseded.
+- Pin the exact version on release day: `@latest` can resolve to the previous release when a `minimumReleaseAge` policy or a lagging npm mirror is involved; use `dsh-locator@0.24.8` on npm, or the `v0.24.8` tarball above when offline or when a mirror lags.
+- `0.23.x`–`0.24.6` were never published to npm; **0.24.8 is the first npm release after 0.22.3**. The out-of-band `v0.24.6` GitHub Release assets (their macOS engines were `CGO_ENABLED=0` kqueue fallbacks, not release-grade) are superseded by the `v0.24.8` assets built from the tag by the release workflow; the `v0.24.6` release is kept and marked superseded.
 - Other install paths (GitHub main, tarball from the GitHub Release with `sha256sums.txt`, from a checkout) and the full verification checklist are in [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md).
 - After installing into a **running** Web profile, reload the page (`F5`): host tools may mount immediately, but the browser panel is loaded from the boot graph at page load. Headless/TUI profiles get the tools only.
 - Uninstall: `dsh plugin --profile web remove dsh-locator`; the state directory is a cache and is **not** removed — see [docs/troubleshooting.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue).
@@ -258,7 +258,7 @@ Windows USN/MFT is **off by default** (`windowsUsn: false`) because the volume i
 | Tools/panel missing after install | Reload `F5`; check the `web` profile; see [install verification](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#verify-the-install). |
 | Profile reset, bundles lost, huge rebuild | Do **not** delete state; run the read-only doctor (`node scripts/doctor.mjs --print-restore`) and compare `stateDir/last-good-profile.json` — [profile recovery](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#profile-reset-or-lost-bundles). |
 | Upgrade fails on Windows (locked exe) | 0.23.2 copies the engine per version; for older versions quit DSH normally, then install again — [details](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade). |
-| `@latest` installs the old version on release day | Pin the exact version (`dsh-locator@0.24.7` on npm, or the `v0.24.7` tarball); see [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade). |
+| `@latest` installs the old version on release day | Pin the exact version (`dsh-locator@0.24.8` on npm, or the `v0.24.8` tarball); see [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade). |
 | State directory still there after uninstall | Expected: it is a cache. Delete it manually only while DSH is stopped — [residue](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue). |
 | First content build takes minutes / fills disk | ~4–5 min and about 3× the body budget are normal; lower the budget or free space — [first build](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb). |
 
@@ -333,7 +333,7 @@ DeepSeek Harness
 ## Version and compatibility
 
 - Node `^22.19.0 || >=24.9.0`; DSH `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0` (see `engines` in `package.json`).
-- Releases are published with GitHub Actions provenance, so the npm package's origin can be verified; Gitee / GitCode are synced by a mirror workflow. GitHub Releases attach the tarball and `sha256sums.txt` since 0.23.3; the 0.24.7 assets are built from the tag by the release workflow (including the macOS cgo FSEvents engines), and the 0.24.6 assets are superseded.
+- Releases are published with GitHub Actions provenance, so the npm package's origin can be verified; Gitee / GitCode are synced by a mirror workflow. GitHub Releases attach the tarball and `sha256sums.txt` since 0.23.3; the 0.24.8 assets are built from the tag by the release workflow (including the macOS cgo FSEvents engines), and the 0.24.6 assets are superseded.
 - Changelog: [CHANGELOG.md](CHANGELOG.md); questions and reports: [Issues](https://github.com/PerryLink/dsh-locator/issues).
 
 <a id="0230-upgrade-notes"></a>

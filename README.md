@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-light.svg" width="100%" alt="dsh-locator 0.24.7：记得名字就搜名字，记得原话就搜正文；默认 5 个读工具（locator_find、locator_read、locator_status 常驻，locator_resolve、locator_cite 延迟加载），admin 工具仅 enableAdminTools: true 时注册，右侧为 0.21.1 名称索引实测延迟">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-zh-light.svg" width="100%" alt="dsh-locator 0.24.8：记得名字就搜名字，记得原话就搜正文；默认 5 个读工具（locator_find、locator_read、locator_status 常驻，locator_resolve、locator_cite 延迟加载），admin 工具仅 enableAdminTools: true 时注册，右侧为 0.21.1 名称索引实测延迟">
 </picture>
 
 # 🔎 dsh-locator
 
-当前版本 `0.24.7`。
+当前版本 `0.24.8`。
 
 **记得名字就搜名字，记得内容就搜内容；找到之后直接打开，或者跳回那次对话。**
 
@@ -29,11 +29,11 @@
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 ```sh
-# npm（0.23.x–0.24.6 从未发布到 npm；0.24.7 是 0.22.3 之后首个 npm 版本）
-dsh plugin --profile web add dsh-locator@0.24.7
+# npm（0.23.x–0.24.6 从未发布到 npm；0.24.8 是 0.22.3 之后首个 npm 版本）
+dsh plugin --profile web add dsh-locator@0.24.8
 
 # 或 GitHub Release tarball（v0.24.6 的 Release 资产已被取代）
-curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.7/dsh-locator-0.24.7.tgz
+curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.8/dsh-locator-0.24.7.tgz
 dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
 ```
 
@@ -107,16 +107,16 @@ dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
 ## 安装
 
 ```sh
-# npm（0.23.x–0.24.6 从未发布到 npm；0.24.7 是 0.22.3 之后首个 npm 版本）
-dsh plugin --profile web add dsh-locator@0.24.7
+# npm（0.23.x–0.24.6 从未发布到 npm；0.24.8 是 0.22.3 之后首个 npm 版本）
+dsh plugin --profile web add dsh-locator@0.24.8
 
 # 或 GitHub Release tarball（v0.24.6 的 Release 资产已被取代）
-curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.7/dsh-locator-0.24.7.tgz
+curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.8/dsh-locator-0.24.7.tgz
 dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
 ```
 
-- 发版当天请**钉住具体版本**：如果 npm 侧启用了 `minimumReleaseAge` 或镜像滞后，`@latest` 可能仍解析到上一版；npm 用 `dsh-locator@0.24.7`，离线或镜像不可用时用上面的 `v0.24.7` tarball。
-- `0.23.x`–`0.24.6` 从未发布到 npm；**0.24.7 是 0.22.3 之后首个 npm 版本**。带外发布的 `v0.24.6` GitHub Release 资产（其 macOS 引擎是 `CGO_ENABLED=0` 的 kqueue fallback，非 release-grade）由 release workflow 从 tag 构建的 `v0.24.7` 资产取代；`v0.24.6` 的 Release 保留不删，并标注 superseded。
+- 发版当天请**钉住具体版本**：如果 npm 侧启用了 `minimumReleaseAge` 或镜像滞后，`@latest` 可能仍解析到上一版；npm 用 `dsh-locator@0.24.8`，离线或镜像不可用时用上面的 `v0.24.8` tarball。
+- `0.23.x`–`0.24.6` 从未发布到 npm；**0.24.8 是 0.22.3 之后首个 npm 版本**。带外发布的 `v0.24.6` GitHub Release 资产（其 macOS 引擎是 `CGO_ENABLED=0` 的 kqueue fallback，非 release-grade）由 release workflow 从 tag 构建的 `v0.24.8` 资产取代；`v0.24.6` 的 Release 保留不删，并标注 superseded。
 - 其他安装方式（GitHub 主仓、带 `sha256sums.txt` 的 GitHub Release tarball、源码构建）与完整校验清单见 [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md)。
 - 装进**正在运行**的 Web profile 后刷新页面（F5）：宿主工具通常会热挂载，但浏览器面板是页面加载时从 boot graph 里取的。headless / TUI profile 只有工具，没有面板。
 - 卸载：`dsh plugin --profile web remove dsh-locator`；状态目录是缓存、**不会**被删除，见 [docs/troubleshooting.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue)。
@@ -258,7 +258,7 @@ Windows USN/MFT 默认关闭（`windowsUsn: false`），因为卷 ioctl 需要�
 | 装完没有工具/面板 | 刷新 F5；确认装进 `web` profile；见 [安装校验](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#verify-the-install)。 |
 | profile 被重置、bundle 丢失、突然大重建 | **不要删** state；跑只读 doctor（`node scripts/doctor.mjs --print-restore`）并对比 `stateDir/last-good-profile.json`——见 [profile 恢复](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#profile-reset-or-lost-bundles)。 |
 | Windows 升级报文件占用 | 0.23.2 已改为按版本复制引擎；旧版本请正常退出 DSH 后再装——见 [说明](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#windows-engine-file-lock-during-upgrade)。 |
-| 发版当天 `@latest` 装到旧版 | 钉住具体版本（npm 用 `dsh-locator@0.24.7`，或用 `v0.24.7` tarball）；见 [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade)。 |
+| 发版当天 `@latest` 装到旧版 | 钉住具体版本（npm 用 `dsh-locator@0.24.8`，或用 `v0.24.8` tarball）；见 [minimumReleaseAge](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md#before-you-upgrade)。 |
 | 卸载后状态目录还在 | 正常：它是缓存。DSH 停止后手动删除即可——见 [卸载残留](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue)。 |
 | 首次内容构建很久 / 占盘大 | 约 4–5 分钟、正文预算 3 倍属正常；调小预算或腾出磁盘——见 [首次构建](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md#first-content-build-expect-minutes-and-several-gb)。 |
 
@@ -332,7 +332,7 @@ DeepSeek Harness
 ## 版本与兼容性
 
 - Node `^22.19.0 || >=24.9.0`；DSH `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0`（见 `package.json` 的 `engines`）。
-- 发布带 GitHub Actions provenance，可校验 npm 包来源；Gitee / GitCode 由 mirror workflow 同步。0.23.3 起 GitHub Release 附带 tarball 与 `sha256sums.txt`（0.23.2 的 GitHub 页面没有资产）；0.24.7 的 Release 资产由 release workflow 从 tag 构建（含 macOS cgo FSEvents 引擎），0.24.6 的资产已被取代。
+- 发布带 GitHub Actions provenance，可校验 npm 包来源；Gitee / GitCode 由 mirror workflow 同步。0.23.3 起 GitHub Release 附带 tarball 与 `sha256sums.txt`（0.23.2 的 GitHub 页面没有资产）；0.24.8 的 Release 资产由 release workflow 从 tag 构建（含 macOS cgo FSEvents 引擎），0.24.6 的资产已被取代。
 - 变更记录：[CHANGELOG.md](CHANGELOG.md)；问题反馈：[Issues](https://github.com/PerryLink/dsh-locator/issues)。
 
 <a id="0230-升级说明"></a>
