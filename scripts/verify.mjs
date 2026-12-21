@@ -190,7 +190,7 @@ requireFile(join(root, 'docs', 'assets', 'architecture.svg'), 'architecture diag
 requireFile(join(root, 'LICENSE'), 'LICENSE')
 
 const patch = readFileSync(join(root, 'cordis.patch.yml'), 'utf8')
-for (const key of ['id: dsh-locator', 'name: dsh-locator', 'roots:', 'stateDir:', 'refreshIntervalMs:']) {
+for (const key of ['id: perrylink-locator', 'name: dsh-locator', 'roots:', 'stateDir:', 'refreshIntervalMs:']) {
   if (!patch.includes(key)) failures.push(`cordis.patch.yml is missing ${key}`)
 }
 
