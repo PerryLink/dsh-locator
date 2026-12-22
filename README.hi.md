@@ -1,158 +1,155 @@
-<div align="center">
+# dsh-locator
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.8: नाम याद है तो नाम खोजें, बात याद है तो सामग्री खोजें; डिफ़ॉल्ट रूप से पाँच पढ़ने वाले टूल (locator_find, locator_read और locator_status निवासी; locator_resolve और locator_cite विलंबित लोडिंग के साथ) और प्रशासनिक टूल केवल enableAdminTools: true के साथ">
-</picture>
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-# 🔎 dsh-locator
+[简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md)
 
-वर्तमान संस्करण: `0.24.8`।
+<!-- automd:compat -->
+DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Cross-platform local disk index (Windows / macOS / Linux)
+<!-- automd:compat -->
 
-**नाम याद है तो नाम से खोजें, बात याद है तो सामग्री से खोजें; फिर फ़ाइल खोलें या उसी बातचीत पर वापस जाएँ।**
+<!-- automd:npm-downloads -->
+> npm कुल डाउनलोड: **17,856** (2026-11-09 से 2026-12-21, [आधिकारिक API](https://api.npmjs.org/downloads/point/2026-11-09:2026-12-21/dsh-locator); npm आधिकारिक गणना, CI/मिरर/बॉट सहित)
+<!-- /automd:npm-downloads -->
 
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) के लिए पूरे डिस्क की फ़ाइल खोज, **अपने ही इंडेक्स** के साथ: Everything इंस्टॉल करने की ज़रूरत नहीं, `es.exe` पर निर्भरता नहीं, Windows / macOS / Linux पर एक ही टूल और एक ही पैनल।
+## अवलोकन
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (Linux/WSL पर लाइव Web प्रोफ़ाइल; DSH checkout HEAD `9e7a0955`, rc.4 + master commits; 2026-12-19)।
+`dsh-locator` अपने स्वयं के एम्बेडेड Go इंडेक्सिंग इंजन (`indexd`) का उपयोग करके [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) के लिए संपूर्ण-डिस्क, मिलीसेकंड फ़ाइल और सत्र खोज प्रदान करता है। इसे न तो Everything की आवश्यकता है और न ही `es.exe` की, और यह Windows, macOS, और Linux पर एकीकृत फ़ाइलनाम सूचकांक, पूर्ण-टेक्स्ट बॉडी खोज, DSH सत्र खोज, एजेंट टूल सतह और वेब ओवरले पैनल (`Ctrl+Shift+F`) प्रदान करता है।
 
-[![npm version](https://img.shields.io/npm/v/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
-[![npm downloads](https://img.shields.io/npm/dm/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
-[![CI](https://github.com/PerryLink/dsh-locator/actions/workflows/ci.yml/badge.svg)](https://github.com/PerryLink/dsh-locator/actions/workflows/ci.yml)
-[![version](https://img.shields.io/github/v/tag/PerryLink/dsh-locator?label=version)](https://github.com/PerryLink/dsh-locator/releases)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-brightgreen.svg)](#संस्करण-और-संगतता)
+- **फ़ोल्डर नहीं, फ़ाइलनाम याद रखें**: `glob` या `grep` से बार-बार वर्कस्पेस स्कैन करने के बजाय एक स्थायी स्थानीय फ़ाइलनाम/पथ सूचकांक को क्वेरी करें।
+- **फ़ाइल या बातचीत नहीं, वाक्यांश याद रखें**: पूर्ण-टेक्स्ट बॉडी खोज और DSH सत्र लॉग लुकअप एक ही टूल और प्रतिक्रिया लिफ़ाफ़े को साझा करते हैं ताकि आप फ़ाइल खोल सकें या सीधे बातचीत पर लौट सकें।
+- **स्वयं-निहित और ऑफ़लाइन**: शून्य बाहरी सेवा निर्भरता के साथ छह OS/आर्किटेक्चर लक्ष्यों के लिए पूर्वनिर्मित `indexd` बाइनरी और स्थानीय दस्तावेज़ पार्सर के साथ आता है।
 
-[简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+![dsh-locator search flow](docs/assets/dsh-locator-flow-v5-light.svg)
 
-```sh
-# npm (0.23.x–0.24.6 npm पर कभी प्रकाशित नहीं हुए; 0.24.8 0.22.3 के बाद पहला npm रिलीज़ है)
-dsh plugin --profile web add dsh-locator@0.24.8
+## त्वरित प्रारंभ
 
-# या GitHub Release tarball (v0.24.6 की release assets प्रतिस्थापित हैं)
-curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.8/dsh-locator-0.24.7.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
-```
-
-</div>
-
-> आधिकारिक रिपॉज़िटरी: [GitHub `PerryLink/dsh-locator`](https://github.com/PerryLink/dsh-locator); Gitee और GitCode सिंक किए गए मिरर हैं और GitHub अंतिम स्रोत है। यह [DSH प्लगइन परिवार](https://github.com/PerryLink) (Apache-2.0) का हिस्सा है और [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) में सूचीबद्ध है।
-
-यह पृष्ठ सारांश है; पूरा दस्तावेज़ अंग्रेज़ी में `docs/` में है (इंस्टॉलेशन, कॉन्फ़िगरेशन, एजेंट अनुबंध, CLI/MCP, प्रदर्शन और समस्या निवारण)।
-
-## एक नज़र में
-
-| क्षमता | कैसे उपयोग करें |
-|---|---|
-| फ़ाइल नाम / पथ | `locator_find` (`mode: 'name'` या `'auto'`), या पैनल का डिफ़ॉल्ट मोड |
-| फ़ाइल सामग्री | `locator_find` (`mode: 'body'`/`'auto'`), या पैनल का **सामग्री** स्कोप |
-| DSH सत्र संदेश | वही टूल; परिणामों में `sessionId`/`messageId`/`eventRef` होते हैं और पैनल बातचीत पर लौटता है |
-| कोड सिंबल | `locator_find` (`mode: 'symbol'`/`'auto'`); `legacyTools: true` के साथ `locator_outline`/`locator_repo_map` भी |
-| प्रोग्रामैटिक एक्सेस | केवल-पढ़ने वाला HTTP `/dsh-locator/v1/*`, CLI `dsh-locator` और `dsh-locator-mcp` |
-
-इंडेक्स पूरी तरह स्थानीय है: कोई नेटवर्क कॉल नहीं, टेलीमेट्री नहीं, अपलोड नहीं; प्लगइन इंडेक्स की गई फ़ाइलों को कभी नहीं बदलता, हटाता या स्थानांतरित करता।
-
-<a id="एजेंट-सतह"></a>
-<a id="31-एजेंट-सतह-0232"></a>
-
-## एजेंट सतह: 5 डिफ़ॉल्ट पढ़ने वाले टूल
-
-डिफ़ॉल्ट रूप से पाँच पढ़ने वाले टूल पंजीकृत होते हैं: `locator_find`, `locator_read` और `locator_status` निवासी घोषणाएँ हैं; `locator_resolve` और `locator_cite` डिफ़ॉल्ट रूप से पंजीकृत हैं पर विलंबित लोडिंग (`deferLoading`) के साथ आते हैं। `locator_admin` और `capability_*` केवल तब पंजीकृत होते हैं जब प्रोफ़ाइल में `enableAdminTools: true` हो (`locator_admin` विलंबित रहता है)।
-
-| टूल | डिफ़ॉल्ट | निवासी / विलंबित | कार्य |
-|---|---|---|---|
-| `locator_find` | हाँ | निवासी | एकमात्र खोज प्रवेश: `mode auto\|name\|body\|symbol`, `kinds[]`, `where{}`, `scope`, `cursor`, `detail`, `count`, `includeArchived`; `auto` नाम/सामग्री/सिंबल स्रोतों को मिलाकर डुप्लिकेट हटाता है |
-| `locator_read` | हाँ | निवासी | `ref` / `refs[]` / `path` को `meta`, `excerpt` या `quote` के रूप में पढ़ता है |
-| `locator_status` | हाँ | निवासी | इंडेक्स/सामग्री स्थिति; डिफ़ॉल्ट `brief`, इंजन चेतावनी सहित |
-| `locator_resolve` | हाँ | विलंबित (`deferLoading`) | सिंबल या फ़ाइल संदर्भ हल करता है और मेटाडेटा, ताज़गी, अनुमतियाँ व स्थिति लौटाता है |
-| `locator_cite` | हाँ | विलंबित (`deferLoading`) | एक या अधिक संदर्भों के लिए उद्धरण एनवेलप बनाता है |
-| `locator_admin` | नहीं (`enableAdminTools: true`) | विलंबित (`deferLoading`) | `rebuild`, `reindex`, `export` |
-| `capability_search` / `capability_preflight` | नहीं (`enableAdminTools: true`) | — (एडमिन फ़्लैग के साथ पंजीकृत) | टूल/स्किल खोज एडाप्टर; फ़ाइलें इंडेक्स नहीं करते |
-
-- एक ही एनवेलप (`apiVersion 2026-11`), 12 बंद त्रुटि कोड, अपारदर्शी कर्सर और प्रति-कॉल बजट।
-- पुराने पढ़ने वाले टूल (`locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map`) डिफ़ॉल्ट रूप से **पंजीकृत नहीं** होते; प्रोफ़ाइल में `legacyTools: true` से वापस आते हैं। `locator_resolve` और `locator_cite` पुराने नहीं हैं: वे डिफ़ॉल्ट रूप से विलंबित लोडिंग के साथ पंजीकृत होते हैं।
-- प्रशासनिक टूल (`locator_admin`, `capability_*` और पुराने `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore`, जिनके लिए `legacyTools: true` भी आवश्यक है) डिफ़ॉल्ट रूप से पंजीकृत नहीं होते; `enableAdminTools: true` से खुलते हैं (`locator_admin` विलंबित रहता है)।
-- पूरा अनुबंध: [docs/agent.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/agent.md)।
-
-## त्वरित इंस्टॉल
+DSH CLI के माध्यम से अपने वेब प्रोफ़ाइल में इंस्टॉल करें:
 
 ```sh
-# npm (0.23.x–0.24.6 npm पर कभी प्रकाशित नहीं हुए; 0.24.8 0.22.3 के बाद पहला npm रिलीज़ है)
-dsh plugin --profile web add dsh-locator@0.24.8
-
-# या GitHub Release tarball (v0.24.6 की release assets प्रतिस्थापित हैं)
-curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.8/dsh-locator-0.24.7.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
+dsh plugin --profile web add dsh-locator
 ```
 
-- रिलीज़ के दिन सटीक संस्करण पिन करें: `minimumReleaseAge` या धीमे npm मिरर के कारण `@latest` पिछला संस्करण ला सकता है; npm पर `dsh-locator@0.24.8` या ऑफ़लाइन/धीमे मिरर पर ऊपर दिया `v0.24.8` tarball इस्तेमाल करें।
-- `0.23.x`–`0.24.6` npm पर कभी प्रकाशित नहीं हुए; **`0.24.8` `0.22.3` के बाद पहला npm रिलीज़ है**। रिलीज़ वर्कफ़्लो के बाहर बनाए गए `v0.24.6` GitHub Release की assets (उसके macOS इंजन `CGO_ENABLED=0` के kqueue fallback थे, release-grade नहीं) को रिलीज़ वर्कफ़्लो द्वारा tag से बनाई गई `v0.24.8` assets ने प्रतिस्थापित कर दिया है; `v0.24.6` रिलीज़ सुरक्षित रखी गई है और superseded चिह्नित है।
-- अन्य तरीके (GitHub main, `sha256sums.txt` के साथ GitHub Release tarball, स्रोत से) और सत्यापन सूची [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md) में।
-- चल रहे Web प्रोफ़ाइल में इंस्टॉल के बाद पेज रीलोड करें (`F5`); headless/TUI प्रोफ़ाइल को केवल टूल मिलते हैं।
-- अनइंस्टॉल करने पर स्टेट डायरेक्टरी नहीं हटती (वह कैश है): [docs/troubleshooting.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue)।
+या [GitHub Releases](https://github.com/PerryLink/dsh-locator/releases) से रिलीज़ टारबॉल डाउनलोड करें और ऑफ़लाइन इंस्टॉल करें:
 
-## पहला रन
+```sh
+dsh plugin --profile web add ./dsh-locator.tgz
+```
 
-| प्लेटफ़ॉर्म | डिफ़ॉल्ट स्टेट डायरेक्टरी |
+DSH Web शुरू होने पर, खोज ओवरले खोलने के लिए `Ctrl+Shift+F` दबाएं, या किसी एजेंट से `locator_find` और `locator_read` के साथ फ़ाइलें और सत्र अंश खोजने को कहें। पूर्ण इंस्टॉलेशन विवरण के लिए [docs/install.md](docs/install.md) देखें।
+
+## मुख्य क्षमताएं
+
+| क्षमता | विवरण | प्रवेश बिंदु |
+|---|---|---|
+| फ़ाइलनाम और पथ खोज | मिलीसेकंड प्रतिक्रिया के साथ Everything-शैली क्वेरी सिंटैक्स (एक्सटेंशन, पथ, regex, आकार, mtime) | `locator_find` (`mode: 'name'` / `'auto'`) या वेब ओवरले डिफ़ॉल्ट मोड |
+| फ़ाइल बॉडी पूर्ण-टेक्स्ट खोज | कोड, Markdown, PDF, DOCX और टेक्स्ट दस्तावेज़ों के लिए स्थानीय FTS सूचकांक (लेज़ी इंडेक्सिंग डिफ़ॉल्ट रूप से चालू) | `locator_find` (`mode: 'body'` / `'auto'`) या वेब पैनल **Content** स्कोप |
+| DSH सत्र खोज | `sessionId` / `messageId` / `eventRef` एंकर के साथ पिछली DSH बातचीत खोजें | वही `locator_find` और `locator_read` टूल |
+| सटीक पठन और उद्धरण | लक्षित पंक्ति श्रेणियाँ पढ़ें और प्रामाणिक फ़ाइल/सत्र संदर्भ उत्पन्न करें | `locator_read`, `locator_resolve`, `locator_cite` |
+| वेब ओवरले और इन-सेशन खोज | वैश्विक `Ctrl+Shift+F` खोज पैनल और `Ctrl+F` इन-सेशन खोज बार | DSH Web `shell.overlay` स्लॉट |
+| स्टैंडअलोन CLI और MCP सर्वर | टर्मिनल स्क्रिप्ट या बाहरी MCP क्लाइंट से उसी स्थानीय सूचकांक का पुनः उपयोग करें | `dsh-locator`, `dsh-locator-mcp` |
+
+## यह कैसे काम करता है
+
+`dsh-locator` एक TypeScript/Node प्लगइन होस्ट को `x64` और `arm64` दोनों पर `linux`, `win32`, और `darwin` के लिए संकलित बंडल किए गए Go डेमन (`indexd`) के साथ जोड़ता है। स्टार्टअप पर, प्लगइन होस्ट `indexd` बाइनरी लॉन्च करता है, कॉन्फ़िगर किए गए `roots` के अंतर्गत एक स्थायी फ़ाइलनाम सूचकांक और लेज़ी पूर्ण-टेक्स्ट सूचकांक बनाता है, और उन्हें मूल OS फ़ाइल वॉचर (Linux पर `inotify`, macOS पर `FSEvents`, Windows पर निर्देशिका वॉचर और वैकल्पिक `USN`) के माध्यम से अद्यतित रखता है।
+
+![dsh-locator architecture](docs/assets/architecture.svg)
+
+सभी एजेंट टूल और समान-मूल HTTP रूट एकीकृत `apiVersion 2026-11` लिफ़ाफ़े का उपयोग करते हैं। डिफ़ॉल्ट रूप से, केवल एक कॉम्पैक्ट केवल-पठन सतह पंजीकृत होती है ताकि रेज़िडेंट प्रॉम्प्ट बजट 4,408 B (CI गेट `<= 4,500 B`) पर बना रहे। बेंचमार्क और संसाधन प्रोफ़ाइल के लिए [docs/performance.md](docs/performance.md) देखें।
+
+## कमांड, टूल और UI
+
+### एजेंट टूल सतह (डिफ़ॉल्ट रूप से 5 पठन टूल)
+
+| टूल | लोडिंग मोड | उद्देश्य |
+|---|---|---|
+| `locator_find` | रेज़िडेंट | एकीकृत फ़ाइलनाम, फ़ाइल बॉडी और DSH सत्र खोज (`mode: 'auto' \| 'name' \| 'body'`) |
+| `locator_read` | रेज़िडेंट | पंक्ति श्रेणी या एंकर द्वारा फ़ाइल स्लाइस या मेल खाने वाले सत्र अंश पढ़ें |
+| `locator_status` | रेज़िडेंट | सूचकांक स्वास्थ्य, सक्रिय रूट, दस्तावेज़ गणना और निदान की रिपोर्ट करें |
+| `locator_resolve` | `deferLoading` | अस्पष्ट पथों या संदर्भों को प्रामाणिक पथों और मेटाडेटा में हल करें |
+| `locator_cite` | `deferLoading` | सत्यापित फ़ाइल या सत्र हिट के लिए संरचित उद्धरण हैंडल उत्सर्जित करें |
+
+जब तक `enableAdminTools: true` सेट न हो, एडमिन टूल (`locator_admin`, `capability_search`, `capability_preflight`) डिफ़ॉल्ट रूप से अपंजीकृत रहते हैं। जब तक `legacyTools: true` सेट न हो, पुराने टूल नाम (`locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map`, आदि) अपंजीकृत रहते हैं। पूर्ण स्कीमा [docs/agent.md](docs/agent.md) में प्रलेखित हैं।
+
+### वेब UI और समान-मूल HTTP रूट
+
+- **शॉर्टकट**: `Ctrl+Shift+F` वैश्विक खोज ओवरले (`shell.overlay`) खोलता है; `Ctrl+F` इन-सेशन खोज बार खोलता है।
+- **HTTP रूट**: `POST /dsh-locator/v1/find`, `POST /dsh-locator/v1/read`, और `POST /dsh-locator/v1/status` (केवल फ़ाइलें; पुराने `/content*` रूट `0.25.0` में हटाए जाने के लिए अप्रचलित हैं)।
+
+### CLI और MCP बाइनरी
+
+- `dsh-locator`: कमांड-लाइन खोज और स्थिति उपयोगिता।
+- `dsh-locator-mcp`: MCP `2025-11-25` (`--api=2026-11`) बोलने वाला स्थानीय MCP सर्वर; `examples/mcp/claude.json` और [docs/cli-mcp.md](docs/cli-mcp.md) देखें।
+
+## कॉन्फ़िगरेशन
+
+DSH `cordis.patch.yml` या प्लगइन सेटिंग्स UI में सामान्य विकल्प कॉन्फ़िगर करें ([docs/config.md](docs/config.md) में पूर्ण संदर्भ):
+
+| कुंजी | डिफ़ॉल्ट | विवरण |
+|---|---|---|
+| `roots` | उपयोगकर्ता होम निर्देशिका (`$HOME`) | इंडेक्स करने के लिए रूट निर्देशिकाएं |
+| `contentIndex` | `true` | स्थानीय पूर्ण-टेक्स्ट बॉडी इंडेक्सिंग सक्षम करें |
+| `contentLazy` | `true` | प्रारंभिक स्टार्टअप को तेज़ रखने के लिए बॉडी इंडेक्स को लेज़ी रूप से बनाएं |
+| `contentMaxTotalBytes` | `1600000000` | बॉडी इंडेक्स के लिए कुल बाइट सीमा (~1.6 GB) |
+| `contentMaxFiles` | `200000` | बॉडी इंडेक्स में फ़ाइलों की अधिकतम संख्या |
+| `contentMaxSessions` | `1000` | इंडेक्स किए गए DSH सत्रों की अधिकतम संख्या |
+| `notIndexed` / `notSearchable` / `notReadable` | `[]` | त्रि-स्तरीय बहिष्करण नियम; `notReadable` `scope-denied` लौटाते हुए सख्त पठन बाड़ लागू करता है |
+| `stateDir` | प्लेटफ़ॉर्म कैश निर्देशिका | सूचकांक और स्थिति संग्रहण (Windows पर `%LOCALAPPDATA%\dsh-locator`, macOS पर `~/Library/Application Support/dsh-locator`, Linux पर `~/.cache/dsh-locator`) |
+| `resourcePreset` | `'balanced'` | संसाधन उपयोग प्रीसेट |
+| `windowsUsn` | `false` | Windows पर NTFS USN जर्नल त्वरण सक्षम करें |
+| `enableAdminTools` | `false` | एजेंटों के लिए एडमिन और प्रीफ़्लाइट टूल उजागर करें |
+| `legacyTools` | `false` | पुराने संगतता टूल नाम पंजीकृत करें |
+
+## सुरक्षा सीमाएं, अनुमतियां और ज्ञात सीमाएं
+
+- **स्थानीय ऑफ़लाइन सूचकांक**: शून्य टेलीमेट्री और शून्य फ़ाइल अपलोड; POSIX सिस्टम पर `stateDir` और स्टेट फ़ाइलें डिफ़ॉल्ट रूप से `0700` / `0600` अनुमतियों पर होती हैं।
+- **पथ और सिमलिंक सुदृढ़ीकरण**: ओपन और रिवील ऑपरेशन `realpath`, `O_NOFOLLOW`, और इनोड/डिवाइस पहचान सत्यापित करते हैं, जबकि `notReadable` पठन पथों पर सख्त `scope-denied` बाड़ लागू करता है। OS ओपनर को पथ सौंपने में एक संकीर्ण TOCTOU विंडो बनी रहती है।
+- **वैकल्पिक URL ताज़गी जांच**: यदि `urlFreshness: true` को मैन्युअल रूप से सक्षम किया जाता है, तो अंतर्निहित SSRF गार्ड निजी, लूपबैक, लिंक-लोकल और मल्टीकास्ट पतों को अवरुद्ध करते हैं, हालांकि सैद्धांतिक DNS रीबाइंडिंग विंडो बनी रहती है; संवेदनशील परिवेश में इसे अक्षम रखें।
+- **ज्ञात सीमाएं**: जब तक `ocrCommand` कॉन्फ़िगर न हो, छवियों का OCR नहीं होता; `/mnt/c` के अंतर्गत WSL माउंट Windows-साइड फ़ाइल सूचनाएं छोड़ सकते हैं; Linux वॉचर `inotify` डिस्क्रिप्टर सीमाओं से बंधे हैं; `CGO_ENABLED=0` के साथ macOS डेवलपमेंट बिल्ड `kqueue` (4,096-निर्देशिका सीमा; रिलीज़ बिल्ड macOS पर cgo `FSEvents` संकलित करते हैं) पर वापस जाते हैं।
+
+## संगतता
+
+| आवश्यकता | समर्थित सीमा |
 |---|---|
-| Windows | `%LOCALAPPDATA%` के अंदर `dsh-locator` फ़ोल्डर |
-| macOS | `~/Library/Application Support/dsh-locator` |
-| Linux | `$XDG_CACHE_HOME/dsh-locator` या `~/.cache/dsh-locator` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| Node.js | `>=24.9.0 <25` |
+| प्लेटफ़ॉर्म और आर्किटेक्चर | Windows / macOS / Linux (`x64` और `arm64`, बंडल की गई `indexd` बाइनरी) |
+| पैकेज प्रबंधक (स्रोत से) | `pnpm@12.16.1` |
 
-पहले स्कैन के दौरान भी खोज उत्तर देती है (आंशिक परिणाम `indexing: true` के साथ)। सामग्री इंडेक्स आलसी है: पहली सामग्री खोज निर्माण शुरू करती है, जो बड़े होम डायरेक्टरी पर लगभग **4–5 मिनट** लेता है और **कई GB** जगह ले सकता है (बॉडी बजट का लगभग 3×)।
+अपग्रेड और माइग्रेशन नोट्स [docs/upgrade.md](docs/upgrade.md) में प्रलेखित हैं।
 
-## प्रदर्शन और संसाधन
+## एक्सटेंशन और उन्नत उपयोग
 
-नवीनतम माप (0.21.1/0.22.x, 2026-11-21/22; 0.23.2 क्वेरी पथ नहीं बदलता): 0.48M प्रविष्टियों के लिए **35 MB** नाम स्नैपशॉट; सामान्य नाम क्वेरी **10.7 ms / 6.0 ms**; सामग्री कवरेज **99.9%**; 1.74 GB बॉडी के लिए **5.45 GB** `content.db`। निवासी घोषणाएँ (`locator_find`/`locator_read`/`locator_status`): **4,408 B** (CI सीमा ≤4,500 B, जो केवल इन तीन को कवर करती है; 0.23.0 मापन; 0.22: 4,136 B); `locator_resolve` और `locator_cite` डिफ़ॉल्ट रूप से विलंबित लोडिंग के साथ पंजीकृत हैं और उस बजट से बाहर हैं; `legacyTools: false` के साथ कुल लगभग **21 KB** (0.22: 54,764 B)।
+- **बाहरी MCP एकीकरण**: `dsh-locator-mcp --api=2026-11` के माध्यम से बाहरी MCP क्लाइंट को अपना स्थानीय डिस्क सूचकांक उजागर करें; [docs/cli-mcp.md](docs/cli-mcp.md) देखें।
+- **निदान और मूल्यांकन**: परिवेश निदान के लिए `pnpm run doctor` या पुनर्प्राप्ति गुणवत्ता बेंचमार्क के लिए `pnpm run eval:ai` चलाएं।
+- **संसाधन ट्यूनिंग**: बहुत बड़े मोनोरेपो या कम-RAM मशीनों के लिए `resourcePreset`, `contentMaxTotalBytes`, और `notIndexed` समायोजित करें; [docs/performance.md](docs/performance.md) देखें।
 
-तालिकाएँ, विधि और पुनरुत्पादन कमांड: [docs/performance.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/performance.md)।
+## सामान्य प्रश्न
 
-## आवश्यक कॉन्फ़िगरेशन
+**क्या मुझे Everything या `es.exe` इंस्टॉल करने की आवश्यकता है?**
+नहीं। `dsh-locator` अपना स्वयं का क्रॉस-प्लेटफ़ॉर्म Go इंजन (`indexd`) बंडल करता है और Windows, macOS, तथा Linux पर तुरंत काम करता है।
 
-```yaml
-- id: dsh-locator
-  name: dsh-locator
-  config:
-    roots: ['/home/me/Documents', '/home/me/notes']
-    contentMaxTotalBytes: 2000000000
-    legacyTools: false
-    enableAdminTools: false
+**एजेंटों को डिफ़ॉल्ट रूप से केवल 5 टूल क्यों दिखते हैं, और `locator_search` कहाँ है?**
+रेज़िडेंट प्रॉम्प्ट बजट को कॉम्पैक्ट रखने और प्रतिक्रिया लिफ़ाफ़े को एकीकृत करने के लिए, डिफ़ॉल्ट रूप से केवल 3 रेज़िडेंट पठन टूल और 2 डेफ़र्ड पठन टूल पंजीकृत होते हैं। यदि कोई मौजूदा वर्कफ़्लो अभी भी पुराने टूल नामों पर निर्भर करता है, तो `legacyTools: true` सेट करें।
+
+**मैं रुकी हुई इंडेक्सिंग या वॉचर सीमाओं का निदान कैसे करूँ?**
+`locator_status` का निरीक्षण करें या `pnpm run doctor` चलाएं, फिर Linux `inotify` सीमाओं या WSL क्रॉस-फ़ाइलसिस्टम वॉचर जैसे प्लेटफ़ॉर्म-विशिष्ट मार्गदर्शन के लिए [docs/troubleshooting.md](docs/troubleshooting.md) देखें।
+
+## इकोसिस्टम और अंतरसंचालनीयता
+
+`dsh-locator` [PerryLink DSH प्लगइन परिवार](https://github.com/PerryLink) का हिस्सा है और [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) में सूचीबद्ध है। यह दस्तावेज़ अंतर्ग्रहण, उद्धरण सत्यापन और PKM प्लगइन के साथ स्वाभाविक रूप से जुड़ता है—डाउनस्ट्रीम विश्लेषण से पहले तेज़ स्थानीय खोज और अंश निष्कर्षण संभालते हुए।
+
+## विकास और लाइसेंस
+
+```sh
+pnpm install
+pnpm run check
 ```
 
-`roots`, `contentIndex`, `contentMaxTotalBytes`, `contentMaxFiles`, `notIndexed`/`notSearchable`/`notReadable`, `legacyTools`, `enableAdminTools` और `stateDir` सबसे अधिक उपयोग होने वाली कुंजियाँ हैं; सभी [docs/config.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/config.md) में।
+`pnpm run check` TypeScript टाइपचेकिंग, Vitest परीक्षण, एजेंट स्कीमा सत्यापन, `pack-check`, `verify` (इंजन बाइनरी और गोपनीयता पथ जांच), और एक स्वच्छ `lib` बिल्ड जांच चलाता है।
 
-## पैनल और समस्या निवारण
+[Apache-2.0](LICENSE) के तहत लाइसेंस प्राप्त।
 
-`Ctrl+Shift+F` पैनल खोलता है (same-origin रूट: `search`, `content`, `content/rebuild`, `combined`, `status`, `reveal`, `open`, `capabilities`, और नए `/v1/find|read|status`)। `Ctrl+F` बातचीत के भीतर खोज बार खोलता है।
-
-सामान्य समस्याएँ (प्रोफ़ाइल रीसेट, Windows अपग्रेड में exe लॉक, `minimumReleaseAge` के कारण पुराना `@latest`, अनइंस्टॉल के बाद स्टेट डायरेक्टरी शेष, पहला निर्माण धीमा) चरण-दर-चरण [docs/troubleshooting.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md) और [docs/upgrade.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md) में हैं। केवल-पढ़ने वाले निदान के लिए प्लगइन डायरेक्टरी से `node scripts/doctor.mjs --print-restore` चलाएँ: यह रिकवरी कमांड छापता है और प्रोफ़ाइल कभी नहीं बदलता; अंतिम सफल बूट `stateDir/last-good-profile.json` (दो रोटेशन सहित) में दर्ज होते हैं।
-
-## सीमाएँ
-
-- **reveal/open प्राधिकरण और उसकी शेष खिड़की।** प्राधिकरण `realpath` से रूट और लक्ष्य हल करता है; open पथ अतिरिक्त रूप से `O_NOFOLLOW` तथा inode/device सत्यापन का उपयोग करता है, और reveal spawn से पहले फिर से canonicalize करता है। प्लेटफ़ॉर्म फ़ाइल मैनेजर/डिफ़ॉल्ट opener अंतिम पथ स्वयं हल करता है, इसलिए adversarial समवर्ती प्रतिस्थापन में एक छोटी शेष खिड़की रहती है।
-- **URL ताज़गी जाँचें (केवल `urlFreshness: true` होने पर) SSRF-सुरक्षित हैं।** लक्ष्य और हर redirect hop को केवल सार्वजनिक पते पर हल होना चाहिए; loopback/private/link-local/multicast/आरक्षित पते डिफ़ॉल्ट रूप से अस्वीकार होते हैं (`url-blocked-address`)। हमारी DNS जाँच और fetch resolution के बीच DNS rebinding की सैद्धांतिक खिड़की बनी रहती है; उच्च-संवेदनशील वातावरण में विकल्प बंद रखें।
-- सामग्री खोज में टेक्स्ट फ़ाइलें, निकाले गए दस्तावेज़ (PDF/Word/Excel/PowerPoint/EPUB, डिफ़ॉल्ट रूप से सक्रिय) और DSH सत्र लॉग शामिल हैं। **छवियों से टेक्स्ट नहीं निकाला जाता** जब तक स्पष्ट OCR कमांड (`ocrCommand`) कॉन्फ़िगर न हो, और बिना टेक्स्ट-लेयर वाले PDF केवल उसी hook का उपयोग करते हैं।
-- सामग्री बजट फ़ाइल की नवीनता से खर्च होता है, महत्व से नहीं; सीमा से आगे की फ़ाइलें खोजने योग्य नहीं होतीं (`truncated` true है)।
-- इंडेक्स कॉन्फ़िगर किए गए रूट कवर करता है; यह फ़ाइलसिस्टम ड्राइवर नहीं है।
-- Linux inotify प्रति निर्देशिका एक descriptor देखता है; सैकड़ों हज़ार निर्देशिकाओं वाला होम निर्देशिका कर्नेल सीमा पार कर सकता है। प्लगइन चेतावनी देता है और snapshot उपयोग योग्य रहता है।
-- WSL द्वारा `/mnt/c` में लिखी फ़ाइलों पर Windows सूचनाएँ नहीं मिल सकतीं; उन रूट को स्पष्ट रूप से rebuild करें या धीमे unwatched-root refresh पर निर्भर रहें।
-- नेटवर्क शेयर केवल तब स्कैन होते हैं जब सामान्य निर्देशिका की तरह पहुँच योग्य हों; SMB-विशिष्ट परिवर्तन फ़ीड नहीं है।
-- सत्र सामग्री स्थानीय लॉग से आती है; जो संदेश अभी डिस्क पर नहीं लिखे गए वे खोजने योग्य नहीं हैं।
-- एक ही `stateDir` साझा करने वाले दो DSH प्रक्रियाएँ engine lock से खराब होने से बचती हैं, पर अलग state निर्देशिकाएँ उपयोग करनी चाहिए।
-- macOS भेजे गए बाइनरी में FSEvents इस्तेमाल करता है; `CGO_ENABLED=0` से बनी build kqueue पर चली जाती है, जो 4,096 निर्देशिकाओं तक सीमित है।
-- पूरे corpus पर content regex जानबूझकर **नहीं** चलाई जाती (in-conversation find bar regex समर्थन करती है); regex मोड में panel content group को रोक देता है।
-
-## सुरक्षा और गोपनीयता
-
-- इंडेक्स स्थानीय है: नेटवर्क नहीं, टेलीमेट्री नहीं, अपलोड नहीं; इंडेक्स की गई फ़ाइलें कभी नहीं बदलता।
-- POSIX पर स्टेट डायरेक्टरी `0700` और फ़ाइलें `0600` बनती हैं (Windows पर प्रोफ़ाइल ACL लागू)।
-- `notReadable` कठोर पढ़ने की बाड़ है: `locator_read`/`locator_resolve`/`locator_cite` बाइट्स लौटाए बिना `scope-denied` उत्तर देते हैं।
-- CLI और MCP डिज़ाइन से केवल-पढ़ने वाले हैं; MCP कभी `locator_admin` उजागर नहीं करता।
-
-## संस्करण और संगतता
-
-- Node `^22.19.0 || >=24.9.0`; DSH `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0` (`package.json` में `engines` देखें)।
-- चेंजलॉग: [CHANGELOG.md](CHANGELOG.md); अपग्रेड नोट्स मुख्य README में अंग्रेज़ी और चीनी में रखे जाते हैं।
-
-## लाइसेंस
-
-Apache-2.0।
+<!-- automd:footer -->
+Maintained independently by [PerryLink](https://github.com/PerryLink) under the Apache-2.0 license. Not an official DeepSeek product and carries no official endorsement or certification.
+<!-- automd:footer -->

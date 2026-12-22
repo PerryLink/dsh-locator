@@ -1,158 +1,155 @@
-<div align="center">
+# dsh-locator
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-locator/main/docs/assets/dsh-locator-hero-en-light.svg" width="100%" alt="dsh-locator 0.24.8: busque por nome quando lembra do nome e por conteúdo quando lembra da frase; cinco ferramentas de leitura por padrão (locator_find, locator_read e locator_status residentes; locator_resolve e locator_cite com carregamento adiado) e ferramentas administrativas apenas com enableAdminTools: true">
-</picture>
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-# 🔎 dsh-locator
+[简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [हिन्दी](README.hi.md)
 
-Versão atual: `0.24.8`.
+<!-- automd:compat -->
+DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Cross-platform local disk index (Windows / macOS / Linux)
+<!-- automd:compat -->
 
-**Busque por nome quando lembra do nome e por conteúdo quando lembra da frase; depois abra o arquivo ou volte para a conversa.**
+<!-- automd:npm-downloads -->
+> Downloads acumulados no npm: **17,856** (2026-11-09 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-11-09:2026-12-21/dsh-locator); contagem bruta do npm incl. CI/espelhos/bots)
+<!-- /automd:npm-downloads -->
 
-Busca de arquivos em todo o disco para o [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) com **índice próprio**: sem instalar o Everything, sem `es.exe`, com as mesmas ferramentas e o mesmo painel no Windows, macOS e Linux.
+## Visão geral
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (perfil Web ao vivo em Linux/WSL; checkout do DSH HEAD `9e7a0955`, rc.4 + commits do master; 2026-12-19).
+`dsh-locator` oferece busca de arquivos e sessões em todo o disco em milissegundos para o [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) usando seu próprio mecanismo de indexação Go embarcado (`indexd`). Não exige Everything nem `es.exe`, entregando um índice unificado de nomes de arquivo, busca de texto completo no conteúdo, busca de sessões DSH, superfície de ferramentas para Agentes e painel web sobreposto (`Ctrl+Shift+F`) no Windows, macOS e Linux.
 
-[![npm version](https://img.shields.io/npm/v/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
-[![npm downloads](https://img.shields.io/npm/dm/dsh-locator)](https://www.npmjs.com/package/dsh-locator)
-[![CI](https://github.com/PerryLink/dsh-locator/actions/workflows/ci.yml/badge.svg)](https://github.com/PerryLink/dsh-locator/actions/workflows/ci.yml)
-[![version](https://img.shields.io/github/v/tag/PerryLink/dsh-locator?label=version)](https://github.com/PerryLink/dsh-locator/releases)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-brightgreen.svg)](#versão-e-compatibilidade)
+- **Lembre o nome do arquivo, não a pasta**: consulte um índice local persistente de nomes e caminhos em vez de percorrer repetidamente workspaces com `glob` ou `grep`.
+- **Lembre uma frase, não o arquivo ou a conversa**: a busca de texto completo no corpo dos arquivos e a pesquisa nos registros de sessões DSH compartilham as mesmas ferramentas e o mesmo envelope de resposta para abrir o arquivo ou voltar direto à conversa.
+- **Autossuficiente e offline**: inclui binários pré-compilados do `indexd` para seis alvos SO/arquitetura e analisadores locais de documentos sem dependência de serviços externos.
 
-[简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+![dsh-locator search flow](docs/assets/dsh-locator-flow-v5-light.svg)
 
-```sh
-# npm (0.23.x–0.24.6 nunca foram publicadas no npm; 0.24.8 é a primeira versão no npm depois da 0.22.3)
-dsh plugin --profile web add dsh-locator@0.24.8
+## Início rápido
 
-# ou o tarball do GitHub Release (os ativos da v0.24.6 estão substituídos)
-curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.8/dsh-locator-0.24.7.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
-```
-
-</div>
-
-> Repositório oficial: [GitHub `PerryLink/dsh-locator`](https://github.com/PerryLink/dsh-locator); Gitee e GitCode são espelhos sincronizados e o GitHub é a fonte da verdade. Parte da [família de plugins DSH](https://github.com/PerryLink) (Apache-2.0) e listado no [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin).
-
-Esta página é um resumo; a documentação completa está em inglês em `docs/` (instalação, configuração, contrato de agentes, CLI/MCP, desempenho e solução de problemas).
-
-## De relance
-
-| Capacidade | Como usar |
-|---|---|
-| Nome / caminho do arquivo | `locator_find` (`mode: 'name'` ou `'auto'`), ou o modo padrão do painel |
-| Conteúdo dos arquivos | `locator_find` (`mode: 'body'`/`'auto'`), ou o escopo **Conteúdo** do painel |
-| Mensagens de sessão DSH | As mesmas ferramentas; os resultados têm `sessionId`/`messageId`/`eventRef` e o painel volta à conversa |
-| Símbolos de código | `locator_find` (`mode: 'symbol'`/`'auto'`); com `legacyTools: true`, também `locator_outline`/`locator_repo_map` |
-| Acesso programático | HTTP somente leitura `/dsh-locator/v1/*`, CLI `dsh-locator` e `dsh-locator-mcp` |
-
-O índice é local: sem chamadas de rede, sem telemetria, sem uploads; o plugin nunca modifica, move ou apaga arquivos indexados.
-
-<a id="superfície-de-agentes"></a>
-<a id="a-superfície-de-agentes-31-0232"></a>
-
-## Superfície de agentes: 5 ferramentas de leitura por padrão
-
-Por padrão são registradas cinco ferramentas de leitura: `locator_find`, `locator_read` e `locator_status` são declarações residentes; `locator_resolve` e `locator_cite` são registradas por padrão com carregamento adiado (`deferLoading`). `locator_admin` e `capability_*` só são registrados se o perfil ativar `enableAdminTools: true` (`locator_admin` permanece adiada).
-
-| Ferramenta | Padrão | Residente / adiada | Função |
-|---|---|---|---|
-| `locator_find` | sim | residente | Entrada única de busca: `mode auto\|name\|body\|symbol`, `kinds[]`, `where{}`, `scope`, `cursor`, `detail`, `count`, `includeArchived`; `auto` funde nome/corpo/símbolos e deduplica |
-| `locator_read` | sim | residente | Lê `ref` / `refs[]` / `path` como `meta`, `excerpt` ou `quote` |
-| `locator_status` | sim | residente | Estado de índice/conteúdo; `brief` por padrão, com o aviso do motor |
-| `locator_resolve` | sim | adiada (`deferLoading`) | Resolve uma referência de símbolo ou arquivo e retorna metadados, atualidade, permissões e status |
-| `locator_cite` | sim | adiada (`deferLoading`) | Produz um envelope de citação para uma ou várias referências |
-| `locator_admin` | não (`enableAdminTools: true`) | adiada (`deferLoading`) | `rebuild`, `reindex`, `export` |
-| `capability_search` / `capability_preflight` | não (`enableAdminTools: true`) | — (registradas com a opção admin) | Adaptadores de descoberta de ferramentas e habilidades; não indexam arquivos |
-
-- Um único envelope (`apiVersion 2026-11`) com 12 códigos de erro fechados, cursores opacos e orçamento por chamada.
-- As ferramentas antigas de leitura (`locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map`) **não são mais registradas** por padrão; voltam com `legacyTools: true` no perfil. `locator_resolve` e `locator_cite` não são antigas: são registradas por padrão, com carregamento adiado.
-- As ferramentas administrativas (`locator_admin`, `capability_*` e as antigas `locator_rebuild`/`locator_reindex`/`locator_export`/`locator_explore`, que ainda exigem `legacyTools: true`) não são registradas por padrão; ative-as com `enableAdminTools: true` (`locator_admin` permanece adiada).
-- Contrato completo: [docs/agent.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/agent.md).
-
-## Instalação rápida
+Instale via CLI do DSH no seu perfil Web:
 
 ```sh
-# npm (0.23.x–0.24.6 nunca foram publicadas no npm; 0.24.8 é a primeira versão no npm depois da 0.22.3)
-dsh plugin --profile web add dsh-locator@0.24.8
-
-# ou o tarball do GitHub Release (os ativos da v0.24.6 estão substituídos)
-curl -L -o dsh-locator-0.24.7.tgz https://github.com/PerryLink/dsh-locator/releases/download/v0.24.8/dsh-locator-0.24.7.tgz
-dsh plugin --profile web add ./dsh-locator-0.24.7.tgz
+dsh plugin --profile web add dsh-locator
 ```
 
-- Fixe a versão exata no dia do lançamento: `@latest` pode resolver para a versão anterior com `minimumReleaseAge` ou um espelho npm atrasado; use `dsh-locator@0.24.8` no npm, ou o tarball `v0.24.8` acima quando estiver offline ou com um espelho atrasado.
-- `0.23.x`–`0.24.6` nunca foram publicadas no npm; **`0.24.8` é a primeira versão no npm depois da `0.22.3`**. Os ativos do GitHub Release `v0.24.6`, publicado fora do fluxo de trabalho de release (seus motores de macOS eram fallbacks kqueue com `CGO_ENABLED=0`, não release-grade), são substituídos pelos ativos da `v0.24.8` construídos a partir da tag pelo fluxo de trabalho de release; o release `v0.24.6` é mantido e marcado como superseded.
-- Outras formas (GitHub main, tarball do GitHub Release com `sha256sums.txt`, a partir do código-fonte) e a checklist de verificação estão em [docs/install.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/install.md).
-- Depois de instalar em um perfil Web em execução, recarregue a página (`F5`). Perfis headless/TUI só recebem as ferramentas.
-- Desinstalar não apaga o diretório de estado (é um cache): [docs/troubleshooting.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md#uninstall-residue).
+Ou baixe um tarball de lançamento em [GitHub Releases](https://github.com/PerryLink/dsh-locator/releases) e instale offline:
 
-## Primeira execução
+```sh
+dsh plugin --profile web add ./dsh-locator.tgz
+```
 
-| Plataforma | Diretório de estado padrão |
+Assim que o DSH Web iniciar, pressione `Ctrl+Shift+F` para abrir a sobreposição de busca ou peça a um Agente para localizar arquivos e trechos de sessão com `locator_find` e `locator_read`. Veja [docs/install.md](docs/install.md) para detalhes completos de instalação.
+
+## Recursos principais
+
+| Recurso | Descrição | Ponto de entrada |
+|---|---|---|
+| Busca de nome e caminho | Sintaxe de consulta estilo Everything (extensões, caminhos, regex, tamanho, mtime) com resposta em milissegundos | `locator_find` (`mode: 'name'` / `'auto'`) ou modo padrão do painel web |
+| Busca de texto completo no conteúdo | Índice FTS local para código, Markdown, PDF, DOCX e documentos de texto (indexação preguiçosa ativada por padrão) | `locator_find` (`mode: 'body'` / `'auto'`) ou escopo **Content** do painel web |
+| Busca de sessões DSH | Pesquise conversas anteriores do DSH com âncoras `sessionId` / `messageId` / `eventRef` | Mesmas ferramentas `locator_find` e `locator_read` |
+| Leitura de precisão e citações | Leia intervalos de linhas específicos e gere referências canônicas de arquivo/sessão | `locator_read`, `locator_resolve`, `locator_cite` |
+| Sobreposição web e busca na sessão | Painel global de busca `Ctrl+Shift+F` e barra de busca na sessão `Ctrl+F` | Slot `shell.overlay` do DSH Web |
+| CLI independente e servidor MCP | Reutilize o mesmo índice local em scripts de terminal ou clientes MCP externos | `dsh-locator`, `dsh-locator-mcp` |
+
+## Como funciona
+
+`dsh-locator` combina um host de plugin TypeScript/Node com um daemon Go embarcado (`indexd`) compilado para `linux`, `win32` e `darwin` em `x64` e `arm64`. Na inicialização, o plugin inicia o binário `indexd` do host, constrói um índice persistente de nomes de arquivo e um índice preguiçoso de texto completo sob os diretórios configurados (`roots`), mantendo-os atualizados via observadores nativos do SO (`inotify` no Linux, `FSEvents` no macOS, observadores de diretórios e `USN` opcional no Windows).
+
+![dsh-locator architecture](docs/assets/architecture.svg)
+
+Todas as ferramentas de Agente e rotas HTTP de mesma origem falam o envelope unificado `apiVersion 2026-11`. Por padrão, apenas uma superfície compacta somente leitura é registrada para manter o orçamento de prompt residente em 4.408 B (portão de CI `<= 4,500 B`). Veja [docs/performance.md](docs/performance.md) para benchmarks e perfis de recursos.
+
+## Comandos, ferramentas e interface
+
+### Superfície de ferramentas de Agente (5 ferramentas de leitura por padrão)
+
+| Ferramenta | Modo de carregamento | Finalidade |
+|---|---|---|
+| `locator_find` | Residente | Busca unificada de nomes de arquivo, conteúdo de arquivo e sessões DSH (`mode: 'auto' \| 'name' \| 'body'`) |
+| `locator_read` | Residente | Lê trechos de arquivo ou excertos de sessão correspondentes por intervalo de linhas ou âncora |
+| `locator_status` | Residente | Relata saúde do índice, raízes ativas, contagens de documentos e diagnósticos |
+| `locator_resolve` | `deferLoading` | Resolve caminhos ou referências ambíguas em caminhos canônicos e metadados |
+| `locator_cite` | `deferLoading` | Emite identificadores estruturados de citação para correspondências verificadas de arquivo ou sessão |
+
+Ferramentas administrativas (`locator_admin`, `capability_search`, `capability_preflight`) não são registradas por padrão, a menos que `enableAdminTools: true` seja definido. Nomes de ferramentas legados (`locator_search`, `locator_outline`, `locator_symbol`, `locator_repo_map`, etc.) não são registrados, a menos que `legacyTools: true` seja definido. Os esquemas completos estão documentados em [docs/agent.md](docs/agent.md).
+
+### Web UI e rotas HTTP de mesma origem
+
+- **Atalhos**: `Ctrl+Shift+F` abre a sobreposição global de busca (`shell.overlay`); `Ctrl+F` abre a barra de busca na sessão.
+- **Rotas HTTP**: `POST /dsh-locator/v1/find`, `POST /dsh-locator/v1/read` e `POST /dsh-locator/v1/status` (somente arquivos; rotas legadas `/content*` estão obsoletas para remoção na versão `0.25.0`).
+
+### Binários CLI e MCP
+
+- `dsh-locator`: utilitário de linha de comando para busca e status.
+- `dsh-locator-mcp`: servidor MCP local compatível com MCP `2025-11-25` (`--api=2026-11`); veja `examples/mcp/claude.json` e [docs/cli-mcp.md](docs/cli-mcp.md).
+
+## Configuração
+
+Configure opções comuns em `cordis.patch.yml` do DSH ou na interface de configurações do plugin (referência completa em [docs/config.md](docs/config.md)):
+
+| Chave | Padrão | Descrição |
+|---|---|---|
+| `roots` | Diretório pessoal do usuário (`$HOME`) | Diretórios raiz a indexar |
+| `contentIndex` | `true` | Ativar indexação local de texto completo do conteúdo |
+| `contentLazy` | `true` | Construir índice de conteúdo sob demanda para manter inicialização rápida |
+| `contentMaxTotalBytes` | `1600000000` | Limite total de bytes para o índice de conteúdo (~1,6 GB) |
+| `contentMaxFiles` | `200000` | Número máximo de arquivos no índice de conteúdo |
+| `contentMaxSessions` | `1000` | Número máximo de sessões DSH indexadas |
+| `notIndexed` / `notSearchable` / `notReadable` | `[]` | Regras de exclusão em três camadas; `notReadable` impõe uma barreira rígida de leitura retornando `scope-denied` |
+| `stateDir` | Diretório de cache da plataforma | Armazenamento de índice e estado (`%LOCALAPPDATA%\dsh-locator` no Windows, `~/Library/Application Support/dsh-locator` no macOS, `~/.cache/dsh-locator` no Linux) |
+| `resourcePreset` | `'balanced'` | Predefinição de uso de recursos |
+| `windowsUsn` | `false` | Ativar aceleração por diário NTFS USN no Windows |
+| `enableAdminTools` | `false` | Expor ferramentas administrativas e de pré-verificação aos Agentes |
+| `legacyTools` | `false` | Registrar nomes de ferramentas de compatibilidade legados |
+
+## Limites de segurança, permissões e limitações conhecidas
+
+- **Índice local offline**: zero telemetria e zero uploads de arquivos; em sistemas POSIX, `stateDir` e os arquivos de estado usam permissões `0700` / `0600` por padrão.
+- **Proteção de caminhos e symlinks**: operações de abertura e exibição verificam `realpath`, `O_NOFOLLOW` e identidade de inode/dispositivo, enquanto `notReadable` impõe uma barreira rígida `scope-denied` em todos os caminhos de leitura. Repassar um caminho ao abridor do SO mantém uma estreita janela TOCTOU.
+- **Verificação opcional de atualidade de URL**: se `urlFreshness: true` for ativado manualmente, proteções SSRF integradas bloqueiam endereços privados, loopback, link-local e multicast, embora permaneça uma janela teórica de DNS rebinding; mantenha desativado em ambientes sensíveis.
+- **Limitações conhecidas**: imagens não passam por OCR salvo se `ocrCommand` for configurado; montagens WSL em `/mnt/c` podem perder notificações de arquivo do lado do Windows; observadores no Linux são limitados por descritores `inotify`; builds de desenvolvimento no macOS com `CGO_ENABLED=0` recorrem ao `kqueue` (limite de 4.096 diretórios; builds de release compilam `FSEvents` com cgo no macOS).
+
+## Compatibilidade
+
+| Requisito | Faixa suportada |
 |---|---|
-| Windows | `%LOCALAPPDATA%\dsh-locator` |
-| macOS | `~/Library/Application Support/dsh-locator` |
-| Linux | `$XDG_CACHE_HOME/dsh-locator` ou `~/.cache/dsh-locator` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| Node.js | `>=24.9.0 <25` |
+| Plataformas e arquiteturas | Windows / macOS / Linux (`x64` e `arm64`, binários `indexd` incluídos) |
+| Gerenciador de pacotes (código-fonte) | `pnpm@12.16.1` |
 
-A busca responde durante o primeiro escaneamento (resultados parciais com `indexing: true`). O índice de conteúdo é preguiçoso: a primeira busca de conteúdo inicia a construção, que em um diretório pessoal grande leva cerca de **4–5 minutos** e pode ocupar **vários GB** (~3× o orçamento de corpos).
+Notas de atualização e migração estão documentadas em [docs/upgrade.md](docs/upgrade.md).
 
-## Desempenho e recursos
+## Extensões e uso avançado
 
-Medição mais recente (0.21.1/0.22.x, 2026-11-21/22; 0.23.2 não altera os caminhos de consulta): snapshot de nomes de **35 MB** para 0,48 M de entradas; consultas de nome comuns **10,7 ms / 6,0 ms**; cobertura de conteúdo **99,9%**; `content.db` de **5,45 GB** para 1,74 GB de corpos. Declarações residentes (`locator_find`/`locator_read`/`locator_status`): **4.408 B** (limite de CI ≤4.500 B, que cobre apenas essas três; medição 0.23.0; 0.22: 4.136 B); `locator_resolve` e `locator_cite` são registradas por padrão com carregamento adiado e ficam fora desse orçamento; com `legacyTools: false` o total cai para cerca de **21 KB** (0.22: 54.764 B).
+- **Integração MCP externa**: exponha seu índice de disco local para clientes MCP externos via `dsh-locator-mcp --api=2026-11`; veja [docs/cli-mcp.md](docs/cli-mcp.md).
+- **Diagnósticos e avaliação**: execute `pnpm run doctor` para diagnóstico do ambiente ou `pnpm run eval:ai` para avaliar a qualidade de recuperação.
+- **Ajuste de recursos**: ajuste `resourcePreset`, `contentMaxTotalBytes` e `notIndexed` para monorepos muito grandes ou máquinas com pouca RAM; veja [docs/performance.md](docs/performance.md).
 
-Tabelas, método e comandos de reprodução: [docs/performance.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/performance.md).
+## Perguntas frequentes
 
-## Configuração essencial
+**Preciso instalar Everything ou `es.exe`?**
+Não. `dsh-locator` traz seu próprio mecanismo Go multiplataforma (`indexd`) e funciona pronto para uso no Windows, macOS e Linux.
 
-```yaml
-- id: dsh-locator
-  name: dsh-locator
-  config:
-    roots: ['/home/me/Documents', '/home/me/notes']
-    contentMaxTotalBytes: 2000000000
-    legacyTools: false
-    enableAdminTools: false
+**Por que os Agentes veem apenas 5 ferramentas por padrão e onde está `locator_search`?**
+Para manter o orçamento de prompt residente compacto e unificar o envelope de resposta, apenas 3 ferramentas de leitura residentes e 2 diferidas são registradas por padrão. Defina `legacyTools: true` se um fluxo existente ainda depender de nomes legados.
+
+**Como diagnostico indexação travada ou limites de observadores?**
+Inspecione `locator_status` ou execute `pnpm run doctor`, depois consulte [docs/troubleshooting.md](docs/troubleshooting.md) para orientações específicas de cada plataforma, como limites `inotify` no Linux ou observadores entre sistemas de arquivos no WSL.
+
+## Ecossistema e interoperabilidade
+
+`dsh-locator` faz parte da [família de plugins PerryLink DSH](https://github.com/PerryLink) e está listado em [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin). Combina naturalmente com plugins de ingestão documental, verificação de citações e PKM, cuidando da descoberta local rápida e extração de trechos antes da análise posterior.
+
+## Desenvolvimento e licença
+
+```sh
+pnpm install
+pnpm run check
 ```
 
-`roots`, `contentIndex`, `contentMaxTotalBytes`, `contentMaxFiles`, `notIndexed`/`notSearchable`/`notReadable`, `legacyTools`, `enableAdminTools` e `stateDir` são as chaves mais usadas; todas estão em [docs/config.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/config.md).
+`pnpm run check` executa checagem de tipos TypeScript, testes Vitest, verificação de esquemas de Agente, `pack-check`, `verify` (binários do motor e verificações de caminhos de privacidade) e validação limpa da compilação `lib`.
 
-## Painel e solução de problemas
+Licenciado sob [Apache-2.0](LICENSE).
 
-`Ctrl+Shift+F` abre o painel (rotas same-origin: `search`, `content`, `content/rebuild`, `combined`, `status`, `reveal`, `open`, `capabilities`, e as novas `/v1/find|read|status`). `Ctrl+F` abre a barra de busca dentro da conversa.
-
-Os problemas mais comuns (perfil redefinido, bloqueio do executável no Windows ao atualizar, `@latest` antigo por `minimumReleaseAge`, resíduo do diretório de estado, primeira construção lenta) estão passo a passo em [docs/troubleshooting.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/troubleshooting.md) e [docs/upgrade.md](https://github.com/PerryLink/dsh-locator/blob/main/docs/upgrade.md). Para um diagnóstico somente leitura execute `node scripts/doctor.mjs --print-restore` a partir do diretório do plugin: ele imprime comandos de recuperação e nunca altera o perfil; os últimos boots bem-sucedidos ficam em `stateDir/last-good-profile.json` (mais duas rotações).
-
-## Limitações
-
-- **Autorização de reveal/open e sua janela residual.** A autorização resolve raízes e alvo com `realpath`; o caminho de open usa ainda `O_NOFOLLOW` mais verificação de inode/dispositivo, e reveal volta a canonicalizar antes de lançar o processo. O gerenciador de arquivos/abridor padrão da plataforma continua resolvendo o caminho final por conta própria, deixando uma pequena janela residual sob substituição concorrente adversarial.
-- **As verificações de atualidade de URL (apenas com `urlFreshness: true`) têm proteção SSRF.** O alvo e cada redirecionamento devem resolver apenas para endereços públicos; loopback/private/link-local/multicast/reservados são recusados por padrão (`url-blocked-address`). Ainda há uma janela teórica de DNS rebinding entre a verificação DNS e a resolução do fetch; mantenha a opção desligada em ambientes de alta sensibilidade.
-- A busca de conteúdo cobre arquivos de texto, documentos extraídos (PDF/Word/Excel/PowerPoint/EPUB, ativados por padrão) e logs de sessão do DSH. **Imagens não são extraídas como texto** a menos que um comando OCR explícito seja configurado (`ocrCommand`), e PDFs sem camada de texto usam apenas esse hook.
-- O orçamento de conteúdo é consumido pela recência do arquivo, não pela importância; arquivos além do limite não são pesquisáveis (`truncated` é true).
-- O índice cobre as raízes configuradas; não é um driver de sistema de arquivos.
-- O Linux inotify observa um descritor por diretório; um diretório pessoal com centenas de milhares de diretórios pode exceder o limite do kernel. O plugin informa o aviso e o snapshot continua utilizável.
-- Gravações do WSL em `/mnt/c` podem não gerar notificações no Windows; reconstrua essas raízes explicitamente ou conte com a atualização mais lenta de raízes não observadas.
-- Compartilhamentos de rede só são varridos se acessíveis como diretórios comuns; não há feed de mudanças específico para SMB.
-- O conteúdo das sessões vem de logs locais; mensagens ainda não gravadas em disco não são pesquisáveis.
-- Dois processos DSH compartilhando um `stateDir` são protegidos contra corrupção por um lock do motor, mas devem usar diretórios de estado separados.
-- O macOS usa FSEvents nos binários publicados; uma build com `CGO_ENABLED=0` recorre ao kqueue, limitado a 4.096 diretórios.
-- Regex de conteúdo **não** é executada intencionalmente sobre todo o corpus (a barra de busca na conversa suporta regex); o painel pausa o grupo de conteúdo em modo regex.
-
-## Segurança e privacidade
-
-- Índice local: sem rede, sem telemetria, sem uploads; nunca modifica os arquivos indexados.
-- O diretório de estado é criado `0700` e os arquivos `0600` em POSIX (no Windows valem as ACLs do perfil).
-- `notReadable` é uma barreira de leitura rígida: `locator_read`/`locator_resolve`/`locator_cite` respondem `scope-denied` sem devolver bytes.
-- CLI e MCP são somente leitura por construção; `locator_admin` nunca é exposto via MCP.
-
-## Versão e compatibilidade
-
-- Node `^22.19.0 || >=24.9.0`; DSH `>=0.2.1-rc.2 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0` (veja `engines` em `package.json`).
-- Registro de alterações: [CHANGELOG.md](CHANGELOG.md); as notas de atualização são mantidas em inglês e chinês no README principal.
-
-## Licença
-
-Apache-2.0.
+<!-- automd:footer -->
+Maintained independently by [PerryLink](https://github.com/PerryLink) under the Apache-2.0 license. Not an official DeepSeek product and carries no official endorsement or certification.
+<!-- automd:footer -->
