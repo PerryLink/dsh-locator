@@ -50,7 +50,7 @@ if (typeof pkg.version !== 'string' || pkg.version === '') failures.push('missin
 if (pkg.dsh?.bundle?.patch !== './cordis.patch.yml') failures.push('package.json must declare dsh.bundle.patch')
 if (pkg.dsh?.client?.platform !== 'web') failures.push('package.json must declare dsh.client.platform = web')
 if (pkg.exports?.['./client'] === undefined) failures.push("package.json must export './client'")
-if (String(pkg.engines?.dsh ?? '') !== '>=0.3.0-rc.4 <0.4.0-0') failures.push('engines.dsh must be >=0.3.0-rc.4 <0.4.0-0')
+if (String(pkg.engines?.dsh ?? '') !== '>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0') failures.push('engines.dsh must be >=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0')
 for (const file of ['lib', 'bin', 'cordis.patch.yml']) {
   if (!(pkg.files ?? []).includes(file)) failures.push(`files[] must include ${file}`)
 }

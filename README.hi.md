@@ -5,7 +5,7 @@
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Cross-platform local disk index (Windows / macOS / Linux)
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Cross-platform local disk index (Windows / macOS / Linux)
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -111,7 +111,7 @@ DSH `cordis.patch.yml` या प्लगइन सेटिंग्स UI म
 
 | आवश्यकता | समर्थित सीमा |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | प्लेटफ़ॉर्म और आर्किटेक्चर | Windows / macOS / Linux (`x64` और `arm64`, बंडल की गई `indexd` बाइनरी) |
 | पैकेज प्रबंधक (स्रोत से) | `pnpm@12.16.1` |

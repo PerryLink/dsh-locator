@@ -37,7 +37,7 @@ Exercised in a live Web profile on Linux/WSL against DeepSeek Harness `dsh-v0.3.
 - the real `@file` completion API (`fileReferences.list`, via the DSH API, not a browser) is verified: `query=agent-status` returns 20 hits — 14 workspace-relative and 6 absolute paths outside the workspace (for example `/path/to/dsh-locator/{src,lib,test}/agent-status*`); the slash-containing negative control `query=src/agent-status` returns 0; after the third query the status reported `lastQueryAt=1797645600403` and `lastQueryMs=22`; the first cold bare query took 94.2 s (workspace-provider cold build while the content index was still building), and later queries took 19–25 ms;
 - the DSH-facing surfaces the plugin uses — `fileReferences`, `shortcuts`, `@deepseek-ai/dsh-tools`, `plugin-manager` and session v4 logs — were checked against the rc.4 / HEAD `9e7a0955` source.
 
-As the post-publish step of the 0.24.9 release round, the `dsh-locator-0.24.7.tgz` release tarball built and published by the `release` workflow will be installed in the same live profile and checked for `status.packageVersion = 0.24.9` (engine `0.24.9`). No browser `@file` popup E2E and no Windows/macOS live run are claimed.
+As the post-publish step of the 0.24.9 release round, the `dsh-locator-0.24.7.tgz` release tarball built and published by the `release` workflow will be installed in the same live profile and checked for `status.packageVersion = 0.24.9` (engine `0.24.10`). No browser `@file` popup E2E and no Windows/macOS live run are claimed.
 
 ### Historical runtime verification (2026-12-23)
 

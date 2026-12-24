@@ -5,7 +5,7 @@
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [हिन्दी](README.hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Cross-platform local disk index (Windows / macOS / Linux)
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Cross-platform local disk index (Windows / macOS / Linux)
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -111,7 +111,7 @@ Configure opções comuns em `cordis.patch.yml` do DSH ou na interface de config
 
 | Requisito | Faixa suportada |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Plataformas e arquiteturas | Windows / macOS / Linux (`x64` e `arm64`, binários `indexd` incluídos) |
 | Gerenciador de pacotes (código-fonte) | `pnpm@12.16.1` |
