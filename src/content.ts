@@ -1362,6 +1362,7 @@ export class ContentIndex {
     }
     this.db.exec('PRAGMA journal_mode = WAL')
     this.db.exec('PRAGMA synchronous = OFF')
+    try { this.db.exec('PRAGMA busy_timeout = 5000') } catch { /* older SQLite: keep the default */ }
     // 0.21.0: the content database is a multi-GB, write-heavy index (a 160k-file
     // build inserts >1 GB of FTS bodies). A 64 MiB page cache keeps the dirty
     // pages of one 4,000-operation batch resident so commits/merges do not keep
