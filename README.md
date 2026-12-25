@@ -5,7 +5,7 @@
 [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 跨平台全盘本地索引（Windows / macOS / Linux）
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · 跨平台全盘本地索引（Windows / macOS / Linux）
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -111,7 +111,7 @@ dsh plugin --profile web add ./dsh-locator.tgz
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 操作系统与架构 | Windows / macOS / Linux（`x64` 与 `arm64`，均内置对应 `indexd` 二进制） |
 | 包管理器（源码开发） | `pnpm@12.16.1` |
