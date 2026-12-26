@@ -36,7 +36,7 @@ dsh plugin --profile web add dsh-locator
 dsh plugin --profile web add ./dsh-locator.tgz
 ```
 
-启动 DSH Web 后，按 `Ctrl+Shift+F` 打开全盘搜索面板，或在对话中直接让 Agent 调用 `locator_find` / `locator_read` 定位文件与会话片段。完整安装与离线包说明见 [docs/install.md](docs/install.md)。
+启动 DSH Web 后，按 `Ctrl+Shift+F` 打开全盘搜索面板，或在对话中发一条只读验活指令（例如：“用 `locator_find` 找最近修改过的 `README.md` 文件”）。文件名索引启动即用，正文全文 FTS 索引默认按需懒建立；完整安装与离线包说明见 [docs/install.md](docs/install.md)。
 
 ## 核心能力
 
@@ -87,7 +87,7 @@ dsh plugin --profile web add ./dsh-locator.tgz
 
 | 配置项 | 默认值 | 说明 |
 |---|---|---|
-| `roots` | 当前用户主目录（`$HOME`） | 纳入索引的根目录列表 |
+| `roots` | 当前用户主目录（`$HOME`） | 纳入索引的根目录列表（建议显式限定为工作区目录，避免首次全盘扫描整个主目录） |
 | `contentIndex` | `true` | 是否开启文件正文全文索引 |
 | `contentLazy` | `true` | 是否按需懒加载正文索引以降低首次启动开销 |
 | `contentMaxTotalBytes` | `1600000000` | 正文索引总字节数上限（约 1.6 GB） |
@@ -111,7 +111,7 @@ dsh plugin --profile web add ./dsh-locator.tgz
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 操作系统与架构 | Windows / macOS / Linux（`x64` 与 `arm64`，均内置对应 `indexd` 二进制） |
 | 包管理器（源码开发） | `pnpm@12.16.1` |
