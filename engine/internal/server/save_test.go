@@ -301,6 +301,10 @@ func TestRefreshFallbackRebuildsIndex(t *testing.T) {
 		Version:         "test",
 	})
 	s.out = io.Discard
+	// Host load must not suppress the fallback rounds this test measures: the
+	// shared CI runner can sit above the pressure threshold for the whole
+	// 10-second window.
+	s.pressureProbe = func() pressureInput { return pressureInput{} }
 	s.ix = index.New()
 	s.meta = store.Meta{Roots: []string{root}}
 	ctx, cancel := context.WithCancel(context.Background())
