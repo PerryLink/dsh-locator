@@ -13,8 +13,23 @@ interface RegisteredTool {
   execute: (args: unknown, exec: unknown) => Promise<unknown>
 }
 
-const cleanups: Array<() => void> = []
+const cleanups: Array<() => void | Promise<void>> = []
 const stopEngines: Array<() => void> = []
+
+async function removeDir(dir: string): Promise<void> {
+  for (let attempt = 0; attempt < 15; attempt += 1) {
+    try {
+      rmSync(dir, { recursive: true, force: true })
+      return
+    } catch (error) {
+      if (attempt === 14) {
+        console.warn(`cleanup skipped ${dir}: ${(error as Error).message}`)
+        return
+      }
+      await new Promise(resolve => setTimeout(resolve, 100))
+    }
+  }
+}
 
 async function waitForIndex(statusTool: RegisteredTool | undefined): Promise<void> {
   const deadline = Date.now() + 10_000
@@ -33,14 +48,14 @@ afterAll(async () => {
   // A disposer stops the engine asynchronously; let its final snapshot land
   // before the temporary state directory is removed.
   await new Promise(resolve => setTimeout(resolve, 300))
-  for (const cleanup of cleanups.reverse()) cleanup()
+  for (const cleanup of cleanups.reverse()) await cleanup()
 })
 
 describe.skipIf(!existsSync(binary))('plugin mount', () => {
   it('registers the tools and runs a search end to end', async () => {
     const root = mkdtempSync(join(tmpdir(), 'locator-plugin-'))
     const state = mkdtempSync(join(tmpdir(), 'locator-plugin-state-'))
-    cleanups.push(() => rmSync(root, { recursive: true, force: true }), () => rmSync(state, { recursive: true, force: true }))
+    cleanups.push(() => removeDir(root), () => removeDir(state))
     mkdirSync(join(root, 'docs'))
     writeFileSync(join(root, 'docs', 'report.pdf'), 'x')
 
@@ -118,7 +133,7 @@ describe.skipIf(!existsSync(binary))('plugin mount', () => {
   it('starts the content index only on the first content search', async () => {
     const root = mkdtempSync(join(tmpdir(), 'locator-lazy-'))
     const state = mkdtempSync(join(tmpdir(), 'locator-lazy-state-'))
-    cleanups.push(() => rmSync(root, { recursive: true, force: true }), () => rmSync(state, { recursive: true, force: true }))
+    cleanups.push(() => removeDir(root), () => removeDir(state))
     writeFileSync(join(root, 'notes.md'), 'LAZYCONTENTMARK the body is only indexed on demand\n')
     writeFileSync(join(root, 'other.txt'), 'unrelated content\n')
     const tools: RegisteredTool[] = []
@@ -194,7 +209,7 @@ describe.skipIf(!existsSync(binary))('plugin mount', () => {
   it('uses the cordis timer service for the boot delay and the refresh cadence', async () => {
     const root = mkdtempSync(join(tmpdir(), 'locator-timers-'))
     const state = mkdtempSync(join(tmpdir(), 'locator-timers-state-'))
-    cleanups.push(() => rmSync(root, { recursive: true, force: true }), () => rmSync(state, { recursive: true, force: true }))
+    cleanups.push(() => removeDir(root), () => removeDir(state))
     writeFileSync(join(root, 'a.md'), 'timer content alpha\n')
     writeFileSync(join(root, 'b.md'), 'timer content beta\n')
     const tools: RegisteredTool[] = []
@@ -291,7 +306,7 @@ describe('HTTP surface gating (no engine required)', () => {
     const disposers: Array<() => void> = []
     const root = mkdtempSync(join(tmpdir(), 'locator-http-mount-'))
     const state = mkdtempSync(join(tmpdir(), 'locator-http-mount-state-'))
-    cleanups.push(() => rmSync(root, { recursive: true, force: true }), () => rmSync(state, { recursive: true, force: true }))
+    cleanups.push(() => removeDir(root), () => removeDir(state))
     const services: Record<string, unknown> = {
       webServer: {
         register: (route: { path: string }) => {
@@ -388,7 +403,7 @@ describe('query/admin tool layering (no engine required)', () => {
   function mountTools(overrides: Pick<Partial<Config>, 'legacyTools' | 'enableAdminTools'> = {}): string[] {
     const root = mkdtempSync(join(tmpdir(), 'locator-tier-root-'))
     const state = mkdtempSync(join(tmpdir(), 'locator-tier-state-'))
-    cleanups.push(() => rmSync(root, { recursive: true, force: true }), () => rmSync(state, { recursive: true, force: true }))
+    cleanups.push(() => removeDir(root), () => removeDir(state))
     const tools: RegisteredTool[] = []
     const ctx = {
       logger: () => ({ info: () => {}, warn: () => {}, debug: () => {} }),

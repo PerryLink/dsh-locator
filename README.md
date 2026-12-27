@@ -5,7 +5,7 @@
 [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 跨平台全盘本地索引（Windows / macOS / Linux）
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 跨平台全盘本地索引（Windows / macOS / Linux）
 <!-- automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -37,6 +37,11 @@ dsh plugin --profile web add ./dsh-locator.tgz
 ```
 
 启动 DSH Web 后，按 `Ctrl+Shift+F` 打开全盘搜索面板，或在对话中发一条只读验活指令（例如：“用 `locator_find` 找最近修改过的 `README.md` 文件”）。文件名索引启动即用，正文全文 FTS 索引默认按需懒建立；完整安装与离线包说明见 [docs/install.md](docs/install.md)。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -111,7 +116,7 @@ dsh plugin --profile web add ./dsh-locator.tgz
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 操作系统与架构 | Windows / macOS / Linux（`x64` 与 `arm64`，均内置对应 `indexd` 二进制） |
 | 包管理器（源码开发） | `pnpm@12.16.1` |

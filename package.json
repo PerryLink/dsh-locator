@@ -60,7 +60,10 @@
     },
     "client": {
       "platform": "web"
-    }
+    },
+    "capabilities": [
+      "tools:register"
+    ]
   },
   "keywords": [
     "dsh",
@@ -72,7 +75,8 @@
     "locator",
     "inotify",
     "usn",
-    "fts"
+    "fts",
+    "perrylink"
   ],
   "engines": {
     "node": ">=24.9.0 <25",
