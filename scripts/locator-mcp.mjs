@@ -213,7 +213,7 @@ export const TOOL_DEFINITIONS = Object.freeze([
   {
     name: 'locator_search',
     title: 'Search local file names (read-only)',
-    description: 'Search the local file-name index (dsh-locator) read-only. Roots are fixed at server start; every hit carries a citable ref. Results are paginated (truncated/nextOffset) and budgeted (8000 characters by default).',
+    description: 'Search the local file-name index (dsh-locator) read-only. Roots are fixed at start; hits carry citable refs and are paginated (truncated/nextOffset) and budgeted (8000 chars default).',
     inputSchema: SEARCH_INPUT_SCHEMA,
     outputSchema: SEARCH_OUTPUT_SCHEMA,
     annotations: READ_ONLY_ANNOTATIONS,
@@ -221,7 +221,7 @@ export const TOOL_DEFINITIONS = Object.freeze([
   {
     name: 'locator_find',
     title: 'Search local file contents (read-only)',
-    description: 'Search file bodies in the local content index (dsh-locator) read-only. File hits are restricted to the configured roots; session-log hits are omitted unless allowSessions is true (then their log path and recorded workspace must stay inside the roots). Every term needs 3+ characters (FTS5 trigram); results are paginated and budgeted.',
+    description: 'Search file bodies in the local content index (dsh-locator) read-only within configured roots. Session logs require allowSessions: true; terms need 3+ chars (FTS5 trigram), paginated/budgeted.',
     inputSchema: FIND_INPUT_SCHEMA,
     outputSchema: FIND_OUTPUT_SCHEMA,
     annotations: READ_ONLY_ANNOTATIONS,
@@ -229,7 +229,7 @@ export const TOOL_DEFINITIONS = Object.freeze([
   {
     name: 'locator_status',
     title: 'Report local index status (read-only)',
-    description: 'Report the local index status read-only: roots, entry counts, state directory, engine binary and content-index counts (files, sessions, messages, refs). The engine runs against a temporary state copy; the caller state directory is never written.',
+    description: 'Report local index status read-only: roots, entry/content counts (files, sessions, messages, refs), state dir, and engine binary. Runs on a temp state copy; caller state is never written.',
     inputSchema: { type: 'object', additionalProperties: false, properties: {} },
     outputSchema: STATUS_OUTPUT_SCHEMA,
     annotations: READ_ONLY_ANNOTATIONS,
