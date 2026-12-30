@@ -5,8 +5,8 @@
 [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 跨平台全盘本地索引（Windows / macOS / Linux）
-<!-- automd:compat -->
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`（兼容 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · 跨平台全盘本地索引（Windows / macOS / Linux）
+<!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**17,856**（2026-11-09 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-09:2026-12-21/dsh-locator)；npm 官方口径，含 CI/镜像/爬虫）
@@ -116,8 +116,8 @@ dsh plugin --profile web add ./dsh-locator.tgz
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0` |
-| Node.js | `>=24.9.0 <25 || >=26.13.1` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0 \|\| >=0.4.0-rc.1 <0.5.0-0`（含 `0.4.1-alpha.1` PTC 默认模式） |
+| Node.js | `^24.22.3 \|\| >=26.13.1` |
 | 操作系统与架构 | Windows / macOS / Linux（`x64` 与 `arm64`，均内置对应 `indexd` 二进制） |
 | 包管理器（源码开发） | `pnpm@12.16.1` |
 
@@ -157,4 +157,4 @@ pnpm run check
 
 <!-- automd:footer -->
 本项目由 [PerryLink](https://github.com/PerryLink) 独立维护，采用 Apache-2.0 许可证，非 DeepSeek 官方出品，亦不代表任何官方认证或背书。
-<!-- automd:footer -->
+<!-- /automd:footer -->

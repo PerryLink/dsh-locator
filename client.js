@@ -4788,6 +4788,7 @@ self.onmessage = event => {
         // as the fallback for hosts without it and for Linux Web, whose policy
         // does not admit Ctrl+Shift+F as a default.
         ctx.inject(['shortcuts'], (shortcutCtx) => {
+          if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted || shortcutCtx?.fiber?.isDisposed || shortcutCtx?.fiber?.signal?.aborted) return
           if (typeof shortcutCtx.shortcuts?.register !== 'function') return
           shortcutCtx.effect(() => {
             try {

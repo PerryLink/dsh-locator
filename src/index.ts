@@ -76,6 +76,8 @@ function asDisposer(handle: unknown): (() => void) | undefined {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: Config): void {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   if (!config.enabled) return
   // Resource presets layer on top of the explicit configuration (0.20.0).
   config = applyResourcePreset(config)
@@ -154,12 +156,16 @@ export function apply(ctx: Context, config: Config): void {
 
   const armRefresh = (): void => {
     if (content === undefined || config.contentRefreshMs <= 0 || refreshHandle !== undefined) return
-    const tick = (): void => { content.refreshNow() }
+    const tick = (): void => {
+      if (fiber?.isDisposed || fiber?.signal?.aborted) return
+      content.refreshNow()
+    }
     if (typeof timer?.interval === 'function') {
       const handle = asDisposer(timer.interval(tick, config.contentRefreshMs))
       if (handle !== undefined) { refreshHandle = handle; return }
     }
     const handle = setInterval(tick, config.contentRefreshMs)
+    handle.unref?.()
     refreshHandle = () => { clearInterval(handle) }
   }
 
@@ -168,10 +174,8 @@ export function apply(ctx: Context, config: Config): void {
    * their first content operation so that a profile that never searches
    * bodies pays nothing for the content database.
    */
-  const fiber = (ctx as { fiber?: { signal?: AbortSignal; task?: <T>(p: PromiseLike<T>) => PromiseLike<T> } }).fiber
-
   const ensureContent = (): void => {
-    if (content === undefined || contentStarted || fiber?.signal?.aborted) return
+    if (content === undefined || contentStarted || fiber?.isDisposed || fiber?.signal?.aborted) return
     contentStarted = true
     // Surface the lazy start immediately: the first query would otherwise look
     // like a permanent "no results" until the asynchronous boot opens the DB.
