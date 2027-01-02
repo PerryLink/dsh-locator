@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## 0.24.12 — 2027-01-02
+
+- Docs: standardize the 11-language READMEs, market docs, and documentation gate.
+- Release: patch version bump.
+
 ## 0.24.11 — 2026-12-26
 
 - fix(sqlite): configure PRAGMA busy_timeout = 5000 on content DatabaseSync connection
@@ -137,11 +142,6 @@
   and attach the npm tarball + `sha256sums.txt` to the GitHub Release without
   publishing to npm, so the release stays installable while the npm token is
   unavailable.
-
-## [0.24.12] - 2027-01-02
-
-- Docs: standardize the 11-language READMEs, market docs, and documentation gate.
-- Release: patch version bump.
 
 ## [0.23.2] - 2026-12-12
 
